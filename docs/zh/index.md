@@ -10,7 +10,15 @@ Suki 的名字是 **Su**n Wi**ki**pedia (太阳维基) 的简写。
 
     Suki 也是日语中喜欢 (すき) 的单词。小羊花了 0.01s 就想出了这个双关，也是不好说什么 🤔
 
-Suki 包含了 Solsynth 用户指南和开发者文档。
-就目前来说，大多数内容都是关于 Solar Network 也就是 SN 的。
+Suki 包含了 Solsynth 各产品的用户指南与开发者文档，目前涵盖：
 
-目前来说，内容还不够完善。
+| 产品 | 说明 |
+|------|------|
+| [Solar Network](solar-network/index.md) | 社交平台、官方客户端 Solian，以及 LightHouse 后端 |
+| [SolWatt](solwatt/index.md) | 工作区应用：邮件、看板、文件与加密存档 |
+| [GroovyBox](groovybox/index.md) | 跨平台音乐播放器 |
+| [Termian](termian/index.md) | Solian 的终端客户端 |
+| [LightBeam](lightbeam/index.md) | 工作区背后的创作与分发服务 |
+| [GoatCraft](goatcraft/index.md) | Solsynth 的 Minecraft 服务器 |
+
+如果你是第一次来，建议从 [Solar Network 快速开始](solar-network/index.md) 读起。
