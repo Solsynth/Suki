@@ -2,18 +2,18 @@
 title: Chat Sync & Messaging
 ---
 
-Chat messages are handled by the `DysonNetwork.Messager` service. When accessing via the gateway, replace `/api` with `/messager/chat`.
+Chat messages are handled by the **Messager** service. When accessing via the gateway, replace `/api` with `/messager/chat`.
 
 ## Architecture Overview
 
 Real-time delivery flows through WebSocket. Sync endpoints exist for offline-first recovery:
 
 ```
-Client <-- WebSocket (Ring) --> Messager (real-time messages)
+Client <-- WebSocket (Blade) --> Messager (real-time messages)
 Client <-- HTTP POST --> Messager (sync / missing message recovery)
 ```
 
-All WebSocket packets are sent through the Ring WebSocket gateway with `endpoint = "DysonNetwork.Messager"`.
+All WebSocket packets are sent through Blade's `/ws` gateway with `endpoint = "messager"`.
 
 ## WebSocket Packets
 
@@ -22,7 +22,10 @@ All WebSocket packets are sent through the Ring WebSocket gateway with `endpoint
 | Type | Purpose | Response |
 |------|---------|----------|
 | `messages.send` | Send a chat message | `messages.delivered` (ack) + `messages.new` (broadcast) |
+| `messages.read` | Mark a room as read | `messages.read` broadcast to peers |
 | `messages.typing` | Typing/speaking/uploading indicator | Broadcast to room |
+| `messages.subscribe` / `messages.unsubscribe` | Subscribe to a room's live events | Subscription acknowledged |
+| `messages.placeholder.update` / `messages.placeholder.finalize` | Update or finalize an encrypted-message placeholder | Broadcast to room |
 
 ### Inbound (Server → Client)
 
@@ -31,17 +34,25 @@ All WebSocket packets are sent through the Ring WebSocket gateway with `endpoint
 | `messages.new` | New chat message |
 | `messages.update` | Edited message |
 | `messages.delete` | Deleted message |
-| `messages.delivered` | Send confirmation (full persisted `SnChatMessage`) |
+| `messages.delivered` | Send confirmation (full persisted message) |
+| `messages.read` | Read receipt |
 | `messages.typing` | Typing indicator |
 | `messages.reaction.added` | Reaction added |
 | `messages.reaction.removed` | Reaction removed |
+| `messages.pinned` / `messages.unpinned` | Pin state changed |
+| `messages.placeholder.expired` | Encrypted placeholder expired |
+| `system.member.joined` / `left` / `timed_out` | Membership changes |
+| `system.chat.updated` | Room metadata changed |
+| `system.call.member.joined` / `left` | Call participants changed |
+| `system.mls.epoch_changed` | MLS group epoch advanced |
+| `chat.mls_payload_required` | A send needs a valid MLS payload |
 
 ### WebSocket Packet Structure
 
 ```json
 {
     "type": "messages.send",
-    "endpoint": "DysonNetwork.Messager",
+    "endpoint": "messager",
     "data": {
       "chat_room_id": "...",
       "content": "Hello",
@@ -284,7 +295,7 @@ Send transient activity status:
 ```json
 {
   "type": "messages.typing",
-  "endpoint": "DysonNetwork.Messager",
+  "endpoint": "messager",
   "data": {
     "chat_room_id": "...",
     "type": "typing"

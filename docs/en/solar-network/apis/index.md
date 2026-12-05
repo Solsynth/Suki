@@ -1,6 +1,8 @@
 ---
-title: Swagger Documentation
-description: Auto-generated documentation based on SwaggerGen
+title: API Reference
+description: Service-by-service HTTP API reference for the Solar Network backend
+hide:
+  - toc
 ---
 
 The content below is intended for developers and requires some technical background to understand.
@@ -9,5 +11,43 @@ The content below is intended for developers and requires some technical backgro
 
     Before starting development with Solar Network, please ensure you have fully understood and agreed to the [Solar Network Developer Agreement](https://solsynth.dev/en/legal/solar-network-dev)
 
-The auto-generated documentation may be difficult to understand, but it is the most up-to-date and comprehensive (since it is auto-generated).
-You can refer to the Developer Services section above for a combined understanding. If you still have questions, you can ask希尔.
+## How this section is organized
+
+Solar Network runs on **LightHouse**, the open-source Go backend. LightHouse is a fleet of small services that share one gateway, so every endpoint lives under a service prefix:
+
+```
+https://api.solian.app/<service>/<path>
+```
+
+The service then receives the request as `/api/<path>`. See [Routing and Gateway](../developers/routing.md) for the exact rules, authentication and websocket details.
+
+## Services
+
+| Service | What it handles | API reference |
+|---------|-----------------|---------------|
+| **Stargate** | Accounts, authentication, OIDC, wallet, realms, check-in and calendar, progression, relationships, tickets, NFC, E2EE/MLS | [Stargate API](stargate.md) |
+| **Sphere** | Posts, publishers, timelines, tags, collections, surveys, stickers, livestreams, ActivityPub | [Sphere API](sphere.md) |
+| **Messager** | Chat rooms, messages, reactions, pins, invites, voice clips, realtime calls | [Messager API](messager.md) |
+| **Pulsar** | Playback tracking, now-playing, scrobbles, lyrics, media catalog, collections, Bangumi sync | [Pulsar API](pulsar.md) |
+| **Metoer** | Notifications, push delivery (FCM/APNs/SOP), notification preferences | [Metoer API](metoer.md) |
+| **DysonFS** | File uploads, storage pools, quota, WebDAV, WOPI, S3 gateway | [DysonFS API](filesystem.md) |
+| **Blade** | Gateway, service discovery, websocket gateway, L4 relays | [Blade API](blade.md) |
+
+## Machine-readable manifests
+
+Some contracts are published as manifests instead of prose, and can be fetched directly:
+
+| Manifest | URL |
+|----------|-----|
+| Permission keys | `https://api.solian.app/.well-known/permissions` |
+| Error codes | `https://api.solian.app/.well-known/error-codes` |
+| OpenID configuration | `https://api.solian.app/.well-known/openid-configuration` |
+| OpenID JWKS | `https://api.solian.app/.well-known/jwks` |
+| WebAuthn related origins | `https://api.solian.app/.well-known/webauthn` |
+| Service relays | `https://api.solian.app/relays` |
+
+## A note on generated documentation
+
+The old DysonNetwork stack served Swagger UI per service at `/swagger/<service>/…`. The LightHouse rewrite **does not expose runtime Swagger** — those URLs now return 404.
+
+The pages in this section are maintained by hand from the route registrations in the LightHouse repository. DysonFS carries partial `swag` annotations and can still be rendered locally with `make swagger` inside `internal/filesystem`, but the generated document only covers annotated routes. When in doubt, read the router file for the service you are using.

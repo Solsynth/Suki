@@ -2,114 +2,134 @@
 title: 权限系统
 ---
 
-Solar Network 使用细粒度的基于属性的权限模型。每个可变端点声明一个或多个 `[AskPermission("key")]` 属性，中间件在允许请求前检查操作者的权限节点。
+Solar Network 使用细粒度的属性权限模型。需要修改数据的接口会声明所需权限键，Stargate 会在允许请求前检查操作者的权限节点。
 
 ## 架构
 
 ```
 客户端请求
-  → [Authorize]（认证）
-  → AskPermissionMiddleware（授权）
-    → OAuth 作用域门控（如果是 OAuth 会话）
-    → 超级用户绕过
-    → 权限节点查找（gRPC 或本地数据库）
-  → 控制器动作
+  → Bearer/Cookie/查询参数认证（Stargate DyAuthService）
+  → 权限检查（OAuth scope 门禁、超级用户绕过、权限节点查询）
+  → 服务处理器
 ```
 
-存在两种中间件实现：
-
-| 中间件 | 使用方 | 后端 |
-|---|---|---|
-| `RemotePermissionMiddleware` | Sphere、Passport、Messager、Develop、Wallet、Ring | gRPC `PermissionService` |
-| `LocalPermissionMiddleware` | Padlock | 直接 EF Core 查询 |
-
-两者执行相同的逻辑：遍历所有 `[AskPermission]` 属性，将每个键与操作者的权限节点进行比对，首次失败时返回 403。
+只有 Stargate 负责校验令牌并维护权限图。其他 LightHouse 服务通过 mTLS gRPC 调用 Stargate，因此每个服务执行的规则都一致。
 
 ## 权限键
 
-命名约定：`{域}.{资源}.{操作}`
+约定：`{域}.{资源}.{动作}`
 
 示例：
+
 - `posts.create`
 - `chat.messages.delete`
 - `wallets.balance.modify`
 
 ### 完整列表
 
-| 域 | 键 |
-|---|-----|
-| 账户 | `accounts.view`, `accounts.manage`, `accounts.delete`, `accounts.statuses.create`, `accounts.statuses.update`, `accounts.connections.view` |
-| 认证与安全 | `auth.sessions.manage`, `auth.factors.manage`, `auth.api.keys.manage`, `auth.apps.authorize`, `auth.recover` |
-| 账户管理 | `account.contacts.manage`, `account.devices.manage`, `account.authorized.apps.manage` |
-| 聊天 | `chat.create`, `chat.update`, `chat.delete`, `chat.messages.create`, `chat.messages.update`, `chat.messages.delete`, `chat.messages.react`, `chat.members.manage`, `chat.members.kick`, `chat.members.timeout`, `chat.invites.manage`, `chat.e2ee.manage`, `chat.groups.manage`, `chat.pins.manage`, `chat.read.all`, `chat.sync`, `chat.call.start`, `chat.call.end`, `chat.call.invite`, `chat.call.kick`, `chat.call.mute` |
-| 帖子 | `posts.view`, `posts.create`, `posts.update`, `posts.delete`, `posts.publish`, `posts.react`, `posts.boost`, `posts.moderate`, `posts.lock`, `posts.bookmark`, `posts.award`, `posts.sponsor`, `posts.pin`, `posts.batch.delete`, `posts.batch.visibility` |
-| 合集 | `post.collections.create`, `post.collections.update`, `post.collections.delete`, `post.collections.posts.manage` |
-| 分类与标签 | `post.categories.manage`, `post.categories.subscribe`, `posts.tags.create`, `posts.tags.update`, `posts.tags.assign`, `posts.tags.claim`, `posts.tags.protect`, `posts.tags.event` |
-| 订阅 | `post.subscriptions.manage` |
-| 发布者 | `publishers.create`, `publishers.update`, `publishers.delete`, `publishers.members.manage`, `publishers.invites.manage`, `publishers.features.manage`, `publishers.fediverse.manage`, `publishers.domains.manage`, `publishers.rewards.settle`, `publishers.rewards.resettle`, `publishers.subscriptions.manage` |
-| 时间线 | `timelines.feedback`, `timelines.weights.manage`, `timelines.reset` |
-| 联邦宇宙 | `fediverse.moderation.rules.manage`, `fediverse.moderation.check`, `fediverse.keys.manage` |
-| 贴图 | `stickers.packs.create`, `stickers.packs.update`, `stickers.packs.delete`, `stickers.packs.own`, `stickers.packs.order`, `stickers.create`, `stickers.update`, `stickers.delete`, `stickers.content.update` |
-| 问卷 | `surveys.create`, `surveys.update`, `surveys.delete`, `surveys.publish`, `surveys.archive`, `surveys.clone`, `surveys.answer`, `surveys.subscribe` |
-| 钱包 | `wallets.manage`, `wallets.create`, `wallets.delete`, `wallets.balance.modify`, `wallets.funds.manage`, `wallets.transactions.manage`, `wallets.transfer.requests.manage`, `wallets.public.id.manage` |
-| 订单 | `orders.create`, `orders.update`, `orders.pay`, `orders.view`, `orders.payouts.manage` |
-| 订阅 | `subscriptions.create`, `subscriptions.cancel`, `subscriptions.activate`, `subscriptions.order.manage`, `subscriptions.checkout`, `subscriptions.groups.manage`, `subscription.gifts.purchase`, `subscription.gifts.redeem`, `subscription.gifts.send`, `subscription.gifts.cancel` |
-| 通知 | `notifications.send`, `notifications.put`, `notifications.read.all`, `notifications.preferences.manage`, `notifications.subscriptions.manage`, `notifications.sop.subscribe` |
-| 社会信用 | `credits.validate.perform`, `credits.manage` |
-| 在线状态 | `presences.scan`, `presences.manage`, `presences.activity.manage`, `presences.artwork.manage` |
-| 关系 | `relationships.create`, `relationships.update`, `relationships.delete`, `relationships.friends.manage`, `relationships.block.manage`, `relationships.mute.manage`, `relationships.close.friends.manage`, `relationships.alias.manage`, `relationships.inspect`, `relationships.sync` |
-| 领域 | `realms.create`, `realms.update`, `realms.delete`, `realms.invites.manage`, `realms.members.manage`, `realms.labels.manage`, `realms.boosts.manage`, `realms.permissions.manage` |
-| 特殊日历 | `notable.days.create`, `notable.days.update`, `notable.days.delete` |
-| 日历 | `calendar.events.create`, `calendar.events.update`, `calendar.events.delete`, `calendar.subscriptions.manage`, `calendar.checkin.manage` |
-| 端到端加密 | `e2ee.keys.manage`, `e2ee.mls.manage`, `e2ee.devices.manage` |
-| 开发者 | `developers.create`, `developers.manage`, `custom.apps.create`, `custom.apps.update`, `custom.apps.delete`, `custom.apps.secrets.manage`, `bot.accounts.create`, `bot.accounts.update`, `bot.accounts.delete`, `bot.accounts.keys.manage`, `bot.accounts.chat.manage`, `app.products.create`, `app.products.update`, `app.products.delete`, `dev.projects.create`, `dev.projects.update`, `dev.projects.delete`, `mini.apps.create`, `mini.apps.update`, `mini.apps.delete`, `quotas.manage` |
-| 权限管理 | `permissions.check`, `permissions.manage`, `permissions.groups.check`, `permissions.groups.manage`, `permissions.cache.manage` |
-| 处罚 | `punishments.view`, `punishments.create`, `punishments.update`, `punishments.delete` |
+权威列表以 `GET /.well-known/permissions` 的实时清单为准。当前部署包含 282 个权限键：
 
-## OAuth 作用域过滤
+| 域 | 权限键 |
+|----|--------|
+| Account | `account.authorized.apps.manage`, `account.connections`, `account.contacts.manage`, `account.devices.manage` |
+| Accounts | `accounts.board.manage`, `accounts.delete`, `accounts.manage`, `accounts.profile.board`, `accounts.profile.board.manage`, `accounts.statuses.create`, `accounts.statuses.update`, `accounts.view` |
+| Ads | `ads.leaderboard.view`, `ads.manage` |
+| Affiliations | `affiliations.manage`, `affiliations.results.manage` |
+| App | `app.products.create`, `app.products.delete`, `app.products.update` |
+| Auth & Security | `auth.api.keys.manage`, `auth.apps.authorize`, `auth.factors.manage`, `auth.recover`, `auth.sessions.manage` |
+| Automod | `automod.rules.manage`, `automod.rules.test` |
+| Boards | `boards.create`, `boards.delete`, `boards.update`, `boards.view` |
+| Bot accounts | `bot.accounts.chat.manage`, `bot.accounts.create`, `bot.accounts.delete`, `bot.accounts.keys.manage`, `bot.accounts.update` |
+| Cache | `cache.scrap` |
+| Calendar | `calendar.checkin.manage`, `calendar.events.create`, `calendar.events.delete`, `calendar.events.update`, `calendar.subscriptions.manage` |
+| Chat | `chat.call.end`, `chat.call.invite`, `chat.call.kick`, `chat.call.mute`, `chat.call.start`, `chat.create`, `chat.delete`, `chat.e2ee.manage`, `chat.groups.manage`, `chat.invites.manage`, `chat.members.kick`, `chat.members.manage`, `chat.members.timeout`, `chat.messages.create`, `chat.messages.delete`, `chat.messages.react`, `chat.messages.update`, `chat.pins.manage`, `chat.read.all`, `chat.sync`, `chat.update` |
+| Social credits | `credits.manage`, `credits.validate.perform` |
+| Custom apps | `custom.apps.create`, `custom.apps.delete`, `custom.apps.secrets.manage`, `custom.apps.update` |
+| Developer projects | `dev.projects.create`, `dev.projects.delete`, `dev.projects.update` |
+| Developers | `developers.create`, `developers.manage` |
+| Domains | `domain.trust.create`, `domain.trust.delete`, `domain.trust.update`, `domain.trust.validate` |
+| E2EE | `e2ee.devices.manage`, `e2ee.keys.manage`, `e2ee.mls.manage` |
+| Emails | `emails.send` |
+| Fediverse | `fediverse.keys.manage`, `fediverse.moderation.check`, `fediverse.moderation.rules.manage` |
+| Files | `files.upload` |
+| Flywheel | `flywheel.apps.manage`, `flywheel.blobs.delete`, `flywheel.blobs.manage`, `flywheel.view` |
+| Livestreams | `live.streams.awards`, `live.streams.chat.moderate`, `live.streams.create`, `live.streams.delete`, `live.streams.egress`, `live.streams.end`, `live.streams.hls`, `live.streams.pin`, `live.streams.start`, `live.streams.thumbnail`, `live.streams.update` |
+| Location | `location.pins.create`, `location.pins.delete`, `location.pins.update` |
+| Meetings | `meet.complete`, `meet.create`, `meet.delete`, `meet.join`, `meet.pin.manage`, `meet.update`, `meet.visibility.update` |
+| Merchants | `merchants.manage`, `merchants.settlements.manage` |
+| Mini apps | `mini.apps.create`, `mini.apps.delete`, `mini.apps.package.upload`, `mini.apps.update`, `mini.apps.view` |
+| Nearby | `nearby.presence.manage`, `nearby.resolve` |
+| NFC | `nfc.admin.manage`, `nfc.tags.claim`, `nfc.tags.create`, `nfc.tags.delete`, `nfc.tags.lock`, `nfc.tags.update` |
+| Notable days | `notable.days.create`, `notable.days.delete`, `notable.days.update` |
+| Notifications | `notifications.preferences.manage`, `notifications.put`, `notifications.read.all`, `notifications.send`, `notifications.sop.subscribe`, `notifications.subscriptions.manage` |
+| Orders | `orders.create`, `orders.pay`, `orders.payouts.manage`, `orders.update`, `orders.view` |
+| Permissions | `permissions.cache.manage`, `permissions.check`, `permissions.groups.check`, `permissions.groups.manage`, `permissions.manage` |
+| Post collections | `post.categories.manage`, `post.categories.subscribe`, `post.collections.create`, `post.collections.delete`, `post.collections.posts.manage`, `post.collections.update`, `post.subscriptions.manage` |
+| Posts | `posts.award`, `posts.batch.delete`, `posts.batch.visibility`, `posts.bookmark`, `posts.boost`, `posts.create`, `posts.create.blog`, `posts.delete`, `posts.lock`, `posts.moderate`, `posts.pin`, `posts.publish`, `posts.react`, `posts.sponsor`, `posts.tags.assign`, `posts.tags.claim`, `posts.tags.create`, `posts.tags.delete`, `posts.tags.event`, `posts.tags.protect`, `posts.tags.update`, `posts.update`, `posts.view` |
+| Presence | `presences.activity.manage`, `presences.artwork.manage`, `presences.manage`, `presences.scan` |
+| Progression | `progression.achievements.manage`, `progression.badges.manage`, `progression.quests.manage`, `progression.sync` |
+| Publishers | `publishers.create`, `publishers.delete`, `publishers.domains.manage`, `publishers.features.manage`, `publishers.fediverse.manage`, `publishers.invites.manage`, `publishers.members.manage`, `publishers.moderate`, `publishers.rewards.resettle`, `publishers.rewards.settle`, `publishers.subscriptions.manage`, `publishers.update` |
+| Punishments | `punishments.create`, `punishments.delete`, `punishments.update`, `punishments.view` |
+| Quotas | `quotas.manage` |
+| Quotes | `quotes.authorization.manage` |
+| Realms | `realms.boosts.manage`, `realms.create`, `realms.delete`, `realms.invites.manage`, `realms.labels.manage`, `realms.members.manage`, `realms.moderate`, `realms.permissions.manage`, `realms.update` |
+| Relationships | `relationships.alias.manage`, `relationships.block.manage`, `relationships.close.friends.manage`, `relationships.create`, `relationships.delete`, `relationships.friends.manage`, `relationships.inspect`, `relationships.mute.manage`, `relationships.sync`, `relationships.update` |
+| Rewind | `rewind.create` |
+| Stickers | `stickers.content.update`, `stickers.create`, `stickers.delete`, `stickers.packs.create`, `stickers.packs.delete`, `stickers.packs.order`, `stickers.packs.own`, `stickers.packs.update`, `stickers.update` |
+| Subscription gifts | `subscription.gifts.cancel`, `subscription.gifts.purchase`, `subscription.gifts.redeem`, `subscription.gifts.send` |
+| Subscriptions | `subscriptions.activate`, `subscriptions.cancel`, `subscriptions.checkout`, `subscriptions.create`, `subscriptions.groups.manage`, `subscriptions.order.manage` |
+| Surveys | `surveys.answer`, `surveys.archive`, `surveys.clone`, `surveys.create`, `surveys.delete`, `surveys.publish`, `surveys.subscribe`, `surveys.update` |
+| Tasks | `tasks.assignments.manage`, `tasks.comments.manage`, `tasks.create`, `tasks.delete`, `tasks.integrations.manage`, `tasks.update`, `tasks.view` |
+| Tests | `tests.manage`, `tests.review`, `tests.take` |
+| Tickets | `tickets.assign`, `tickets.create`, `tickets.delete`, `tickets.messages.create`, `tickets.oncall.manage`, `tickets.status.update`, `tickets.update` |
+| Timelines | `timelines.feedback`, `timelines.reset`, `timelines.weights.manage` |
+| Translation | `translation.manage` |
+| Wallet | `wallets.balance.modify`, `wallets.create`, `wallets.delete`, `wallets.funds.manage`, `wallets.manage`, `wallets.public.id.manage`, `wallets.transactions.manage`, `wallets.transfer.requests.manage` |
+| Workspaces | `workspaces.create`, `workspaces.delete`, `workspaces.members.manage`, `workspaces.plans.manage`, `workspaces.update`, `workspaces.view` |
 
-当请求来自 OAuth 会话时，Token 的作用域会与所需的权限键进行比对：
+## OAuth Scope 过滤
 
-| 作用域 | 效果 |
-|--------|------|
+当请求来自 OAuth 会话时，令牌的 scope 会与所需权限键进行匹配：
+
+| Scope | 效果 |
+|-------|------|
 | `*` | 绕过所有权限检查 |
-| `posts.*` | 匹配任何以 `posts.` 为前缀的键（如 `posts.create`、`posts.update`） |
-| `posts.create` | 仅匹配精确键 |
-
-由 `PermissionScopeGate.GetMatchedPermissionScope()` 处理。
+| `posts.*` | 匹配任何以 `posts.` 开头的键（如 `posts.create`、`posts.update`） |
+| `posts.create` | 仅匹配完全相同的键 |
 
 ## 权限节点
 
-每个权限存储为 `SnPermissionNode`：
+每条授权是 `permission_nodes` 表中的一行：
 
 | 字段 | 说明 |
 |------|------|
-| Actor | `user:<id>` 或 `group:default` |
-| Key | 权限键字符串 |
-| Value | JSONB（简单授权为布尔值 `true`） |
-| GroupId | 可选的权限组引用 |
-| ExpiredAt | 可选的 TTL |
-| AffectedAt | 可选的激活时间 |
+| `actor` | `user:<id>` 或 `group:default` |
+| `key` | 权限键字符串 |
+| `type` | 授权类型 |
+| `value` | JSONB（简单授权为布尔值 `true`） |
+| `group_id` | 可选的权限组引用 |
+| `expired_at` | 可选过期时间 |
+| `affected_at` | 可选生效时间 |
 
 ## 权限组
 
-`SnPermissionGroup` + `SnPermissionGroupMember` 允许一次性为多个操作者分配一组权限。`default` 组在首次迁移时注册，并向所有成员授予所有已注册的权限键。
+`PermissionGroupEntity` + `PermissionGroupMemberEntity` 允许将一组权限一次性授予多个操作者。首次迁移会创建 `default` 组，并向所有成员授予所有已注册权限键。
 
 ## 基于处罚的屏蔽
 
-`SnAccountPunishment` 类型为 `PermissionModification` 时可以屏蔽操作者的特定权限键。被屏蔽的权限优先于已授权的节点，包括组成员资格。
+带有权限修改类型的处罚可以为操作者屏蔽特定权限键。被屏蔽的权限优先于已授予的节点，包括通过权限组获得的权限。
 
-## Well-Known 端点
+## Well-Known 接口
 
 ```
 GET /.well-known/permissions
 ```
 
-返回所有已注册的权限键。公开，无需认证。
+返回所有已注册的权限键，公开且无需认证。
 
 ```json
 {
-  "count": 247,
+  "count": 282,
   "permissions": [
     { "key": "accounts.connections.view", "name": "AccountsConnectionsView" },
     { "key": "accounts.delete", "name": "AccountsDeletion" }

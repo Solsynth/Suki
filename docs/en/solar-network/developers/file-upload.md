@@ -3,11 +3,40 @@ title: File Upload
 description: Learn how to use DysonFS (Solar Network's file system) for file uploads.
 ---
 
-When accessing via the gateway, replace `/api` with the service ID `/drive`.
+DysonFS is the `drive` service. Through the gateway, call `/drive/<path>` instead of `/api/<path>`:
 
-The original `/api/tus` endpoint is deprecated and will be removed soon. Please use the new DysonFS upload protocol for file uploads.
+```bash
+# service path
+POST /api/files/upload/direct
+# gateway path
+POST https://api.solian.app/drive/files/upload/direct
+```
 
-DysonFS supports both **direct upload** (for small files) and **chunked upload** (for large files).
+The legacy `/api/tus` endpoint is gone. DysonFS supports three upload styles: **presigned upload** (recommended), **direct upload** (small files) and **chunked upload** (large files).
+
+## Presigned Upload (recommended)
+
+With presigned uploads the file bytes go straight to object storage and never pass through the API service.
+
+### 1. Prepare
+
+**Endpoint:** `POST /api/files/upload/prepare`
+
+Returns an upload task plus a presigned URL for each part, and the headers (including `Content-Type`) that must be sent with the upload.
+
+### 2. Upload the parts
+
+**Endpoint:** `POST /api/files/upload/{taskId}/part`
+
+Returns a presigned storage URL for one part. `PUT` the bytes to that URL directly. Repeat for every part.
+
+### 3. Complete
+
+**Endpoint:** `POST /api/files/upload/{taskId}/complete`
+
+Finalizes the object, runs media analysis and returns the `CloudFile`.
+
+If the storage backend is not configured for direct uploads, fall back to the direct or chunked endpoints below.
 
 ## Direct Upload
 

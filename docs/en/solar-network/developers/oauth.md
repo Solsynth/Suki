@@ -17,12 +17,12 @@ Common endpoints include:
 | Purpose | URL |
 |---------|-----|
 | Discovery | `https://api.solian.app/.well-known/openid-configuration` |
-| Authorization | `https://api.solian.app/padlock/auth/open/authorize` |
-| Token | `https://api.solian.app/padlock/auth/open/token` |
-| User Info | `https://api.solian.app/padlock/auth/open/userinfo` |
+| Authorization | `https://id.solian.app/auth/authorize` |
+| Token | `https://api.solian.app/stargate/auth/open/token` |
+| User Info | `https://api.solian.app/stargate/auth/open/userinfo` |
 | JWKS | `https://api.solian.app/.well-known/jwks` |
-| Device Authorization | `https://api.solian.app/padlock/auth/open/device/code` |
-| Verification Page | `https://solian.app/auth/device` |
+| Device Authorization | `https://api.solian.app/stargate/auth/open/device/code` |
+| Verification Page | `https://id.solian.app/device` |
 
 ## Client Configuration
 
@@ -96,7 +96,7 @@ function base64UrlEncode(buffer) {
 Send the user to the authorization URL:
 
 ```
-GET /padlock/auth/open/authorize?
+GET /stargate/auth/open/authorize?
     client_id={client_slug}&
     response_type=code&
     redirect_uri={redirect_uri}&
@@ -134,7 +134,7 @@ On approval, the user is redirected back:
 #### Step 5: Exchange Code for Tokens
 
 ```http
-POST /padlock/auth/open/token
+POST /stargate/auth/open/token
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code
@@ -170,7 +170,7 @@ For **public clients**, `client_secret` is NOT required (and will be rejected if
 For server-side applications that can securely store a client secret:
 
 ```
-GET /padlock/auth/open/authorize?
+GET /stargate/auth/open/authorize?
     client_id={client_slug}&
     response_type=code&
     redirect_uri={redirect_uri}&
@@ -181,7 +181,7 @@ GET /padlock/auth/open/authorize?
 Token exchange:
 
 ```http
-POST /padlock/auth/open/token
+POST /stargate/auth/open/token
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code
@@ -200,7 +200,7 @@ Use this flow for CLI tools, TV apps, or any device with limited input capabilit
 ### Step 1: Request a Device Code
 
 ```http
-POST /padlock/auth/open/device/code
+POST /stargate/auth/open/device/code
 Content-Type: application/x-www-form-urlencoded
 
 client_id={client_slug}&scope=openid profile email
@@ -212,8 +212,8 @@ client_id={client_slug}&scope=openid profile email
 {
   "device_code": "GmRhmhcxhwAzkoEqiMEg_DnyEysNkuNhszIySk9eS",
   "user_code": "WDJB-MJHT",
-  "verification_uri": "https://solian.app/auth/device",
-  "verification_uri_complete": "https://solian.app/auth/device?code=WDJB-MJHT",
+  "verification_uri": "https://id.solian.app/device",
+  "verification_uri_complete": "https://id.solian.app/device?code=WDJB-MJHT",
   "expires_in": 600,
   "interval": 5
 }
@@ -235,7 +235,7 @@ For **confidential clients**, also include `client_secret`.
 In your application:
 
 ```
-Open https://solian.app/auth/device
+Open https://id.solian.app/device
 Enter code: WDJB-MJHT
 ```
 
@@ -244,7 +244,7 @@ If your device can open a URL, redirect to `verification_uri_complete` for a pre
 ### Step 3: Poll the Token Endpoint
 
 ```http
-POST /padlock/auth/open/token
+POST /stargate/auth/open/token
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=urn:ietf:params:oauth:grant-type:device_code
@@ -294,9 +294,9 @@ For **confidential clients**, also include `client_secret`.
 
 If you're building your own browser-side verification experience:
 
-- `GET /padlock/auth/open/device/code/{user_code}` — fetch request details
-- `POST /padlock/auth/open/device/code/{user_code}/approve` — approve (requires logged-in session)
-- `POST /padlock/auth/open/device/code/{user_code}/decline` — decline
+- `GET /stargate/auth/open/device/code/{user_code}` — fetch request details
+- `POST /stargate/auth/open/device/code/{user_code}/approve` — approve (requires logged-in session)
+- `POST /stargate/auth/open/device/code/{user_code}/decline` — decline
 
 Verification status response:
 
@@ -310,7 +310,7 @@ Verification status response:
   "expires_at": "2026-07-06T12:15:00Z",
   "expires_in": 534,
   "interval": 5,
-  "verification_uri": "https://solian.app/auth/device"
+  "verification_uri": "https://id.solian.app/device"
 }
 ```
 
@@ -321,7 +321,7 @@ Verification status response:
 Both flows return a `refresh_token`. Use it to get a new access token without user interaction:
 
 ```http
-POST /padlock/auth/open/token
+POST /stargate/auth/open/token
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=refresh_token
@@ -376,7 +376,7 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
 ## User Info Endpoint
 
 ```http
-GET /padlock/auth/open/userinfo
+GET /stargate/auth/open/userinfo
 Authorization: Bearer {access_token}
 ```
 
@@ -406,11 +406,11 @@ Key fields to look for:
 ```json
 {
   "issuer": "https://api.solian.app",
-  "authorization_endpoint": "https://api.solian.app/padlock/auth/open/authorize",
-  "token_endpoint": "https://api.solian.app/padlock/auth/open/token",
-  "userinfo_endpoint": "https://api.solian.app/padlock/auth/open/userinfo",
+  "authorization_endpoint": "https://id.solian.app/auth/authorize",
+  "token_endpoint": "https://api.solian.app/stargate/auth/open/token",
+  "userinfo_endpoint": "https://api.solian.app/stargate/auth/open/userinfo",
   "jwks_uri": "https://api.solian.app/.well-known/jwks",
-  "device_authorization_endpoint": "https://api.solian.app/padlock/auth/open/device/code",
+  "device_authorization_endpoint": "https://api.solian.app/stargate/auth/open/device/code",
   "grant_types_supported": [
     "authorization_code",
     "refresh_token",
@@ -461,7 +461,7 @@ class OAuthClient {
     });
 
     // Redirect to authorization endpoint
-    window.location.href = `/padlock/auth/open/authorize?${params}`;
+    window.location.href = `/stargate/auth/open/authorize?${params}`;
   }
 
   async handleCallback() {
@@ -478,7 +478,7 @@ class OAuthClient {
     const codeVerifier = sessionStorage.getItem('pkce_verifier');
 
     // Exchange code for tokens
-    const response = await fetch('/padlock/auth/open/token', {
+    const response = await fetch('/stargate/auth/open/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
@@ -527,7 +527,7 @@ class OAuthClient {
 
 ```javascript
 // Step 1: Request device code
-const device = await fetch("https://api.solian.app/padlock/auth/open/device/code", {
+const device = await fetch("https://api.solian.app/stargate/auth/open/device/code", {
   method: "POST",
   headers: { "Content-Type": "application/x-www-form-urlencoded" },
   body: new URLSearchParams({
@@ -544,7 +544,7 @@ let intervalMs = device.interval * 1000;
 while (true) {
   await new Promise((resolve) => setTimeout(resolve, intervalMs));
 
-  const tokenResponse = await fetch("https://api.solian.app/padlock/auth/open/token", {
+  const tokenResponse = await fetch("https://api.solian.app/stargate/auth/open/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({

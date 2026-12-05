@@ -17,12 +17,12 @@ https://api.solian.app/.well-known/openid-configuration
 | 用途 | URL |
 |------|-----|
 | Discovery | `https://api.solian.app/.well-known/openid-configuration` |
-| 授权 | `https://api.solian.app/padlock/auth/open/authorize` |
-| Token | `https://api.solian.app/padlock/auth/open/token` |
-| 用户信息 | `https://api.solian.app/padlock/auth/open/userinfo` |
+| 授权 | `https://id.solian.app/auth/authorize` |
+| Token | `https://api.solian.app/stargate/auth/open/token` |
+| 用户信息 | `https://api.solian.app/stargate/auth/open/userinfo` |
 | JWKS | `https://api.solian.app/.well-known/jwks` |
-| 设备授权 | `https://api.solian.app/padlock/auth/open/device/code` |
-| 验证页面 | `https://solian.app/auth/device` |
+| 设备授权 | `https://api.solian.app/stargate/auth/open/device/code` |
+| 验证页面 | `https://id.solian.app/device` |
 
 ## 客户端配置
 
@@ -96,7 +96,7 @@ function base64UrlEncode(buffer) {
 将用户引导至授权 URL：
 
 ```
-GET /padlock/auth/open/authorize?
+GET /stargate/auth/open/authorize?
     client_id={client_slug}&
     response_type=code&
     redirect_uri={redirect_uri}&
@@ -134,7 +134,7 @@ GET /padlock/auth/open/authorize?
 #### 步骤 5：用授权码换取 Token
 
 ```http
-POST /padlock/auth/open/token
+POST /stargate/auth/open/token
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code
@@ -170,7 +170,7 @@ grant_type=authorization_code
 对于能安全存储客户端密钥的服务端应用：
 
 ```
-GET /padlock/auth/open/authorize?
+GET /stargate/auth/open/authorize?
     client_id={client_slug}&
     response_type=code&
     redirect_uri={redirect_uri}&
@@ -181,7 +181,7 @@ GET /padlock/auth/open/authorize?
 Token 交换：
 
 ```http
-POST /padlock/auth/open/token
+POST /stargate/auth/open/token
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code
@@ -200,7 +200,7 @@ grant_type=authorization_code
 ### 步骤 1：请求设备码
 
 ```http
-POST /padlock/auth/open/device/code
+POST /stargate/auth/open/device/code
 Content-Type: application/x-www-form-urlencoded
 
 client_id={client_slug}&scope=openid profile email
@@ -212,8 +212,8 @@ client_id={client_slug}&scope=openid profile email
 {
   "device_code": "GmRhmhcxhwAzkoEqiMEg_DnyEysNkuNhszIySk9eS",
   "user_code": "WDJB-MJHT",
-  "verification_uri": "https://solian.app/auth/device",
-  "verification_uri_complete": "https://solian.app/auth/device?code=WDJB-MJHT",
+  "verification_uri": "https://id.solian.app/device",
+  "verification_uri_complete": "https://id.solian.app/device?code=WDJB-MJHT",
   "expires_in": 600,
   "interval": 5
 }
@@ -235,7 +235,7 @@ client_id={client_slug}&scope=openid profile email
 在应用中显示：
 
 ```
-请访问 https://solian.app/auth/device
+请访问 https://id.solian.app/device
 输入代码：WDJB-MJHT
 ```
 
@@ -244,7 +244,7 @@ client_id={client_slug}&scope=openid profile email
 ### 步骤 3：轮询 Token 端点
 
 ```http
-POST /padlock/auth/open/token
+POST /stargate/auth/open/token
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=urn:ietf:params:oauth:grant-type:device_code
@@ -294,9 +294,9 @@ grant_type=urn:ietf:params:oauth:grant-type:device_code
 
 如果要构建自己的浏览器端验证体验：
 
-- `GET /padlock/auth/open/device/code/{user_code}` — 获取请求详情
-- `POST /padlock/auth/open/device/code/{user_code}/approve` — 批准（需要已登录会话）
-- `POST /padlock/auth/open/device/code/{user_code}/decline` — 拒绝
+- `GET /stargate/auth/open/device/code/{user_code}` — 获取请求详情
+- `POST /stargate/auth/open/device/code/{user_code}/approve` — 批准（需要已登录会话）
+- `POST /stargate/auth/open/device/code/{user_code}/decline` — 拒绝
 
 验证状态响应：
 
@@ -310,7 +310,7 @@ grant_type=urn:ietf:params:oauth:grant-type:device_code
   "expires_at": "2026-07-06T12:15:00Z",
   "expires_in": 534,
   "interval": 5,
-  "verification_uri": "https://solian.app/auth/device"
+  "verification_uri": "https://id.solian.app/device"
 }
 ```
 
@@ -321,7 +321,7 @@ grant_type=urn:ietf:params:oauth:grant-type:device_code
 两种流程都返回 `refresh_token`。用它获取新的 access token 而无需用户交互：
 
 ```http
-POST /padlock/auth/open/token
+POST /stargate/auth/open/token
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=refresh_token
@@ -376,7 +376,7 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...
 ## 用户信息端点
 
 ```http
-GET /padlock/auth/open/userinfo
+GET /stargate/auth/open/userinfo
 Authorization: Bearer {access_token}
 ```
 
@@ -406,11 +406,11 @@ https://api.solian.app/.well-known/openid-configuration
 ```json
 {
   "issuer": "https://api.solian.app",
-  "authorization_endpoint": "https://api.solian.app/padlock/auth/open/authorize",
-  "token_endpoint": "https://api.solian.app/padlock/auth/open/token",
-  "userinfo_endpoint": "https://api.solian.app/padlock/auth/open/userinfo",
+  "authorization_endpoint": "https://id.solian.app/auth/authorize",
+  "token_endpoint": "https://api.solian.app/stargate/auth/open/token",
+  "userinfo_endpoint": "https://api.solian.app/stargate/auth/open/userinfo",
   "jwks_uri": "https://api.solian.app/.well-known/jwks",
-  "device_authorization_endpoint": "https://api.solian.app/padlock/auth/open/device/code",
+  "device_authorization_endpoint": "https://api.solian.app/stargate/auth/open/device/code",
   "grant_types_supported": [
     "authorization_code",
     "refresh_token",
@@ -461,7 +461,7 @@ class OAuthClient {
     });
 
     // 重定向到授权端点
-    window.location.href = `/padlock/auth/open/authorize?${params}`;
+    window.location.href = `/stargate/auth/open/authorize?${params}`;
   }
 
   async handleCallback() {
@@ -478,7 +478,7 @@ class OAuthClient {
     const codeVerifier = sessionStorage.getItem('pkce_verifier');
 
     // 用授权码换取 token
-    const response = await fetch('/padlock/auth/open/token', {
+    const response = await fetch('/stargate/auth/open/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
@@ -527,7 +527,7 @@ class OAuthClient {
 
 ```javascript
 // 步骤 1：请求设备码
-const device = await fetch("https://api.solian.app/padlock/auth/open/device/code", {
+const device = await fetch("https://api.solian.app/stargate/auth/open/device/code", {
   method: "POST",
   headers: { "Content-Type": "application/x-www-form-urlencoded" },
   body: new URLSearchParams({
@@ -544,7 +544,7 @@ let intervalMs = device.interval * 1000;
 while (true) {
   await new Promise((resolve) => setTimeout(resolve, intervalMs));
 
-  const tokenResponse = await fetch("https://api.solian.app/padlock/auth/open/token", {
+  const tokenResponse = await fetch("https://api.solian.app/stargate/auth/open/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({

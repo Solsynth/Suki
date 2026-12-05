@@ -4,8 +4,8 @@ title: ActivityPub
 
 # ActivityPub
 
-自 Solar Network 的服务端软件 DysonNetwork commit `fb15930` 开始，
-Solar Network 开始提供稳定的 ActivityPub 支持。
+自 DysonNetwork 时代起，Solar Network 的服务端软件就开始提供 ActivityPub 支持。
+当前的 LightHouse 后端保留了联邦能力，在客户端中标记为 **Beta**。
 
 这意味着你可以使用 Solar Network 作为联邦社交网络的一员参与和 Mastodon 以及其他软件实例的互动。
 

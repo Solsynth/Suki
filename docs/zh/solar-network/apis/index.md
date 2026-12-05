@@ -1,6 +1,8 @@
 ---
-title: Swagger 文档
-description: 基于 SwaggerGen 的自动生成文档
+title: API 参考
+description: Solar Network 后端各服务的 HTTP API 参考
+hide:
+  - toc
 ---
 
 本条目下列内容是提供给开发者阅读的，需要有一些技术基础才能理解。
@@ -9,5 +11,43 @@ description: 基于 SwaggerGen 的自动生成文档
 
     在开始使用 Solar Network 开发之前，请确保您已充分理解并同意 [Solar Network 开发者协议](https://solsynth.dev/zh/legal/solar-network-dev)
 
-自动生成的文档可能不好理解，但是最新，最全（毕竟是自动生成的）。
-你可以参考上方开发者服务章节综合阅读理解，如果实在不懂可以询问希尔。
+## 本节的组织方式
+
+Solar Network 运行在 **LightHouse** 上，这是开源的 Go 后端。LightHouse 由一组共享同一网关的小服务组成，因此所有接口都位于服务前缀之下：
+
+```
+https://api.solian.app/<服务名>/<路径>
+```
+
+服务实际收到的是 `/api/<路径>`。路由规则、认证方式和 WebSocket 细节请参阅[路由与网关](../developers/routing.md)。
+
+## 服务一览
+
+| 服务 | 负责内容 | API 参考 |
+|------|----------|----------|
+| **Stargate** | 账号、认证、OIDC、钱包、领域、签到与日历、成长系统、关系链、工单、NFC、E2EE/MLS | [Stargate API](stargate.md) |
+| **Sphere** | 帖子、发布者、时间线、标签、合集、问卷、贴图、直播、ActivityPub | [Sphere API](sphere.md) |
+| **Messager** | 聊天室、消息、表情反应、置顶、邀请、语音、实时通话 | [Messager API](messager.md) |
+| **Pulsar** | 播放记录、正在播放、Scrobble、歌词、媒体目录、收藏、Bangumi 同步 | [Pulsar API](pulsar.md) |
+| **Metoer** | 通知、推送投递（FCM/APNs/SOP）、通知偏好 | [Metoer API](metoer.md) |
+| **DysonFS** | 文件上传、存储池、配额、WebDAV、WOPI、S3 网关 | [DysonFS API](filesystem.md) |
+| **Blade** | 网关、服务发现、WebSocket 网关、L4 中继 | [Blade API](blade.md) |
+
+## 机器可读清单
+
+部分契约以清单形式发布，可以直接获取：
+
+| 清单 | 地址 |
+|------|------|
+| 权限键 | `https://api.solian.app/.well-known/permissions` |
+| 错误码 | `https://api.solian.app/.well-known/error-codes` |
+| OpenID 配置 | `https://api.solian.app/.well-known/openid-configuration` |
+| OpenID JWKS | `https://api.solian.app/.well-known/jwks` |
+| WebAuthn 关联源 | `https://api.solian.app/.well-known/webauthn` |
+| 服务中继 | `https://api.solian.app/relays` |
+
+## 关于自动生成文档
+
+旧 DysonNetwork 技术栈会在每个服务下提供 Swagger UI（`/swagger/<服务名>/…`）。LightHouse 重写后**不再提供运行时 Swagger**，这些地址现在会返回 404。
+
+本节页面由 LightHouse 仓库中的路由注册手工维护。DysonFS 仍保留了一部分 `swag` 注释，可以在 `internal/filesystem` 目录下用 `make swagger` 在本地生成，但生成结果只覆盖带注释的路由。如有疑问，请直接查看对应服务的路由文件。

@@ -2,7 +2,7 @@
 title: Realtime Call
 ---
 
-This document describes the Realtime Call API for voice/video calls in DysonNetwork. The implementation uses LiveKit as the underlying real-time communication provider.
+This document describes the Realtime Call API for voice/video calls in Solar Network. The implementation uses LiveKit as the underlying real-time communication provider.
 
 ## Overview
 
@@ -214,7 +214,7 @@ public class CallParticipant
 {
     public string Identity { get; set; }       // LiveKit identity (username)
     public string Name { get; set; }          // Display name
-    public Guid? AccountId { get; set; }      // DysonNetwork account ID
+    public Guid? AccountId { get; set; }      // Solar Network account ID
     public DateTime JoinedAt { get; set; }     // When participant joined
     public string? TrackSid { get; set; }      // Track SID for muting
     public SnChatMember? Profile { get; set; } // Chat member profile

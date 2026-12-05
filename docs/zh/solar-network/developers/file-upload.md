@@ -3,11 +3,40 @@ title: 文件上传
 description: 了解如何使用 DysonFS（Solar Network 的文件系统）来完成文件上传。
 ---
 
-通过网关访问时，将 `/api` 替换成服务 ID `/drive`。
+DysonFS 的服务名是 `drive`。通过网关访问时，把 `/api/<路径>` 换成 `/drive/<路径>`：
 
-原有的 `/api/tus` 接口已经过时，即将被移除。请使用新的 DysonFS 上传协议上传文件。
+```bash
+# 服务内路径
+POST /api/files/upload/direct
+# 网关路径
+POST https://api.solian.app/drive/files/upload/direct
+```
 
-DysonFS 支持**直接上传**（适用于小文件）和**分块上传**（适用于大文件）。
+旧的 `/api/tus` 接口已被移除。DysonFS 支持三种上传方式：**预签名上传**（推荐）、**直接上传**（小文件）和**分块上传**（大文件）。
+
+## 预签名上传（推荐）
+
+使用预签名上传时，文件内容会直接传到对象存储，不再经过 API 服务。
+
+### 1. 准备上传
+
+**端点：** `POST /api/files/upload/prepare`
+
+返回上传任务以及每个分片的预签名地址，还有上传时必须携带的请求头（包括 `Content-Type`）。
+
+### 2. 上传分片
+
+**端点：** `POST /api/files/upload/{taskId}/part`
+
+返回单个分片的预签名存储地址，直接把内容 `PUT` 到该地址即可。对所有分片重复此步骤。
+
+### 3. 完成上传
+
+**端点：** `POST /api/files/upload/{taskId}/complete`
+
+完成对象写入、执行媒体分析并返回 `CloudFile`。
+
+如果存储后端未配置直传，可以退回下面的直接上传或分块上传接口。
 
 ## 直接上传
 

@@ -4,7 +4,7 @@ title: ActivityPub
 
 # ActivityPub
 
-Starting from DysonNetwork commit `fb15930`, Solar Network's server-side software began providing stable ActivityPub support.
+Starting from the DysonNetwork era, Solar Network's server software has provided ActivityPub support. The current LightHouse backend keeps the federation surface and is labelled **Beta** in the client.
 
 This means you can use Solar Network as a member of the Fediverse to interact with Mastodon and other software instances.
 

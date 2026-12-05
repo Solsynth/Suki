@@ -53,3 +53,15 @@ Chat Pins allow room administrators to pin important messages for everyone to se
 - Pin events are broadcast to all room members via WebSocket
 - Pinned messages are displayed in a dedicated pins panel
 - Unpin a message at any time (same permissions required)
+
+## Voice messages and calls
+
+- Hold the microphone button to record a voice clip; it is uploaded and sent as an attachment with a waveform preview.
+- **Calls** use LiveKit. Start a call from the room menu; participants can be muted or removed by moderators.
+- Incoming calls ring through the system CallKit integration and can open in a separate desktop window.
+
+## Encrypted chats
+
+Chat rooms can be end-to-end encrypted with MLS. Room owners can enable it from the room menu, and members' devices exchange MLS key packages automatically. Encrypted rooms show placeholders on devices that do not hold the group state, and voice clips are not yet supported in encrypted rooms.
+
+See [Encrypted Chats](e2ee-chat.md) for the full behaviour.

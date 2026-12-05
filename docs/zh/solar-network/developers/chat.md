@@ -2,18 +2,18 @@
 title: 聊天同步与消息
 ---
 
-聊天消息由 `DysonNetwork.Messager` 服务处理。通过网关访问时，将 `/api` 替换为 `/messager/chat`。
+聊天消息由 **Messager** 服务处理。通过网关访问时，将 `/api` 替换为 `/messager/chat`。
 
 ## 架构概述
 
 实时消息通过 WebSocket 传递。同步端点用于离线优先恢复：
 
 ```
-客户端 <-- WebSocket (Ring) --> Messager（实时消息）
+客户端 <-- WebSocket (Blade) --> Messager（实时消息）
 客户端 <-- HTTP POST --> Messager（同步 / 缺失消息恢复）
 ```
 
-所有 WebSocket 包通过 Ring WebSocket 网关发送，设置 `endpoint = "DysonNetwork.Messager"`。
+所有 WebSocket 包通过 Blade 的 `/ws` 网关发送，设置 `endpoint = "messager"`。
 
 ## WebSocket 包
 
@@ -22,7 +22,10 @@ title: 聊天同步与消息
 | 类型 | 用途 | 响应 |
 |------|------|------|
 | `messages.send` | 发送聊天消息 | `messages.delivered`（确认）+ `messages.new`（广播） |
+| `messages.read` | 将聊天室标记为已读 | 向对端广播 `messages.read` |
 | `messages.typing` | 打字/说话/上传中指示器 | 广播到房间 |
+| `messages.subscribe` / `messages.unsubscribe` | 订阅/取消订阅聊天室实时事件 | 返回订阅确认 |
+| `messages.placeholder.update` / `messages.placeholder.finalize` | 更新或完成加密消息占位内容 | 广播到房间 |
 
 ### 入站（服务端 → 客户端）
 
@@ -31,17 +34,25 @@ title: 聊天同步与消息
 | `messages.new` | 新聊天消息 |
 | `messages.update` | 编辑的消息 |
 | `messages.delete` | 删除的消息 |
-| `messages.delivered` | 发送确认（完整的持久化 `SnChatMessage`） |
+| `messages.delivered` | 发送确认（完整的持久化消息） |
+| `messages.read` | 已读回执 |
 | `messages.typing` | 打字指示器 |
 | `messages.reaction.added` | 表情反应添加 |
 | `messages.reaction.removed` | 表情反应移除 |
+| `messages.pinned` / `messages.unpinned` | 置顶状态变化 |
+| `messages.placeholder.expired` | 加密占位内容过期 |
+| `system.member.joined` / `left` / `timed_out` | 成员变化 |
+| `system.chat.updated` | 聊天室信息变化 |
+| `system.call.member.joined` / `left` | 通话参与者变化 |
+| `system.mls.epoch_changed` | MLS 群组 epoch 推进 |
+| `chat.mls_payload_required` | 发送需要有效的 MLS 载荷 |
 
 ### WebSocket 包结构
 
 ```json
 {
     "type": "messages.send",
-    "endpoint": "DysonNetwork.Messager",
+    "endpoint": "messager",
     "data": {
       "chat_room_id": "...",
       "content": "Hello",
@@ -284,7 +295,7 @@ POST /messager/chat/sync
 ```json
 {
   "type": "messages.typing",
-  "endpoint": "DysonNetwork.Messager",
+  "endpoint": "messager",
   "data": {
     "chat_room_id": "...",
     "type": "typing"

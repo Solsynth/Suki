@@ -2,7 +2,7 @@
 title: 实时通话
 ---
 
-本文档介绍 Dysonnetwork 中用于语音/视频通话的实时通话 API。该实现使用 LiveKit 作为底层实时通信提供商。
+本文档介绍 Solar Network 中用于语音/视频通话的实时通话 API。该实现使用 LiveKit 作为底层实时通信提供商。
 
 ## 概述
 
@@ -214,7 +214,7 @@ public class CallParticipant
 {
     public string Identity { get; set; }       // LiveKit 身份（用户名）
     public string Name { get; set; }          // 显示名称
-    public Guid? AccountId { get; set; }      // DysonNetwork 账户 ID
+    public Guid? AccountId { get; set; }      // Solar Network 账户 ID
     public DateTime JoinedAt { get; set; }     // 参与者加入时间
     public string? TrackSid { get; set; }      // 用于静音的轨道 SID
     public SnChatMember? Profile { get; set; } // 聊天成员资料
