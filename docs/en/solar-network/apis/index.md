@@ -46,8 +46,12 @@ Some contracts are published as manifests instead of prose, and can be fetched d
 | WebAuthn related origins | `https://api.solian.app/.well-known/webauthn` |
 | Service relays | `https://api.solian.app/relays` |
 
-## A note on generated documentation
+## Interactive playground
 
-The old DysonNetwork stack served Swagger UI per service at `/swagger/<service>/…`. The LightHouse rewrite **does not expose runtime Swagger** — those URLs now return 404.
+The full spec is generated from the LightHouse route registrations and embedded in the [API Playground](playground.md). It includes request and response schemas resolved from the Go types, the shared error schema and the error-code registry.
 
-The pages in this section are maintained by hand from the route registrations in the LightHouse repository. DysonFS carries partial `swag` annotations and can still be rendered locally with `make swagger` inside `internal/filesystem`, but the generated document only covers annotated routes. When in doubt, read the router file for the service you are using.
+- [API Playground](playground.md) — try requests from the browser
+- [OpenAPI JSON](openapi.json) — download the machine-readable document
+- [Error codes](error-codes.md) — every registered code by category
+
+Runtime Swagger at `/swagger/<service>/…` is still retired. The playground is a static OpenAPI document served by this site and produced by `scripts/openapi-gen` in the Suki repository; rerun it when routes or models change.

@@ -46,8 +46,12 @@ https://api.solian.app/<服务名>/<路径>
 | WebAuthn 关联源 | `https://api.solian.app/.well-known/webauthn` |
 | 服务中继 | `https://api.solian.app/relays` |
 
-## 关于自动生成文档
+## 交互式调试台
 
-旧 DysonNetwork 技术栈会在每个服务下提供 Swagger UI（`/swagger/<服务名>/…`）。LightHouse 重写后**不再提供运行时 Swagger**，这些地址现在会返回 404。
+完整文档由 LightHouse 的路由注册生成，并嵌入 [API 调试台](playground.md)。其中包含根据 Go 类型解析的请求/响应 schema、共享的错误 schema 以及错误码注册表。
 
-本节页面由 LightHouse 仓库中的路由注册手工维护。DysonFS 仍保留了一部分 `swag` 注释，可以在 `internal/filesystem` 目录下用 `make swagger` 在本地生成，但生成结果只覆盖带注释的路由。如有疑问，请直接查看对应服务的路由文件。
+- [API 调试台](playground.md) —— 在浏览器中直接发起请求
+- [OpenAPI JSON](openapi.json) —— 下载机器可读文档
+- [错误码](error-codes.md) —— 按分类列出全部注册错误码
+
+`/swagger/<服务>/…` 的运行时 Swagger 仍然处于停用状态。调试台是由本站托管的静态 OpenAPI 文档，由 Suki 仓库中的 `scripts/openapi-gen` 生成；路由或模型变化后请重新运行。

@@ -74,5 +74,5 @@ Termian talks to the gateway at `https://api.solian.app` and uses Stargate (auth
 ## Related pages
 
 - [Quick Start](../solar-network/index.md) — account and platform basics
-- [Postal](../lightbeam/postal.md) — the mail service used by `termian mail`
+- [Postal](../solwatt/postal.md) — the mail service used by `termian mail`
 - [Chat](../solar-network/chat.md) — chat features in the official app

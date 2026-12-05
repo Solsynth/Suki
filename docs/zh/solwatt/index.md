@@ -44,7 +44,7 @@ SolWatt 使用你的 Solar Network 账号登录：
 
 !!! note "后端正在迁移"
 
-    Ideask 已围绕文件夹、页面与集合重建，GitHub App 同步也在服务端停用。SolWatt 的看板界面仍指向旧的看板 API，正在迁移到新模型。当前 API 请参阅 [Ideask](../lightbeam/ideask.md)。
+    Ideask 已围绕文件夹、页面与集合重建，GitHub App 同步也在服务端停用。SolWatt 的看板界面仍指向旧的看板 API，正在迁移到新模型。当前 API 请参阅 [Ideask](ideask.md)。
 
 ## 文件
 
@@ -69,8 +69,37 @@ SolWatt 使用你的 Solar Network 账号登录：
 
 Windows、Linux 与 Android 版本通过 Express 发布。iOS 与 macOS 使用 Xcode Cloud 构建归档，网页端也有构建。界面以桌面端为主，在小屏幕上会切换为底部栏与抽屉布局。
 
-## 相关页面
+## 后端服务
 
-- [Postal](../lightbeam/postal.md) —— 邮件标签页背后的邮件服务
-- [Persona](../lightbeam/persona.md) —— 邮件摘要背后的 AI 服务
-- [Ideask](../lightbeam/ideask.md)、[Valve](../lightbeam/valve.md)、[Flywheel](../lightbeam/flywheel.md) —— 工作区相关服务
+SolWatt 是客户端，其后端是 **LightBeam**——一组 Go 服务组成的单体仓库。它们与 LightHouse 采用相同的平台架构：每个域一个进程和一个数据库、编译期模块注册表，以及基于 Stargate 的认证。
+
+| 服务 | 产品 | 负责内容 | 端口 |
+|------|------|----------|------|
+| **Valve** | 工作区 | 工作区、成员、角色、套餐、配额 | `5201` / `7201` |
+| **Ideask** | 看板 | 文件夹、页面、集合、任务、评论、提醒 | `5246` / `7246` |
+| **Flywheel** | 云同步 | 端到端加密 blob 修订、保留策略、审计 | `5252` / `7252` |
+| **Persona** | AI | 智能体、会话、运行、SSE、记忆、网页搜索、计费 | `8090` / `9095` |
+| **Express** | 分发 | 商品、通道、发布、产物、评论、开发者门户 | `8080` / `9090` |
+| **ElecPostal** | Postal | 邮箱、JMAP/IMAP/POP3/SMTP、垃圾邮件、域名、配额 | `8080` / `9090`，以及邮件端口 |
+
+客户端通过 Blade 以服务名访问：
+
+```
+https://api.solian.app/valve/...
+https://api.solian.app/ideask/...
+https://api.solian.app/flywheel/...
+https://api.solian.app/persona/...
+https://api.solian.app/postal/...
+```
+
+Express 直接通过其分发主机访问（默认 `https://dx.solsynth.dev/api`）。
+
+## 服务页面
+
+- [Valve](valve.md) —— 工作区、成员与套餐
+- [Ideask](ideask.md) —— 文件夹、页面、集合与任务
+- [Flywheel](flywheel.md) —— 加密云存档
+- [Postal](postal.md) —— 邮件服务（ElecPostal）
+- [Persona](persona.md) —— 智能体运行时与 AI API
+- [Express](express.md) —— 应用分发与市场
+

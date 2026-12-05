@@ -44,7 +44,7 @@ The **Boards** tab is powered by Ideask. Boards contain groups (lanes) and an **
 
 !!! note "Backend in transition"
 
-    Ideask was rebuilt around folders, pages and collections, and the GitHub App sync was retired server-side. The board UI in SolWatt still targets the older board API and is being migrated to the new model. See [Ideask](../lightbeam/ideask.md) for the current API.
+    Ideask was rebuilt around folders, pages and collections, and the GitHub App sync was retired server-side. The board UI in SolWatt still targets the older board API and is being migrated to the new model. See [Ideask](ideask.md) for the current API.
 
 ## Files
 
@@ -69,8 +69,37 @@ The **Files** tab is the workspace Drive (DysonFS):
 
 Windows, Linux and Android builds are published through Express. iOS and macOS are archived with Xcode Cloud, and a web build exists for the browser. The interface is desktop-first but adapts to a bottom bar and drawer on small screens.
 
-## Related pages
+## Backend services
 
-- [Postal](../lightbeam/postal.md) — the mail service behind the Mail tab
-- [Persona](../lightbeam/persona.md) — the AI service behind mail summaries
-- [Ideask](../lightbeam/ideask.md), [Valve](../lightbeam/valve.md), [Flywheel](../lightbeam/flywheel.md) — the workspace services
+SolWatt is the client; its backend is **LightBeam**, a Go monorepo of services. They share the LightHouse platform architecture: one process and database per domain, a compile-time module registry, and Stargate-based authentication.
+
+| Service | Product | Owns | Ports |
+|---------|---------|------|-------|
+| **Valve** | Workspaces | Workspaces, members, roles, plans, quotas | `5201` / `7201` |
+| **Ideask** | Boards | Folders, pages, collections, tasks, comments, reminders | `5246` / `7246` |
+| **Flywheel** | Cloud sync | End-to-end encrypted blob revisions, retention, audit | `5252` / `7252` |
+| **Persona** | AI | Agents, conversations, runs, SSE, memories, web search, billing | `8090` / `9095` |
+| **Express** | Distribution | Products, channels, releases, artifacts, reviews, developer portal | `8080` / `9090` |
+| **ElecPostal** | Postal | Mailboxes, JMAP/IMAP/POP3/SMTP, spam, domains, quota | `8080` / `9090`, plus mail ports |
+
+Clients reach the services through Blade by service name:
+
+```
+https://api.solian.app/valve/...
+https://api.solian.app/ideask/...
+https://api.solian.app/flywheel/...
+https://api.solian.app/persona/...
+https://api.solian.app/postal/...
+```
+
+Express is reached directly at its distribution host (`https://dx.solsynth.dev/api` by default).
+
+## Service pages
+
+- [Valve](valve.md) — workspaces, members and plans
+- [Ideask](ideask.md) — folders, pages, collections and tasks
+- [Flywheel](flywheel.md) — encrypted cloud saves
+- [Postal](postal.md) — mail service (ElecPostal)
+- [Persona](persona.md) — agent runtime and AI API
+- [Express](express.md) — app distribution and marketplace
+
