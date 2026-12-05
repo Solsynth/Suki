@@ -18,6 +18,7 @@ Suki contains the Solsynth products' user guides and developer docs. It covers:
 | [SolWatt](solwatt/index.md) | The workspace app and its LightBeam backend services (mail, boards, files, AI) |
 | [GroovyBox](groovybox/index.md) | The cross-platform music player |
 | [Termian](termian/index.md) | The terminal client for Solian |
+| [MaidKit](maidkit/index.md) | The SSH server manager and operations workspace, with its MaidCafe cloud |
 | [GoatCraft](goatcraft/index.md) | The Solsynth Minecraft server |
 
 If you are new, start with the [Solar Network quick start](solar-network/index.md).

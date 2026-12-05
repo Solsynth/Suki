@@ -18,6 +18,7 @@ Suki 包含了 Solsynth 各产品的用户指南与开发者文档，目前涵�
 | [SolWatt](solwatt/index.md) | 工作区应用及其 LightBeam 后端服务（邮件、看板、文件、AI） |
 | [GroovyBox](groovybox/index.md) | 跨平台音乐播放器 |
 | [Termian](termian/index.md) | Solian 的终端客户端 |
+| [MaidKit](maidkit/index.md) | SSH 服务器管理与运维工作区，以及 MaidCafe 云端 |
 | [GoatCraft](goatcraft/index.md) | Solsynth 的 Minecraft 服务器 |
 
 如果你是第一次来，建议从 [Solar Network 快速开始](solar-network/index.md) 读起。
