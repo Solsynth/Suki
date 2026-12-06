@@ -113,7 +113,7 @@ POST https://api.solian.app/drive/files/upload/direct
 
 以 `multipart/form-data` 格式发送每个分块，包含 `chunk` 字段，内容为二进制数据。
 
-每个分块的大小应等于"创建上传任务"步骤中返回的 `chunk_size`，除了最后一个分块可能更小。
+每个分块的大小应等于"创建上传任务"步骤返回的 `chunk_size`，最后一个分块可以更小。
 
 上传从 `0` 到 `chunks_count - 1` 的所有分块。
 

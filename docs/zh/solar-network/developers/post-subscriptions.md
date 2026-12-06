@@ -7,7 +7,7 @@ description: "存在两种订阅模型："
 
 ## 概述
 
-存在两种订阅模型：
+订阅模型有两种：
 
 1. **`SnPostCategorySubscription`** — 订阅分类、标签或合集
 2. **`SnPostSubscription`** — 订阅单个帖子以获取更新通知
@@ -47,7 +47,7 @@ GET  /api/publishers/{publisherName}/collections/{slug}/subscription
 
 ### 规则
 
-- 每个用户每帖子只能有一个活跃订阅
+- 每个用户对每个帖子只能有一个活跃订阅
 - 重复订阅更新已有行
 - 用户必须能查看该帖子才能订阅
 - 操作者不会收到自己触发的通知

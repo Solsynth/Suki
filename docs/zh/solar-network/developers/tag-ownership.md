@@ -65,7 +65,7 @@ GET /api/posts/tags/{slug}
 PATCH /api/posts/tags/{slug}?pub={publisherName}
 ```
 
-仅拥有发布者的管理员/所有者可编辑。
+只有该标签所属发布者的管理员或所有者可以编辑。
 
 ### 认领标签
 
@@ -128,7 +128,7 @@ PATCH /api/admin/posts/tags/{slug}/event
 PATCH /api/admin/posts/tags/{slug}
 ```
 
-管理员可更新任何标签，无论所有权。
+管理员可以更新任何标签，不受所有权限制。
 
 ## 帖子创建时的验证
 

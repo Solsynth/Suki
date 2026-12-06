@@ -29,12 +29,12 @@ Solar Network Push (also called **SOP**, Solar Open Push, and served by the **Me
 
 - No third-party push token required
 - Works on any platform with an HTTP client
-- Account-scoped notification listing as source of truth
+- Notification history scoped to your account
 - Real-time delivery via SSE stream
 
 ## Key Behaviors
 
 - Solar Network Push deduplicates per device: when it is active, other real-time paths may not duplicate events
-- The list API is the source of truth for missed notifications
+- Use the list API to recover missed notifications
 - SSE is the live-update channel
 - Always reconnect and re-sync after disconnection

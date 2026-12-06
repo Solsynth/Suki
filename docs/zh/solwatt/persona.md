@@ -87,7 +87,7 @@ POST /v1/chat/completions
 POST /api/v1/chat/completions
 ```
 
-这是无状态接口，接受 `agent_id`、`model`、`messages`、`tools`、`server_tools`、`stream` 与 `overrides`，不会写入会话或运行记录。它接受普通 Bearer 令牌或作用域受限的 `sat_...` AI 凭据。
+这是无状态接口，接受 `agent_id`、`model`、`messages`、`tools`、`server_tools`、`stream` 与 `overrides`，不会写入会话或运行记录。它可以使用普通 Bearer 令牌或作用域受限的 `sat_...` AI 凭据。
 
 ### 记忆与搜索
 

@@ -5,11 +5,11 @@ description: SSH 服务器管理与运维工作区
 
 # MaidKit
 
-**MaidKit** 是一款安静、跨平台的 SSH 服务器管理与运维工作区。日常管理**完全基于 SSH**：服务器上不需要安装任何东西。当你需要全舰队指标、告警与推送通知时，可选的 [MaidCafe](maidcafe.md) 云层会添加一个轻量、仅主动向外连接的守护进程。
+**MaidKit** 是一款安静、跨平台的 SSH 服务器管理与运维工作区。日常管理**完全基于 SSH**：服务器上不需要安装任何东西。当你需要整个舰队的指标、告警与推送通知时，可选的 [MaidCafe](maidcafe.md) 云层会添加一个轻量守护进程，只主动向外连接。
 
 ## 平台
 
-MaidKit 支持 macOS、Windows、Linux、iOS/iPadOS、Android 与网页。原生版本拥有完整功能；浏览器版本无法直接建立 SSH 连接，需要通过 MaidCafe 守护进程或云端中继工作。
+MaidKit 支持 macOS、Windows、Linux、iOS/iPadOS、Android 与网页。原生版本功能完整；浏览器版本无法直接建立 SSH 连接，需要通过 MaidCafe 守护进程或云端中继连接。
 
 | 能力 | 桌面端 | 移动端 | 网页 |
 |------|--------|--------|------|
@@ -45,7 +45,7 @@ SSH 连接支持**跳板机**、**HTTP CONNECT** 与 **SOCKS5** 代理、**标�
 
 ## 终端
 
-每个标签页拥有独立的分屏布局。常用快捷键包括 `Ctrl/Cmd+T`（新建标签页）、`Ctrl/Cmd+D`（向右分屏）、`Ctrl/Cmd+1…9`（跳转标签页）以及 `Shift+Tab`（会话操作面板）。
+每个标签页都有独立的分屏布局。常用快捷键包括 `Ctrl/Cmd+T`（新建标签页）、`Ctrl/Cmd+D`（向右分屏）、`Ctrl/Cmd+1…9`（跳转标签页）以及 `Shift+Tab`（会话操作面板）。
 
 - 原生终端使用基于 libghostty 的 **MaidTerm**；网页使用 xterm3。
 - **tmux** 集成：在 tmux 中运行终端、分离/附加、切换窗口、关闭标签页后保持会话，并在附加时选择会话。
@@ -60,7 +60,7 @@ SSH 连接支持**跳板机**、**HTTP CONNECT** 与 **SOCKS5** 代理、**标�
 - 拖放上传、递归上传文件夹、暂停/继续/取消，以及可配置的冲突处理（询问、覆盖、保留两者）。
 - ZIP/TAR.GZ 压缩与解压操作。
 - 语法高亮编辑器，支持 JSON、YAML、TOML 的格式化与检查；超过 1 MB 的文件不能直接编辑。
-- 网页端通过 MaidCafe 文件 API 工作；`chmod`/`chown` 等仅限 SFTP 的操作不可用。
+- 网页端使用 MaidCafe 文件 API；`chmod`/`chown` 等仅限 SFTP 的操作不可用。
 
 ## 系统管理
 

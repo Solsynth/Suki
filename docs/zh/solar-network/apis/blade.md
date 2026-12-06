@@ -33,7 +33,7 @@ wss://api.solian.app/ws?namespace=dev.solsynth.solian&tk=<access-token>
 - `namespace` 按产品隔离连接注册表和在线状态。Solian 使用 `dev.solsynth.solian`。
 - 认证接受常用的 `Authorization` 请求头、`AuthToken` Cookie，或供浏览器和原生 WebSocket 客户端使用的 `?tk=`。
 - 网关会发送心跳 ping，长时间没有心跳的连接会过期。
-- 支持确认机制的客户端可以在连接时发送 `session.resume`，并对携带 `_ack_id` 的帧发送 `session.ack`，从而让 `messages.*` 获得至少一次投递。
+- 支持确认机制的客户端可以在连接时发送 `session.resume`，并对携带 `_ack_id` 的帧发送 `session.ack`，让 `messages.*` 实现至少一次投递。
 
 数据包格式、事件类型与确认协议详见[路由与网关](../developers/routing.md)和[聊天](../developers/chat.md)。
 

@@ -37,7 +37,7 @@ GET /messager/chat/{roomId}/messages/{messageId}/reactions
 
 返回带有 `sender` 的 `SnChatReaction` 对象。`X-Total` 头包含总数。
 
-公开未加密房间可选认证。私密/加密房间需要认证。
+公开的未加密房间认证可选，私密或加密房间必须认证。
 
 ### 添加或切换反应
 
@@ -105,7 +105,7 @@ DELETE /messager/chat/{roomId}/messages/{messageId}/reactions/{symbol}
 
 反应变更作为同步消息存储在房间中。通过全局同步端点（`POST /messager/chat/sync`）同步时，反应变更以 `messages.reaction.added` / `messages.reaction.removed` 消息类型传递。
 
-`meta.reactions_count` 已包含更新的快照——无需第二次补充。
+`meta.reactions_count` 已包含更新后的快照，无需再请求一次。
 
 ### 推荐客户端行为
 

@@ -165,7 +165,7 @@ DELETE /messager/chat/{roomId}/messages/{messageId}/reactions/{symbol}
 
 ### 同步集成
 
-反应变更作为同步消息存储在房间中。通过全局同步端点同步时，反应变更以 `messages.reaction.added` / `messages.reaction.removed` 消息类型传递。`meta.reactions_count` 已包含更新的快照——无需第二次补充。
+反应变更作为同步消息存储在房间中。通过全局同步端点同步时，反应变更以 `messages.reaction.added` / `messages.reaction.removed` 消息类型传递。`meta.reactions_count` 已包含更新后的快照，无需再请求一次。
 
 推荐客户端行为：
 - 使用 `meta.message_id` 定位目标消息
@@ -190,7 +190,7 @@ DELETE /messager/chat/{roomId}/messages/{messageId}/reactions/{symbol}
 
 ### 1. 房间列表同步
 
-同步用户加入的房间列表（非消息）。
+同步用户已加入的房间列表（不含消息）。
 
 ```
 POST /messager/chat/rooms/sync

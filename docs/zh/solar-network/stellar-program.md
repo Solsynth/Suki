@@ -7,8 +7,8 @@ description: Solar Network 的营生项目
 
 > *だって僕は星だから Stellar Stellar —— [Stellar Stellar](https://youtu.be/a51VH9BYzZA?si=yuFvOGtfkuU80hwb)*
 
-Stellar Program 又名恒星计划是 Solar Network 的会员系统，
-参与其的成员可以获得一些特殊的福利和权限以访问新功能。
+Stellar Program 又名恒星计划，是 Solar Network 的会员系统，
+参与的成员可以获得一些特殊福利和权限，用来访问新功能。
 
 ## 等级
 
@@ -39,15 +39,15 @@ Stellar Program 订阅分为三级，分别是 Stellar, Nova 和 Supernova。
 
 ## 获得
 
-用户有三种方式获得 Stellar Program，**在应用内通过源点购买**、**通过赞助支持 Solar Network 的开发时的赠品**，或者**通过兑换其他用户的礼物订阅**。
+用户有三种方式获得 Stellar Program：**在应用内通过源点购买**、**通过赞助 Solar Network 开发获得赠品**，或者**通过兑换其他用户的礼物订阅**。
 
 ::: warning 警告
-现在不再可以用过应用内**源点**购买的方式获得 Stellar Program Supernova，包括赠礼与自用。
+现在不再可以通过应用内**源点**购买获得 Stellar Program Supernova，包括赠礼与自用。
 :::
 
 ### 应用内购买
 
-应用内通过 Solarpay 来购买需要您提前设置好 PIN Code 以便支付订单。详情请转到「源点钱包」章节。
+在应用内通过 Solarpay 购买，需要你提前设置好 PIN Code 才能支付订单。详情请转到「源点钱包」章节。
 
 在应用内购买的价格为：
 
@@ -58,11 +58,11 @@ Stellar Program 订阅分为三级，分别是 Stellar, Nova 和 Supernova。
 ### 赞助开发时的赠品
 
 在通过赞助获得 Stellar Program 之前，
-您需要转到帐号设置中连接您要赞助要通过的平台的帐号，以便自动获取订单状态。
+你需要转到帐号设置中连接用于赞助的平台帐号，以便自动获取订单状态。
 
-尽管在回复购买的时候需要提供订单号，但是您仍需要链接对应的帐号来获得 Stellar Program 订阅。
+虽然回复购买时需要提供订单号，但你仍需要关联对应的帐号才能获得 Stellar Program 订阅。
 
-您可以通过以下的方式赞助小羊开发 Solar Network，并且获得 Stellar Program 订阅：
+你可以通过以下方式赞助小羊开发 Solar Network，并获得 Stellar Program 订阅：
 
 <iframe src="https://afdian.com/leaflet?slug=littlesheep" width="640" scrolling="no" height="200" frameborder="0"></iframe>
 
@@ -88,7 +88,7 @@ Stellar Program 订阅分为三级，分别是 Stellar, Nova 和 Supernova。
 
 1. 前往礼物兑换页面
 2. 输入礼物码
-3. 如果礼物有效且适用于你的账户，订阅将被激活
+3. 如果礼物有效且适用于你的帐号，订阅会自动激活
 
 ::: info 说明
 礼物码只能兑换一次。如果接收者已有活跃的订阅，礼物订阅将会**排队**，在当前订阅到期后自动激活。

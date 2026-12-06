@@ -27,7 +27,7 @@ go build -o termian .
 2. 在 `id.solian.app/device` 或 Solian 应用中批准。
 3. 会话保存在系统钥匙串中（无法使用时回退到 `$XDG_STATE_HOME/termian` 下的 `0600` 文件）。
 
-也可以使用 `termian login --password` 走密码/TOTP 挑战流程。登录界面按 `g` 可以游客身份浏览。
+也可以使用 `termian login --password` 走密码/TOTP 挑战流程。登录界面按 `g` 可以以游客身份浏览。
 
 刷新令牌会自动轮换；访问令牌不会写入磁盘。
 
@@ -67,7 +67,7 @@ TUI 标题为 **Solian Terminal**，包含六个标签页：
 
 ## 托管 SSH 模式
 
-`termian-server` 使用 Wish 通过 SSH 提供同一套 TUI。SSH 公钥必须已注册到你的 Solar Network 账号；服务器会通过 Stargate 的 `DyAccountKeyService.ExchangeSSHPublicKeyForSession` 将其换成会话。令牌仅保存在每个连接的内存中，不会写入磁盘。
+`termian-server` 使用 Wish 通过 SSH 提供同一套 TUI。SSH 公钥必须已注册到你的 Solar Network 账号；服务器会通过 Stargate 的 `DyAccountKeyService.ExchangeSSHPublicKeyForSession` 用它换取会话。令牌仅保存在每个连接的内存中，不会写入磁盘。
 
 ## 使用的服务
 

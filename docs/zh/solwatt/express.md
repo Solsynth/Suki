@@ -6,7 +6,7 @@ outline: false
 
 # Express
 
-**Express**（DistributionCenter）是 Solsynth 应用的发布控制面与市场。它保存发布者拥有的商品、通道、发布与产物，提供更新检查、评论与开发者门户，并把发布同步到 GitHub、GitLab、Gitea 与 webhook。
+**Express**（DistributionCenter）是 Solsynth 应用的发布控制面与市场。它保存发布者名下的商品、通道、发布与产物，提供更新检查、评论与开发者门户，并把发布同步到 GitHub、GitLab、Gitea 与 webhook。
 
 基础地址：默认 `https://dx.solsynth.dev/api`，也可以通过网关 `https://api.solian.app/express/...` 访问。
 

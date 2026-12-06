@@ -5,7 +5,7 @@ description: "Solar Network 使用 OAuth 2.0 / OpenID Connect 进行第三方应
 
 # OAuth 认证
 
-Solar Network 使用 OAuth 2.0 / OpenID Connect 进行第三方应用认证。本指南涵盖两种主要流程：**授权码**（适用于有后端的应用）和**设备码**（适用于 CLI/电视/输入受限设备）。
+Solar Network 使用 OAuth 2.0 / OpenID Connect 进行第三方应用认证。主要流程有两种：**授权码**（适用于有后端的应用）和**设备码**（适用于 CLI/电视/输入受限设备）。
 
 ## 端点
 
@@ -122,7 +122,7 @@ GET /stargate/auth/open/authorize?
 #### 步骤 3：用户认证并授权
 
 用户将：
-1. 如果未登录则进行登录
+1. 尚未登录时先登录
 2. 查看请求的权限
 3. 批准或拒绝授权
 
@@ -321,7 +321,7 @@ grant_type=urn:ietf:params:oauth:grant-type:device_code
 
 ## 刷新 Token
 
-两种流程都返回 `refresh_token`。用它获取新的 access token 而无需用户交互：
+两种流程都返回 `refresh_token`。用它获取新的 access token，无需用户交互：
 
 ```http
 POST /stargate/auth/open/token
@@ -398,13 +398,13 @@ Authorization: Bearer {access_token}
 
 ## OIDC Discovery
 
-始终以 discovery 文档作为端点 URL 和支持功能的真实来源：
+端点 URL 和支持功能始终以 discovery 文档为准：
 
 ```
 https://api.solian.app/.well-known/openid-configuration
 ```
 
-需要关注的关键字段：
+主要字段：
 
 ```json
 {

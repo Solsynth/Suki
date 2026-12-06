@@ -35,9 +35,9 @@ Solink 可以双向镜像你的 Bangumi 收藏：
 1. 在 **账号 → 账号关联** 中关联 Bangumi。
 2. 返回 **账号 → Solink → Bangumi 同步**。
 3. 选择双方都发生修改时的冲突策略：
-   - **以 Bangumi 为准** —— 用 Bangumi 的副本覆盖 Solink。
-   - **以 Solink 为准** —— 用 Solink 的副本覆盖 Bangumi。
-   - **以最新为准** —— 以最近编辑的一方为准。
+   - **以 Bangumi 为准**：用 Bangumi 的副本覆盖 Solink。
+   - **以 Solink 为准**：用 Solink 的副本覆盖 Bangumi。
+   - **以最新为准**：以最近编辑的一方为准。
 4. 开启**后台同步**或点击**立即同步**。
 
 动画、书籍、游戏与三次元收藏都会同步，包括状态、评分与短评。取消关联会停止后续同步，但已镜像到 Solink 的收藏会保留。

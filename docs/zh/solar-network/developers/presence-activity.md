@@ -85,4 +85,4 @@ LightHouse 中动态已迁移到 **Pulsar**。`account.presence.activities.updat
 
 - **Steam** — `POST /stargate/admin/accounts/presences/steam/scan`（另有 `/scan/:name` 与 `/scan-by-steam-id/:steamId`）
 
-扫描需要 `presences.scan` 权限，面向服务器的定时任务，而不是客户端。
+扫描需要 `presences.scan` 权限，供服务器定时任务使用，客户端不调用。

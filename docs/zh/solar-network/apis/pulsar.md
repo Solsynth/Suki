@@ -8,7 +8,7 @@ outline: false
 
 **Pulsar** 支撑 Solian 中名为 **Solink** 的媒体追踪功能：正在播放状态、Scrobble、评价、歌词、收藏、年度回顾，以及 Bangumi/Steam 集成。
 
-网关前缀：`https://api.solian.app/pulsar` —— 这一项比较特殊：Blade 会把 `/pulsar/*` 直接映射到 Pulsar 的 `/api/*`（而不是 `/api/<路径>`）。
+网关前缀：`https://api.solian.app/pulsar` —— Blade 会把 `/pulsar/*` 直接映射到 Pulsar 的 `/api/*`（而不是 `/api/<路径>`）。
 
 公开分享页还会通过 `/share/...` 和 `/m/...` 提供。
 

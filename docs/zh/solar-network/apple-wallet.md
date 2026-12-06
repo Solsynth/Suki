@@ -5,7 +5,7 @@ description: 将你的 Solar Network 会员卡添加到 Apple Wallet
 
 # Apple Wallet 通行证
 
-Solar Network 支持 Apple Wallet 集成，允许你将会员卡添加到 iPhone 的钱包应用中。
+Solar Network 支持 Apple Wallet，你可以把会员卡添加到 iPhone 的钱包应用。
 
 ## 下载通行证
 
@@ -21,7 +21,7 @@ Solar Network 支持 Apple Wallet 集成，允许你将会员卡添加到 iPhone
 
 ## PassKit 网络服务
 
-通行证支持通过 Apple 的 PassKit 网络服务自动更新。当你的会员状态发生变化时，通行证会自动在钱包应用中更新。
+通行证可以通过 Apple 的 PassKit 网络服务自动更新。会员状态变化后，钱包应用里的通行证会跟着更新。
 
 ## 要求
 

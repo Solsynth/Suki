@@ -33,7 +33,7 @@ disabled = ["app.solian.sphere.livestreams"]
 
 - `disabled` 的优先级始终高于 `enabled`。
 - `DefaultEnabled = true` 的模块默认开启，除非被禁用。
-- 通过 `Requires` 声明的依赖会在启动时校验；缺少依赖会让服务带着明确错误退出。
+- 通过 `Requires` 声明的依赖会在启动时校验；缺少依赖时服务会明确报错并退出。
 
 ## 运行时发现
 
@@ -59,7 +59,7 @@ GET /api/modules
 }
 ```
 
-请用它判断功能是否可用，而不是硬编码：某个部署可能没有直播、问卷或 Bangumi 同步。
+用它判断功能是否可用即可，不要硬编码：某个部署可能没有直播、问卷或 Bangumi 同步。
 
 ## 端口
 
