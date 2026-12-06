@@ -11,7 +11,7 @@ Solarpass console (`LightHouse/internal/stargate/web`) and
 ```bash
 bun install
 bun run dev        # http://localhost:5173
-bun run build      # production build in docs/.vitepress/dist
+bun run build      # production build in .vitepress/dist
 bun run preview    # serve the production build
 ```
 
@@ -30,7 +30,7 @@ For Cloudflare Pages, use:
 | Setting | Value |
 |---------|-------|
 | Build command | `bun run build` |
-| Build output directory | `docs/.vitepress/dist` |
+| Build output directory | `.vitepress/dist` |
 | Root directory | `/` |
 
 The autodetected `npx vitepress build` command also works through the root

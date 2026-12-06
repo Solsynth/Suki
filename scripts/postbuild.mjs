@@ -6,10 +6,12 @@
  * loads unchanged from the deeper path.
  */
 import { copyFile, mkdir, readdir } from "node:fs/promises";
-import { basename, join, relative } from "node:path";
+import { basename, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DIST = fileURLToPath(new URL("../docs/.vitepress/dist", import.meta.url));
+const DIST = process.argv[2]
+  ? resolve(process.cwd(), process.argv[2])
+  : fileURLToPath(new URL("../.vitepress/dist", import.meta.url));
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });

@@ -17,11 +17,14 @@ const run = promisify(execFile);
 export default defineConfig({
   ...base,
   srcDir: "docs",
-  outDir: "docs/.vitepress/dist",
+  outDir: ".vitepress/dist",
   cacheDir: "docs/.vitepress/cache",
   async buildEnd() {
     // The package script runs this separately; the root command needs it too.
-    const { stdout } = await run(process.execPath, ["scripts/postbuild.mjs"]);
+    const { stdout } = await run(process.execPath, [
+      "scripts/postbuild.mjs",
+      ".vitepress/dist",
+    ]);
     if (stdout.trim()) process.stdout.write(stdout);
   },
 });

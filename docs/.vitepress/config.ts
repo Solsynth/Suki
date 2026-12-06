@@ -177,6 +177,9 @@ export default defineConfig({
   description: DESCRIPTION,
   cleanUrls: true,
   lastUpdated: true,
+  // Both the package script and the root shim publish to the repository-root
+  // `.vitepress/dist`, which is what Cloudflare Pages expects.
+  outDir: "../.vitepress/dist",
   sitemap: { hostname: SITE },
   themeConfig: {
     ...sharedTheme,

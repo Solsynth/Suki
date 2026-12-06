@@ -16,4 +16,4 @@ check:
 	bun run check
 
 clean:
-	rm -rf docs/.vitepress/dist docs/.vitepress/cache
+	rm -rf .vitepress/dist .vitepress/cache docs/.vitepress/cache
