@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useData, withBase } from "vitepress";
+import { useSidebar } from "vitepress/theme-without-fonts";
 
 const { page, lang } = useData();
+const { hasSidebar } = useSidebar();
 const year = new Date().getFullYear();
 
 const locale = computed(() => (lang.value.startsWith("zh") ? "zh" : "en"));
@@ -113,7 +115,7 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
 </script>
 
 <template>
-  <footer class="site-footer">
+  <footer class="site-footer" :class="{ 'has-sidebar': hasSidebar }">
     <div class="footer-shell">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -225,6 +227,20 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
   margin-top: auto;
   border-top: 1px solid var(--color-line-soft);
   background: color-mix(in oklab, var(--color-base-200) 45%, transparent);
+}
+
+@media (min-width: 960px) {
+  .site-footer.has-sidebar {
+    padding-left: var(--vp-sidebar-width);
+  }
+}
+
+@media (min-width: 1440px) {
+  .site-footer.has-sidebar {
+    padding-left: calc(
+      (100% - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width)
+    );
+  }
 }
 
 .footer-shell {

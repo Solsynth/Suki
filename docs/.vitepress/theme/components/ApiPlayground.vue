@@ -57,15 +57,36 @@ const HTTP_METHODS = [
 ];
 const PARAM_GROUPS = ["path", "query", "header", "cookie"] as const;
 
-const { site, lang } = useData();
-const isZh = computed(() => lang.value.startsWith("zh"));
+const { lang, isDark } = useData();
+const locale = computed(() => (lang.value.startsWith("zh") ? "zh" : "en"));
+const isZh = computed(() => locale.value === "zh");
+const otherLocale = computed(() => (isZh.value ? "en" : "zh"));
+const homeHref = computed(() => withBase(`/${locale.value}/`));
+const docsHref = computed(() =>
+  withBase(`/${locale.value}/solar-network/apis/`),
+);
+const errorCodesHref = computed(() =>
+  withBase(`/${locale.value}/solar-network/apis/error-codes`),
+);
+const switchLocaleHref = computed(() =>
+  withBase(`/${otherLocale.value}/solar-network/apis/playground`),
+);
+
+function toggleTheme() {
+  isDark.value = !isDark.value;
+}
 
 const copy = computed(() =>
   isZh.value
     ? {
+        home: "首页",
+        docs: "文档",
+        errorCodes: "错误码",
+        switchLang: "EN",
+        switchTheme: "切换主题",
         kicker: "Solar Network API",
         title: "调试台",
-        lede: "选择一个接口，填入 Bearer 令牌，然后发送请求。下面的文档由 LightHouse 的路由注册生成，因此路径与 schema 就是网关实际提供的那些。",
+        response: "响应",
         download: "OpenAPI JSON",
         loading: "正在载入 OpenAPI 文档…",
         loadErrorTitle: "无法载入 API 文档。",
@@ -77,7 +98,7 @@ const copy = computed(() =>
         matching: "匹配",
         showMore: "显示更多",
         railEmpty: "没有匹配的接口。试试服务标签或更短的搜索词。",
-        tryIt: "试一试",
+        tryIt: "连接与鉴权",
         reset: "重置",
         server: "服务器",
         noServer: "规范中没有服务器",
@@ -111,9 +132,14 @@ const copy = computed(() =>
         corsHint: "如果这是 CORS 错误，说明网关没有允许当前来源。",
       }
     : {
+        home: "Home",
+        docs: "Docs",
+        errorCodes: "Error codes",
+        switchLang: "中文",
+        switchTheme: "Toggle appearance",
         kicker: "Solar Network API",
         title: "Playground",
-        lede: "Choose an endpoint, add a bearer token, and send the request. The document below is generated from LightHouse's route registrations, so the paths and schemas are the ones the gateway actually serves.",
+        response: "Response",
         download: "OpenAPI JSON",
         loading: "Loading the OpenAPI document…",
         loadErrorTitle: "Could not load the API document.",
@@ -125,7 +151,7 @@ const copy = computed(() =>
         matching: "matching",
         showMore: "Show more",
         railEmpty: "No endpoint matches. Try a service tag or a shorter query.",
-        tryIt: "Try it",
+        tryIt: "Connection & Auth",
         reset: "Reset",
         server: "Server",
         noServer: "No server in spec",
@@ -755,86 +781,162 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="api">
-    <header class="api-head">
-      <div class="api-head-copy">
-        <p class="api-kicker">
-          {{ copy.kicker }}
-        </p>
-        <h1 class="api-title">
-          {{ copy.title }}
-        </h1>
-        <p class="api-lede">
-          {{ copy.lede }}
-        </p>
+    <header class="api-topbar">
+      <div class="api-topbar-left">
+        <a :href="homeHref" class="api-home" :aria-label="copy.home">
+          <svg
+            class="api-home-arrow"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M12.5 5 7.5 10l5 5"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <svg
+            class="api-brand-mark"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="64" height="64" rx="16" fill="#f98900" />
+            <path
+              d="M13 20.2c7.2-2.3 13.2-1.7 18 1.7v25.4c-4.8-3.4-10.8-4-18-1.7V20.2Z"
+              fill="#171618"
+            />
+            <path
+              d="M51 20.2c-7.2-2.3-13.2-1.7-18 1.7v25.4c4.8-3.4 10.8-4 18-1.7V20.2Z"
+              fill="#171618"
+            />
+          </svg>
+          <span>{{ copy.home }}</span>
+        </a>
+        <span class="api-divider" aria-hidden="true" />
+        <div class="api-heading">
+          <h1 class="api-title">{{ copy.kicker }}</h1>
+          <span v-if="spec" class="api-version">v{{ spec.info?.version }}</span>
+        </div>
       </div>
-      <div class="api-meta">
-        <span v-if="spec" class="api-version">v{{ spec.info?.version }}</span>
+
+      <div class="api-topbar-right">
+        <a class="api-top-link" :href="docsHref">
+          {{ copy.docs }}
+        </a>
+        <a class="api-top-link" :href="errorCodesHref">
+          {{ copy.errorCodes }}
+        </a>
         <a class="api-download" :href="withBase('/openapi.json')" download>
           {{ copy.download }}
         </a>
-      </div>
-    </header>
-
-    <div v-if="loading" class="api-loading" aria-live="polite">
-      <div class="skeleton skeleton-head" />
-      <div class="skeleton skeleton-row" />
-      <div class="skeleton skeleton-row" />
-      <div class="skeleton skeleton-row short" />
-      <p>{{ copy.loading }}</p>
-    </div>
-
-    <div v-else-if="loadError" class="api-error">
-      <strong>{{ copy.loadErrorTitle }}</strong>
-      {{ loadError }}
-      <a :href="withBase('/openapi.json')">{{ copy.downloadInstead }}</a>.
-    </div>
-
-    <div v-else class="api-workspace">
-      <aside class="api-rail">
-        <div class="rail-search">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <a class="api-top-btn" :href="switchLocaleHref">
+          {{ copy.switchLang }}
+        </a>
+        <button
+          type="button"
+          class="api-top-btn api-theme-btn"
+          :aria-label="copy.switchTheme"
+          :title="copy.switchTheme"
+          @click="toggleTheme"
+        >
+          <svg v-if="isDark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle
-              cx="11"
-              cy="11"
-              r="6.5"
+              cx="12"
+              cy="12"
+              r="4"
               stroke="currentColor"
               stroke-width="1.8"
             />
             <path
-              d="m16 16 4 4"
+              d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M3 12h2M19 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
               stroke="currentColor"
               stroke-width="1.8"
               stroke-linecap="round"
             />
           </svg>
-          <input
-            v-model="query"
-            type="search"
-            :placeholder="copy.searchPlaceholder"
-            :aria-label="copy.searchLabel"
-            spellcheck="false"
-          />
-        </div>
+          <svg v-else viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
 
-        <div class="tag-rail" role="tablist" :aria-label="copy.servicesLabel">
-          <button
-            v-for="tag in tags"
-            :key="tag"
-            type="button"
-            class="tag-chip"
-            :class="{ active: tag === activeTag && !query }"
-            role="tab"
-            :aria-selected="tag === activeTag && !query"
-            @click="selectTag(tag)"
-          >
-            {{ tag }}
-            <span class="tag-count">{{ tagCounts[tag] }}</span>
-          </button>
-        </div>
+    <div v-if="loading" class="api-state-wrap">
+      <div class="api-loading" aria-live="polite">
+        <div class="skeleton skeleton-head" />
+        <div class="skeleton skeleton-row" />
+        <div class="skeleton skeleton-row" />
+        <div class="skeleton skeleton-row short" />
+        <p>{{ copy.loading }}</p>
+      </div>
+    </div>
 
-        <div class="rail-summary">
-          <span>{{ filteredOperations.length }} {{ copy.endpoints }}</span>
-          <span v-if="query">{{ copy.matching }} “{{ query }}”</span>
+    <div v-else-if="loadError" class="api-state-wrap">
+      <div class="api-error">
+        <strong>{{ copy.loadErrorTitle }}</strong>
+        {{ loadError }}
+        <a :href="withBase('/openapi.json')">{{ copy.downloadInstead }}</a>.
+      </div>
+    </div>
+
+    <div v-else class="api-workspace">
+      <aside class="api-rail">
+        <div class="rail-controls">
+          <div class="rail-search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle
+                cx="11"
+                cy="11"
+                r="6.5"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+              <path
+                d="m16 16 4 4"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <input
+              v-model="query"
+              type="search"
+              :placeholder="copy.searchPlaceholder"
+              :aria-label="copy.searchLabel"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="tag-rail" role="tablist" :aria-label="copy.servicesLabel">
+            <button
+              v-for="tag in tags"
+              :key="tag"
+              type="button"
+              class="tag-chip"
+              :class="{ active: tag === activeTag && !query }"
+              role="tab"
+              :aria-selected="tag === activeTag && !query"
+              @click="selectTag(tag)"
+            >
+              {{ tag }}
+              <span class="tag-count">{{ tagCounts[tag] }}</span>
+            </button>
+          </div>
+
+          <div class="rail-summary">
+            <span>{{ filteredOperations.length }} {{ copy.endpoints }}</span>
+            <span v-if="query">{{ copy.matching }} “{{ query }}”</span>
+          </div>
         </div>
 
         <div ref="railRef" class="endpoint-scroll">
@@ -878,8 +980,8 @@ onBeforeUnmount(() => {
         </div>
       </aside>
 
-      <div class="api-main">
-        <article v-if="selected" class="operation">
+      <div v-if="selected" class="api-stage">
+        <div class="api-request-pane">
           <header class="operation-head">
             <div class="operation-line">
               <span
@@ -904,12 +1006,30 @@ onBeforeUnmount(() => {
             </div>
           </header>
 
+          <div class="send-bar">
+            <button
+              type="button"
+              class="send"
+              :disabled="!canSend"
+              @click="send"
+            >
+              {{ sending ? copy.sending : copy.sendRequest }}
+            </button>
+            <button type="button" class="quiet" @click="resetRequest">
+              {{ copy.reset }}
+            </button>
+            <span v-if="missingPathParams.length" class="hint warning">
+              {{ copy.fillPath }} {{ missingPathParams.join(", ") }}.
+            </span>
+            <span v-else-if="bodyJsonError" class="hint warning">
+              {{ copy.fixJson }}
+            </span>
+            <span v-else class="hint">{{ copy.requestHint }}</span>
+          </div>
+
           <section class="panel">
             <div class="panel-head">
               <h3>{{ copy.tryIt }}</h3>
-              <button type="button" class="quiet" @click="resetRequest">
-                {{ copy.reset }}
-              </button>
             </div>
             <div class="request-grid">
               <label class="field">
@@ -1023,7 +1143,7 @@ onBeforeUnmount(() => {
               <textarea
                 v-model="bodyText"
                 class="textarea"
-                rows="10"
+                rows="12"
                 spellcheck="false"
                 :placeholder="bodyIsJson ? '{}' : 'Request body'"
               ></textarea>
@@ -1061,97 +1181,86 @@ onBeforeUnmount(() => {
               <SchemaTree :spec="spec" :schema="bodySchema" />
             </details>
           </section>
+        </div>
 
-          <div class="send-bar">
-            <button
-              type="button"
-              class="send"
-              :disabled="!canSend"
-              @click="send"
-            >
-              {{ sending ? copy.sending : copy.sendRequest }}
-            </button>
-            <span v-if="missingPathParams.length" class="hint warning">
-              {{ copy.fillPath }} {{ missingPathParams.join(", ") }}.
-            </span>
-            <span v-else-if="bodyJsonError" class="hint warning">
-              {{ copy.fixJson }}
-            </span>
-            <span v-else class="hint">{{ copy.requestHint }}</span>
+        <section class="api-response-pane" :aria-label="copy.response">
+          <div class="response-pane-head">
+            <span class="response-pane-title">{{ copy.response }}</span>
+            <template v-if="response">
+              <div class="response-status" :class="`tone-${statusTone}`">
+                <span class="status-code">{{ response.status ?? "ERR" }}</span>
+                <span class="status-text">{{
+                  response.statusText || response.error
+                }}</span>
+              </div>
+              <span class="response-duration">{{ response.duration }} ms</span>
+              <button
+                v-if="response.body"
+                type="button"
+                class="quiet response-copy"
+                @click="copyResponse"
+              >
+                {{ copied ? copy.copied : copy.copyBody }}
+              </button>
+            </template>
           </div>
 
-          <section class="response-panel">
-            <div v-if="!response" class="response-empty">
-              <p>{{ copy.emptyResponse }}</p>
+          <div v-if="!response" class="response-empty">
+            <p>{{ copy.emptyResponse }}</p>
+          </div>
+
+          <div v-else class="response-content">
+            <p class="response-url">
+              <code>{{ response.url }}</code>
+            </p>
+
+            <div v-if="response.error" class="response-error">
+              {{ response.error }}
+              <span class="response-error-hint">
+                {{ copy.corsHint }}
+              </span>
             </div>
+
             <template v-else>
-              <div class="response-head">
-                <div class="response-status" :class="`tone-${statusTone}`">
-                  <span class="status-code">{{
-                    response.status ?? "ERR"
-                  }}</span>
-                  <span class="status-text">{{
-                    response.statusText || response.error
-                  }}</span>
-                </div>
-                <span class="response-duration"
-                  >{{ response.duration }} ms</span
+              <div class="response-tabs">
+                <button
+                  type="button"
+                  :class="{ active: responseTab === 'body' }"
+                  @click="responseTab = 'body'"
                 >
-                <button type="button" class="quiet" @click="copyResponse">
-                  {{ copied ? copy.copied : copy.copyBody }}
+                  {{ copy.body }}
+                </button>
+                <button
+                  type="button"
+                  :class="{ active: responseTab === 'headers' }"
+                  @click="responseTab = 'headers'"
+                >
+                  {{ copy.headers }} ({{
+                    Object.keys(response.headers || {}).length
+                  }})
                 </button>
               </div>
-
-              <p class="response-url">
-                <code>{{ response.url }}</code>
-              </p>
-
-              <div v-if="response.error" class="response-error">
-                {{ response.error }}
-                <span class="response-error-hint">
-                  {{ copy.corsHint }}
-                </span>
+              <pre
+                v-if="responseTab === 'body'"
+                class="response-body"
+              ><code v-html="highlightedBody || escapeHtml(copy.emptyBody)"></code></pre>
+              <div v-else class="response-headers">
+                <div
+                  v-for="(value, key) in response.headers"
+                  :key="key"
+                  class="header-row"
+                >
+                  <span class="header-key">{{ key }}</span>
+                  <span class="header-value">{{ value }}</span>
+                </div>
               </div>
-
-              <template v-else>
-                <div class="response-tabs">
-                  <button
-                    type="button"
-                    :class="{ active: responseTab === 'body' }"
-                    @click="responseTab = 'body'"
-                  >
-                    {{ copy.body }}
-                  </button>
-                  <button
-                    type="button"
-                    :class="{ active: responseTab === 'headers' }"
-                    @click="responseTab = 'headers'"
-                  >
-                    {{ copy.headers }} ({{
-                      Object.keys(response.headers || {}).length
-                    }})
-                  </button>
-                </div>
-                <pre
-                  v-if="responseTab === 'body'"
-                  class="response-body"
-                ><code v-html="highlightedBody || escapeHtml(copy.emptyBody)"></code></pre>
-                <div v-else class="response-headers">
-                  <div
-                    v-for="(value, key) in response.headers"
-                    :key="key"
-                    class="header-row"
-                  >
-                    <span class="header-key">{{ key }}</span>
-                    <span class="header-value">{{ value }}</span>
-                  </div>
-                </div>
-              </template>
             </template>
-          </section>
-        </article>
+          </div>
+        </section>
+      </div>
 
-        <div v-else class="operation-empty">
+      <div v-else class="operation-empty-wrap">
+        <div class="operation-empty">
           <h2>{{ copy.chooseEndpoint }}</h2>
           <p>
             {{ copy.chooseEndpointDesc }}
@@ -1168,101 +1277,202 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .api {
-  width: 100%;
-  max-width: 88rem;
-  margin-inline: auto;
-}
-
-.api-head {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 2rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--color-line-soft);
-  margin-bottom: 1.5rem;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-base-100);
 }
 
-.api-kicker {
-  margin: 0 0 0.35rem;
-  color: var(--color-primary);
-  font-size: 0.75rem;
+.api-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 54px;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--color-line-soft);
+  background: color-mix(in oklab, var(--color-base-100) 90%, transparent);
+  flex-shrink: 0;
+}
+
+.api-topbar-left,
+.api-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.api-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 32px;
+  padding: 0 0.7rem 0 0.45rem;
+  border: 1px solid var(--color-line-soft);
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-base-200) 65%, transparent);
+  color: var(--color-base-content);
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.api-home:hover {
+  border-color: var(--color-line);
+  background: var(--color-base-200);
+  color: var(--color-primary);
+}
+
+.api-home-arrow {
+  width: 15px;
+  height: 15px;
+  color: var(--color-faint);
+}
+
+.api-brand-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.api-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--color-line-soft);
+  flex-shrink: 0;
+}
+
+.api-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
 .api-title {
   margin: 0;
   color: var(--color-base-content);
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
-}
-
-.api-lede {
-  margin: 0.75rem 0 0;
-  max-width: 42rem;
-  color: var(--color-dim);
   font-size: 0.9375rem;
-  line-height: 1.65;
-}
-
-.api-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
-  flex-shrink: 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .api-version {
+  padding: 0.1rem 0.4rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-base-200) 80%, transparent);
   color: var(--color-faint);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
+  flex-shrink: 0;
 }
 
-.api-download {
+.api-top-link {
   display: inline-flex;
   align-items: center;
   height: 30px;
-  padding: 0 0.7rem;
+  padding: 0 0.55rem;
+  border-radius: 9999px;
+  color: var(--color-faint);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.api-top-link:hover {
+  color: var(--color-base-content);
+  background: color-mix(in oklab, var(--color-base-200) 75%, transparent);
+}
+
+.api-download,
+.api-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 0.65rem;
   border: 1px solid var(--color-line-soft);
   border-radius: 9999px;
+  background: transparent;
   color: var(--color-dim);
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
   transition:
     color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 
-.api-download:hover {
+.api-download:hover,
+.api-top-btn:hover {
   color: var(--color-primary);
   border-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 6%, transparent);
+}
+
+.api-theme-btn {
+  width: 30px;
+  padding: 0;
+}
+
+.api-theme-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.api-state-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
 }
 
 .api-workspace {
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: start;
+  grid-template-columns: 310px minmax(0, 1fr);
+  overflow: hidden;
 }
 
 .api-rail {
-  position: sticky;
-  top: calc(var(--vp-nav-height) + 1rem);
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - var(--vp-nav-height) - 2rem);
+  min-height: 0;
+  border-right: 1px solid var(--color-line-soft);
+  background: color-mix(in oklab, var(--color-base-200) 32%, transparent);
+}
+
+.rail-controls {
+  padding: 0.85rem 0.85rem 0.4rem;
+  flex-shrink: 0;
 }
 
 .endpoint-scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 0.35rem;
+  padding: 0 0.5rem 1.5rem 0.85rem;
   scrollbar-width: thin;
 }
 
@@ -1486,8 +1696,69 @@ onBeforeUnmount(() => {
   line-height: 1.5;
 }
 
-.api-main {
+.api-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.api-request-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem 2.5rem;
+  scrollbar-width: thin;
+}
+
+.api-response-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--color-line-soft);
+  background: color-mix(in oklab, var(--color-base-200) 28%, transparent);
+  overflow: hidden;
+}
+
+.response-pane-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.65rem 1.25rem;
+  border-bottom: 1px solid var(--color-line-soft);
+  flex-shrink: 0;
+}
+
+.response-pane-title {
+  color: var(--color-faint);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.response-copy {
+  margin-left: auto;
+}
+
+.response-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 1.25rem 1.25rem;
+  overflow: hidden;
+}
+
+.operation-empty-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
 }
 
 .operation-head {
@@ -1824,28 +2095,20 @@ onBeforeUnmount(() => {
   color: var(--color-base-content);
 }
 
-.response-panel {
-  margin-top: 1.1rem;
-  padding: 1.1rem 1.15rem;
-  border-radius: var(--radius-input);
-  background: color-mix(in oklab, var(--color-base-200) 58%, transparent);
-}
-
 .response-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
   color: var(--color-faint);
   font-size: 0.8125rem;
+  text-align: center;
 }
 
 .response-empty p {
   margin: 0;
   color: inherit;
-}
-
-.response-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
 }
 
 .response-status {
@@ -1951,8 +2214,11 @@ onBeforeUnmount(() => {
 }
 
 .response-body {
+  flex: 1;
+  min-height: 0;
   margin: 0;
   padding: 0.9rem 1rem;
+  border: 1px solid var(--color-line-soft);
   border-radius: 12px;
   background: var(--color-base-100);
   color: var(--color-dim);
@@ -1961,7 +2227,7 @@ onBeforeUnmount(() => {
   line-height: 1.65;
   white-space: pre-wrap;
   word-break: break-word;
-  overflow-x: auto;
+  overflow: auto;
 }
 
 :deep(.json-key) {
@@ -1985,7 +2251,11 @@ onBeforeUnmount(() => {
 }
 
 .response-headers {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-line-soft);
   border-radius: 12px;
   background: var(--color-base-100);
 }
@@ -2091,44 +2361,77 @@ onBeforeUnmount(() => {
   font-weight: 700;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
+  .api-stage {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .api-request-pane {
+    overflow: visible;
+  }
+
+  .api-response-pane {
+    border-left: 0;
+    border-top: 1px solid var(--color-line-soft);
+    overflow: visible;
+  }
+
+  .response-content {
+    overflow: visible;
+  }
+
+  .response-body {
+    max-height: 28rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .api {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
   .api-workspace {
     grid-template-columns: 1fr;
+    overflow: visible;
   }
 
   .api-rail {
-    position: static;
-    max-height: 480px;
+    max-height: 440px;
+    border-right: 0;
     border-bottom: 1px solid var(--color-line-soft);
-    padding-bottom: 0.75rem;
+  }
+
+  .api-stage {
+    height: auto;
+    overflow: visible;
+  }
+
+  .api-top-link {
+    display: none;
   }
 }
 
 @media (max-width: 700px) {
-  .api-head {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1rem;
+  .api-topbar {
+    padding: 0 0.75rem;
   }
 
-  .api-meta {
-    align-items: flex-start;
-    flex-direction: row;
-    gap: 0.75rem;
+  .api-download,
+  .api-version {
+    display: none;
+  }
+
+  .api-request-pane {
+    padding: 1rem;
   }
 
   .request-grid,
   .param-grid,
   .form-grid {
     grid-template-columns: 1fr;
-  }
-
-  .response-head {
-    align-items: flex-start;
-  }
-
-  .response-head .quiet {
-    margin-left: 0;
   }
 
   .header-row {

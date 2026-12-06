@@ -61,14 +61,12 @@ const enTheme = {
   ...sharedTheme,
   nav: [
     {
-      text: "Solar Network",
-      link: "/en/solar-network/",
-      activeMatch: "/en/solar-network/",
-    },
-    { text: "SolWatt", link: "/en/solwatt/", activeMatch: "/en/solwatt/" },
-    {
       text: "Products",
+      activeMatch:
+        "^/en/(solar-network/(?!apis/)|solwatt/|groovybox/|termian/|maidkit/|goatcraft/)",
       items: [
+        { text: "Solar Network", link: "/en/solar-network/" },
+        { text: "SolWatt", link: "/en/solwatt/" },
         { text: "GroovyBox", link: "/en/groovybox/" },
         { text: "Termian", link: "/en/termian/" },
         { text: "MaidKit", link: "/en/maidkit/" },
@@ -119,14 +117,12 @@ const zhTheme = {
   ...sharedTheme,
   nav: [
     {
-      text: "Solar Network",
-      link: "/zh/solar-network/",
-      activeMatch: "/zh/solar-network/",
-    },
-    { text: "SolWatt", link: "/zh/solwatt/", activeMatch: "/zh/solwatt/" },
-    {
       text: "产品",
+      activeMatch:
+        "^/zh/(solar-network/(?!apis/)|solwatt/|groovybox/|termian/|maidkit/|goatcraft/)",
       items: [
+        { text: "Solar Network", link: "/zh/solar-network/" },
+        { text: "SolWatt", link: "/zh/solwatt/" },
         { text: "GroovyBox", link: "/zh/groovybox/" },
         { text: "Termian", link: "/zh/termian/" },
         { text: "MaidKit", link: "/zh/maidkit/" },

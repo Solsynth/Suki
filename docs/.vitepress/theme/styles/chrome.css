@@ -45,6 +45,26 @@
   background: transparent;
 }
 
+#app .VPNavBar .title {
+  position: static;
+  display: flex;
+  align-items: center;
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: transparent;
+}
+
+#app .VPNavBar .content {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+#app .VPNavBar .content-body {
+  height: 100%;
+  background: transparent;
+}
+
 @media (min-width: 960px) {
   #app .VPNavBar.has-sidebar .container {
     max-width: 76rem;
@@ -56,6 +76,15 @@
     width: auto;
     height: auto;
     padding: 0;
+    background: transparent;
+  }
+
+  #app .VPNavBar.has-sidebar .content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #app .VPNavBar:not(.home.top) .content-body {
     background: transparent;
   }
 }
@@ -158,13 +187,19 @@
   padding-left: 1rem;
 }
 
+#app .VPNavBarSearch #local-search {
+  display: flex;
+  align-items: center;
+}
+
 #app .DocSearch-Button {
-  height: 36px;
+  width: auto;
+  height: 34px;
   margin: 0;
-  padding: 0 12px;
+  padding: 0 10px 0 11px;
   border: 1px solid transparent;
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--color-base-200) 55%, transparent);
+  background: color-mix(in oklab, var(--color-base-200) 65%, transparent);
   color: var(--color-faint);
   transition:
     background-color var(--duration-fast) var(--ease-out),
@@ -404,16 +439,17 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0;
-  line-height: 1.4;
-  margin-bottom: 0.5rem;
+  line-height: 24px;
+  height: 24px;
+  margin-bottom: 8px;
 }
 
 #app .VPDocAsideOutline .outline-link {
   color: var(--color-faint);
   font-size: 0.8125rem;
   font-weight: 500;
-  line-height: 1.45;
-  padding: 3px 0;
+  line-height: 28px;
+  padding: 0;
 }
 
 #app .VPDocAsideOutline .outline-link:hover,
@@ -422,6 +458,8 @@
 }
 
 #app .VPDocAsideOutline .outline-marker {
+  height: 16px;
+  margin-top: -1px;
   background: var(--color-primary);
 }
 
@@ -604,29 +642,13 @@ body .VPLocalSearchBox .result.selected {
 
 /* ── API playground page ───────────────────────────────────────────────── */
 
-#app .api-page .VPDoc {
-  padding-top: calc(var(--vp-nav-height) + 8px);
+#app .api-page .VPNav,
+#app .api-page .VPLocalNav {
+  display: none;
 }
 
-#app .api-page .VPDoc .container {
-  max-width: 90rem;
-}
-
-#app .api-page .VPDoc .content {
-  width: 100%;
-  max-width: none;
-}
-
-#app .api-page .VPDoc .content-container {
-  max-width: 90rem;
-}
-
-#app .api-page .VPDoc .content {
-  padding-bottom: 5rem;
-}
-
-#app .api-page .vp-doc > *:not(:has(.api)) {
-  max-width: 46rem;
+#app .api-page .VPContent {
+  padding-top: 0;
 }
 
 @media (min-width: 768px) {
