@@ -90,7 +90,7 @@ Postal counts message text, headers, recipients and manifest metadata; attachmen
 
 ## AI summaries
 
-When Persona is configured, incoming mail can be summarized on the server and the summary is stored on the message and used as a list preview. It is opt-in and metered by Persona billing.
+When Persona is configured, the server can summarize incoming mail, store the summary on the message and use it as a list preview. It is opt-in and metered by Persona billing.
 
 ## Events and notifications
 

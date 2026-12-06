@@ -7,21 +7,15 @@ description: "Control how you receive different types of notifications. You can 
 
 Control how you receive different types of notifications. You can adjust these settings in your Account Settings.
 
-## Introduction
+## Notification Levels
 
-You can set the delivery method for different notification types:
-
-- **Normal** - Receive fully (Stored + Push + Real-time notifications)
-- **Silent** - Store only (No push, no real-time notifications)
-- **Muted** - Completely off (Not stored, not sent)
-
-## Three Notification Levels
+You can set a delivery level for each notification type:
 
 | Level | Description |
 |-------|-------------|
-| Normal | You will receive push notifications and real-time alerts, and they will be saved in your notification history. |
-| Silent | Notifications are only saved to the Notification Center without disturbing you (no push, no alerts). |
-| Muted | You will not receive or save this type of notification at all. |
+| Normal | You receive push notifications and real-time alerts, and they are saved in your notification history. |
+| Silent | Notifications are saved to the Notification Center only, with no push or alerts. |
+| Muted | This type of notification is neither sent nor saved. |
 
 ## Common Notification Types
 
@@ -41,7 +35,7 @@ You can set the delivery method for different notification types:
 
 ## How to Set Up
 
-You can manage these notification preferences in your settings:
+To change a level:
 
 1. Go to **Account** > **Account Settings** > **Notification Preferences**
 2. Find the notification type you want to adjust

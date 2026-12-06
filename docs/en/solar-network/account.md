@@ -25,7 +25,7 @@ You can create an account within Solian. To create an account, you need to provi
 - **Display Name:** There are few restrictions on the display name; any 4-32 characters will suffice.
 - **Email:** Please provide a valid email address, as you will need to receive a registration confirmation email.
   To enforce the policy against creating sub-accounts, this email must be globally unique.
-- **Password:** The account password used for future logins. Please ensure it is secure.
+- **Password:** The password you will use to log in. Make sure it is secure.
 
 After registering an account, you need to check the inbox of your bound email for a message from the Solarpass service,
 which contains a link to confirm your registration. Before you use this link to confirm your registration, your account will lack permissions,
@@ -33,7 +33,7 @@ causing most features to be unusable. Any errors generated during this time are 
 
 ### Logging In
 
-Solar Network uses a self-developed Multi-Factor Authentication (MFA) system, which is more convenient than traditional Two-Factor Authentication (2FA). You can choose any verification factor that is convenient for you to log in.
+Solar Network uses a self-developed Multi-Factor Authentication (MFA) system. You can log in with whichever verification factor is convenient for you.
 
 See the [Multi-Factor Login](./multi-factor-login.md) guide for a detailed explanation of how login works, cross-device approval, trust levels, and token management.
 
@@ -50,8 +50,6 @@ The Account Recovery Code is an important security backup for your account. When
 - If you change your phone and cannot receive email verification codes or app codes.
 - If you accidentally delete your authenticator app.
 - If you temporarily cannot access your email.
-
-The recovery code ensures you always have a way to regain access to your account.
 
 #### How to Enable Recovery Code
 
@@ -96,10 +94,10 @@ A recovery code becomes invalid after a single use. If you need a new recovery c
 
 ### Deleting an Account
 
-You may want to delete your Solarpass account because you no longer need it. This is divided into two sections:
+If you no longer need your Solarpass account, you can delete it.
 
-- Things to know when deleting an account.
-- How to delete my account.
+- Things to know before deleting an account.
+- How to delete your account.
 
 ### Things to Note When Deleting an Account
 

@@ -5,7 +5,7 @@ description: Solar Network's native push notification system
 
 # Solar Network Push
 
-Solar Network Push (also called **SOP**, Solar Open Push, and served by the **Metoer** service) is the platform's native notification delivery system. Unlike third-party push services (APNs, FCM), Solar Network Push doesn't require external push tokens — it works directly with your authenticated session.
+Solar Network Push (also called **SOP**, Solar Open Push, and served by the **Metoer** service) is the platform's native notification delivery system. Unlike third-party push services (APNs, FCM), Solar Network Push doesn't require external push tokens: it works directly with your authenticated session.
 
 ## Endpoints
 
@@ -34,7 +34,7 @@ Solar Network Push (also called **SOP**, Solar Open Push, and served by the **Me
 
 ## Key Behaviors
 
-- Solar Network Push has device-aware deduplication — if Solar Network Push is active, other real-time paths may not duplicate events
+- Solar Network Push deduplicates per device: when it is active, other real-time paths may not duplicate events
 - The list API is the source of truth for missed notifications
 - SSE is the live-update channel
 - Always reconnect and re-sync after disconnection

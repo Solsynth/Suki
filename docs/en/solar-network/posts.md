@@ -5,15 +5,13 @@ description: Learn about Posts, the primary community feature on Solar Network.
 
 # Posts, Publishing & Discovery
 
-Posts are the main content type featured on the Explore page. Posts belong to Publishers and will respect the Publisher's specific settings.
+Posts are the main content type on the Explore page. Every post belongs to a Publisher, and that Publisher's settings apply to it.
 
 ## Content
 
 Solar Network posts support full CommonMark, parts of GitHub Flavored Markdown, as well as some custom syntax.
 
 ### Solar Network Flavored Markdown
-
-This section introduces Solar Network's special Markdown syntax.
 
 #### Highlight
 Similar to Obsidian, use the `==Text==` syntax.
@@ -30,23 +28,23 @@ You can use stickers in your posts as well—simply type the placeholder, for ex
 
 #### Post Attachments
 Use the standard Markdown syntax `![](url)`.
-However, if you enter `solian://files/<id>` as the URL, it will load our native attachment preview for a better display experience, including features like zooming.
+However, if you use `solian://files/<id>` as the URL, it loads our native attachment preview instead, which supports zooming.
 
 ### Attachments
 
-Solar Network posts support a wide variety of file types, from images and audio to general files. All are supported, and you can mix and match them, adding up to 16 attachments at once! <del>Way ahead of the competition.</del>
+Posts can hold images, audio and general files, and you can mix them, with up to 16 attachments per post. <del>Way ahead of the competition.</del>
 
-For posts containing only images, the client will use a featured carousel display. For posts with mixed attachments, the client will fall back to a standard horizontal scroll list to ensure usability.
+Posts with only images use a carousel. Posts with mixed attachments fall back to a horizontal scroll list.
 
 ### Tags & Categories
 
-Adding tags and categories to your posts helps our recommendation algorithm suggest your content to interested users, increasing your initial exposure.
+Tags and categories help the recommendation algorithm suggest your posts to interested users and can raise your initial exposure.
 
 However, abusing tags and categories violates the ToS and may result in warnings or suspension. Don't be naughty!
 
 ## Feed Ranking Algorithm
 
-Solar Network's feed (timeline) ranking uses a multi-level scoring system to ensure we recommend the most relevant and interesting content to you.
+Solar Network's feed (timeline) uses a multi-level scoring system to rank posts.
 
 ### Ranking Modes
 
@@ -89,11 +87,11 @@ The system tracks your interest in the following:
 Interests decay over time, so your recent behavior influences recommendations more than your past behavior.
 
 #### Publisher Bonus
-A Publisher's Social Trust Score also provides an additional ranking bonus for their posts. Publishers with higher trust scores receive a slight boost in recommendations.
+A Publisher's Social Trust Score adds a ranking bonus: publishers with higher trust scores get a slight boost in recommendations.
 
 #### Filtering & Diversity
 In Personalized mode, the system also applies:
-1. **Strength Filtering**: Filters out posts with low interest matching.
+1. **Strength Filtering**: Filters out posts that match your interests poorly.
 2. **Diversity Protection**: Ensures your feed isn't dominated by content from a single publisher.
 
 ### Feedback & Adjustment
@@ -103,11 +101,11 @@ You can influence recommendations in the following ways:
 - Choosing to "Hide" a publisher.
 - Adjusting interest preferences in settings.
 
-These actions directly affect the recommended content you see subsequently.
+These actions change what you see next.
 
 ### Why wasn't my post recommended?
 
-If your post wasn't recommended, it could be due to the following reasons:
+If your post wasn't recommended, these are the likely reasons:
 1. **Late Posting**: Time decay causes older posts to lose score.
 2. **Low Interaction**: Reactions, replies, and appreciation all affect the score.
 3. **Low Interest Match**: Your post might not match the interests of the target audience.
@@ -147,7 +145,7 @@ You want to:
 - Use `@MyCompany` when replying to others.
 - Use `@MyCompany` for Fediverse interactions.
 
-Simply configure these three items separately in your publishing settings.
+Configure these three items separately in your publishing settings.
 
 **Scenario 2: Only One Publisher**
 If you only have one publisher, the system will automatically use it, and no extra configuration is needed.

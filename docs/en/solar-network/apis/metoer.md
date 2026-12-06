@@ -42,4 +42,4 @@ Common push topics include:
 
 ## Admin
 
-`/admin/notifications`, `/admin/emails` and `/admin/stats` expose delivery observability and email delivery plans for accounts with the matching permissions.
+`/admin/notifications`, `/admin/emails` and `/admin/stats` expose delivery monitoring and email delivery plans for accounts with the matching permissions.

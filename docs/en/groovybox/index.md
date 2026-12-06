@@ -21,7 +21,7 @@ Open **Connect a library** and pick a provider:
 | Local files | Import audio from disk; tags, covers and lyrics are read on import |
 | Plugins | Install a folder with `manifest.json` + `main.js` |
 
-The unified library keeps one canonical track per song and links every source copy to it, so lyrics, favourites and play history survive adding or removing a server. Device playlists, server playlists and Solink playlists are merged into one playlist list.
+The unified library keeps one canonical track per song and links every source copy to it, so lyrics, favourites and play history survive adding or removing a server. Device playlists, server playlists and Solink playlists are merged into a single list.
 
 ## Playback
 

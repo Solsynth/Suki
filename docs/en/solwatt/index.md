@@ -9,7 +9,7 @@ description: The Solar Network workspaces app
 
 ## Signing in
 
-SolWatt signs in with your Solar Network account:
+SolWatt uses your Solar Network account to sign you in:
 
 1. Choose **Continue with Solar Network**.
 2. On desktop and mobile the browser hands the session back through the `solwatt://` callback; on the web a device code is shown instead — approve it at `id.solian.app/device`.
@@ -30,7 +30,7 @@ The workspace console shows the plan (personal, organization, bundled Pro), expi
 
 ## Mail
 
-The **Mail** tab is powered by Postal (ElecPostal) and is a full mailbox client:
+The **Mail** tab is a full mailbox client backed by Postal (ElecPostal):
 
 - Mailboxes with Inbox, Sent, Drafts, Spam, Trash and Archive.
 - Conversation threads, attachments, multi-select and per-folder mark-as-read.
@@ -69,11 +69,11 @@ The **Files** tab is the workspace Drive (DysonFS):
 
 ## Platforms
 
-Windows, Linux and Android builds are published through Express. iOS and macOS are archived with Xcode Cloud, and a web build exists for the browser. The interface is desktop-first but adapts to a bottom bar and drawer on small screens.
+Windows, Linux and Android builds are published through Express. iOS and macOS are archived with Xcode Cloud, and there is a web build. The interface is desktop-first but adapts to a bottom bar and drawer on small screens.
 
 ## Backend services
 
-SolWatt is the client; its backend is **LightBeam**, a Go monorepo of services. They share the LightHouse platform architecture: one process and database per domain, a compile-time module registry, and Stargate-based authentication.
+SolWatt is the client; its backend is **LightBeam**, a Go monorepo of services. The services share the LightHouse platform architecture: one process and database per domain, a compile-time module registry, and Stargate-based authentication.
 
 | Service | Product | Owns | Ports |
 |---------|---------|------|-------|

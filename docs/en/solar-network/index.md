@@ -5,8 +5,8 @@ description: "Solar Network is an open-source social networking project by Solsy
 
 # Quick Start
 
-Solar Network is an open-source social networking project by Solsynth.
-Operated under the principles of openness, inclusivity, and friendliness, the project was initiated in 2023 and has been online since 2024, marking nearly 2 years of development.
+Solar Network is an open-source social networking project by Solsynth, built around openness, inclusivity and friendliness.
+Work started in 2023, the network went online in 2024, and it has been in development for nearly two years.
 
 You can learn more about the Solar Network project via the links below:
 
@@ -16,10 +16,10 @@ You can learn more about the Solar Network project via the links below:
 
 ### Before You Begin
 
-Before you start using Solar Network, there is some important information you should be aware of:
+Before you start using Solar Network, a few things are worth knowing:
 
-- **Network Configuration:** If you are using proxy tools like Clash with automatic split tunneling to access Solar Network from mainland China, you may experience high request latency. This is because our servers are located in Hong Kong and might be routed through a proxy node. We recommend using a direct connection for a better experience. If latency is still poor, switch to a closer node under **Settings → Connection → Relay Route**.
-- **Patience is a Virtue:** Although Solar Network is nominally a project by the Solsynth dev group, in reality, Solsynth currently only has one student member. Therefore, you may encounter various design flaws, missing features, bugs, or errors. Your patience and understanding are greatly appreciated.
+- **Network Configuration:** If you are using proxy tools like Clash with automatic split tunneling to access Solar Network from mainland China, you may experience high request latency. This is because our servers are located in Hong Kong and might be routed through a proxy node. We recommend a direct connection. If latency is still poor, switch to a closer node under **Settings → Connection → Relay Route**.
+- **Patience is a Virtue:** Solar Network is nominally a project by the Solsynth dev group, but Solsynth has only one member, a student. You may run into design flaws, missing features, bugs or errors. We appreciate your patience.
 - **English Reading Skills:** Although most of Solar Network is localized, the majority of server-side error messages are in English. You may need to use a translator to read them or look up solutions in the documentation before seeking help.
 - **Reporting Issues:** You can report problems in our GitHub main repository. Before creating a new Issue, please search to ensure that no one else has already reported the issue and that it hasn't been resolved.
 

@@ -27,7 +27,7 @@ When creating a Publisher, please note the following:
 
 ## Individual vs. Organization
 
-Publishers come in two types: **Individual** and **Organization**. Both types can invite others for collaborative management, but they differ in several key ways:
+Publishers come in two types: **Individual** and **Organization**. Both types can invite others for collaborative management, but they differ in a few ways:
 
 - **Individual Publishers** will fall back to using the owner's account information (such as avatar and header) when Publisher-specific information is missing. They also display the owner's status and verification badge.
 - **Organization Publishers** have a distinctive rounded rectangle avatar (not circular) and must be affiliated with a **Domain**.
@@ -49,7 +49,7 @@ See the **Developer Identity** section for more details.
 
 ## Verification Badge
 
-If you're concerned about impersonation on Solar Network, want to publish authoritative information, or wish to showcase your uniqueness, you can apply for a verification badge.
+If you're concerned about impersonation on Solar Network, want to publish authoritative information, or want to make your account stand out, you can apply for a verification badge.
 
 > You must have an active **Stellar Plan** subscription to apply for verification. Applications without this subscription will not be processed. The verification badge will remain even after your Stellar Plan subscription expires.
 
@@ -59,7 +59,7 @@ The application process for Publisher verification is the same as for account ve
 
 ## Visibility Settings
 
-Visibility settings apply to posts, though different Publisher types have different visibility options available:
+Visibility settings apply to posts, but the options differ by Publisher type:
 
 - **Public**: Visible to everyone, including unauthenticated users and via API
 - **Friends Only**: Only works for Individual Publishers. Makes posts visible only to the Publisher owner's friends. When used on Organization Publishers, this setting behaves like Private.
@@ -79,12 +79,12 @@ Whether Domain posts appear on the homepage depends on whether the user has join
 
 ### Gated Publishers
 
-**Follow Approval Required** and **Content Visible Only to Followers** are exclusive features available to Stellar Plan Nova tier and above, allowing more granular control over content visibility.
+**Follow Approval Required** and **Content Visible Only to Followers** are available to Stellar Plan Nova tier and above and give you finer control over who sees your content.
 
 - For Publishers with **Content Visible Only to Followers** enabled, users won't see this Publisher's content on their homepage unless they're followers.
 - For Publishers with **Follow Approval Required** enabled, users can't follow directly from the Publisher page. Instead, they enter a **Pending** state until the Publisher approves their follow request. If a user later unfollows voluntarily, they'll need to reapply to follow again.
 
-Additionally, for **Follow Approval Required** Publishers, you can manually add users to your follower list. However, note that:
+For **Follow Approval Required** Publishers, you can also add users to your follower list manually, with some limits:
 
 - Users who have previously unfollowed cannot be added again manually
 - Manually added followers don't automatically receive notifications
@@ -101,6 +101,6 @@ Since the introduction of the **Content Visible Only to Followers** feature, we'
 
 ## Federation Role
 
-Solar Network's federation operates at the Publisher level. Therefore, you need at least one federated Publisher to interact with federated posts/content.
+Solar Network federates at the Publisher level, so you need at least one federated Publisher to interact with federated posts and content.
 
-Only your public content is involved in federation. However, **Follow Approval Required** content is still sent to federation servers. If you don't want this behavior, please disable federation for the corresponding Publisher.
+Only your public content is federated. **Follow Approval Required** content is still sent to federation servers, though. If you don't want that, disable federation for the corresponding Publisher.

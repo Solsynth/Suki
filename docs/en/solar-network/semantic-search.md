@@ -5,7 +5,7 @@ description: Search posts using natural language understanding
 
 # Semantic Search
 
-Semantic Search lets you find posts using natural language queries, going beyond simple keyword matching.
+Semantic Search lets you search posts in plain language instead of matching keywords.
 
 ## How It Works
 

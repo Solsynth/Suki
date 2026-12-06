@@ -5,7 +5,7 @@ description: "This document describes the Realtime Call API for voice/video call
 
 # Realtime Call
 
-This document describes the Realtime Call API for voice/video calls in Solar Network. The implementation uses LiveKit as the underlying real-time communication provider.
+This document describes the Realtime Call API for voice/video calls in Solar Network. The implementation uses LiveKit for real-time communication.
 
 ## Overview
 
@@ -372,7 +372,7 @@ async function muteParticipant(
 
 5. **Error Handling**: Properly handle 403 (unauthorized), 404 (no ongoing call), and network errors.
 
-6. **Reconnection**: Implement reconnection logic - if the call ends (getting participants returns 404), show appropriate UI.
+6. **Reconnection**: Implement reconnection logic: if the call ends (getting participants returns 404), show the appropriate UI.
 
 ---
 
@@ -397,4 +397,4 @@ The previous implementation used LiveKit webhooks for participant updates. This 
 
 ## Related Documents
 
-If you need to develop extension features, please refer to the [LiveKit documentation](https://docs.livekit.io)
+If you need to develop extension features, see the [LiveKit documentation](https://docs.livekit.io)

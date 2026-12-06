@@ -105,7 +105,7 @@ Returns `204 No Content`.
 
 Reaction changes are stored as sync messages in the room. When syncing via the global sync endpoint (`POST /messager/chat/sync`), reaction changes are delivered as `messages.reaction.added` / `messages.reaction.removed` message types.
 
-The `meta.reactions_count` already includes the updated snapshot — no second enrichment pass needed.
+The `meta.reactions_count` already includes the updated snapshot, so clients do not need a second enrichment pass.
 
 ### Recommended Client Behavior
 

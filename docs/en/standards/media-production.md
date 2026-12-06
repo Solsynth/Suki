@@ -5,4 +5,4 @@ description: Learn about Solsynth Works' standards and best practices in media p
 
 # Media Production
 
-Since Yang is not familiar with Media Production now, Solsynthizers will write this part.
+Yang isn't familiar with media production yet, so Solsynthizers will write this part.

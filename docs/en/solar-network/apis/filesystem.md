@@ -56,7 +56,7 @@ Newer clients use presigned S3-compatible uploads so the file body never passes 
 | `GET`/`POST` | `/s3/tokens` | S3-compatible credentials |
 | `GET` | `/nodes` | Storage nodes |
 
-Quota is level-based and additionally granted by active quota records and purchases.
+Quota comes from the account level, and active quota records or purchases add to it.
 
 ## Interop surfaces
 

@@ -242,7 +242,7 @@ Open https://id.solian.app/device
 Enter code: WDJB-MJHT
 ```
 
-If your device can open a URL, redirect to `verification_uri_complete` for a pre-filled experience.
+If your device can open a URL, redirect to `verification_uri_complete` so the code is pre-filled.
 
 ### Step 3: Poll the Token Endpoint
 
@@ -295,7 +295,7 @@ For **confidential clients**, also include `client_secret`.
 
 ### Optional: Custom Verification UI
 
-If you're building your own browser-side verification experience:
+If you're building your own browser-side verification page:
 
 - `GET /stargate/auth/open/device/code/{user_code}` — fetch request details
 - `POST /stargate/auth/open/device/code/{user_code}/approve` — approve (requires logged-in session)
@@ -398,7 +398,7 @@ Authorization: Bearer {access_token}
 
 ## OIDC Discovery
 
-Always refer to the discovery document as the source of truth for endpoint URLs and supported features:
+Always check the discovery document for the current endpoint URLs and supported features:
 
 ```
 https://api.solian.app/.well-known/openid-configuration

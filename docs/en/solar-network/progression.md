@@ -9,7 +9,7 @@ Earn experience points, credits, and badges by completing quests and achievement
 
 ## Introduction
 
-Solar Network features a comprehensive achievements and quests system. When you perform specific actions (such as posting, sending messages, joining domains, etc.), the system automatically tracks your progress. Once you reach your goals, you'll automatically receive rewards.
+Solar Network tracks your progress as you post, send messages, join domains, and perform other actions. When you reach a goal, you get the reward automatically.
 
 ### Reward Types
 
@@ -46,7 +46,7 @@ Solar Network features a comprehensive achievements and quests system. When you 
 
 ### Editor's Pick Series
 
-Achieve a certain number of posts being featured by editors:
+Get a certain number of posts featured by editors:
 
 | Achievement | Goal | Reward |
 |-------------|------|--------|

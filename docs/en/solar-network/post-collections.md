@@ -9,7 +9,7 @@ Post Collections allow publishers to create curated, ordered lists of posts with
 
 ## Overview
 
-Collections are publisher-scoped resources that let you group related posts together. Readers can navigate through a collection using previous/next links.
+Collections belong to a publisher and group related posts. Readers move through a collection with previous/next links.
 
 ## Creating a Collection
 

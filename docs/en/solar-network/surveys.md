@@ -43,4 +43,4 @@ To revise a published survey, clone it to a new draft. Existing answers stay bou
 
 ## Embedding
 
-Surveys can be embedded in posts and chat messages, allowing your audience to participate directly where they see the content.
+You can embed surveys in posts and chat messages, so people can respond where they see them.

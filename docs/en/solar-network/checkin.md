@@ -5,7 +5,7 @@ description: Earn rewards and get your daily fortune by checking in!
 
 # Daily Check-in
 
-Earn rewards by checking in every day!
+Check in once a day to earn Experience Points and Credits.
 
 ## How to Check In
 
@@ -21,7 +21,7 @@ Earn rewards by checking in every day!
 
 ## Daily Fortune
 
-When you check in, you will randomly receive a fortune result:
+Each check-in gives you a random fortune:
 
 | Fortune | Probability |
 |---------|-------------|
@@ -37,7 +37,7 @@ If you check in on your birthday, you will receive the special "Special" fortune
 
 ## Fortune Report (Version 2)
 
-If your client uses check-in API version 2 or newer, the system will generate a detailed **Fortune Report** using AI (MiChan). This includes:
+If your client uses check-in API version 2 or newer, the system generates a detailed **Fortune Report** using AI (MiChan). It includes:
 
 - **Fortune tips**: Two positive and two negative personalized tips
 - **Poem**: A themed fortune poem
@@ -61,7 +61,7 @@ The fortune report is personalized based on your profile, calendar events, and n
 
 ## Check-in Tips
 
-After checking in, you will receive two positive and two negative tips to help you understand your daily fortune and get some advice.
+The two positive and two negative tips offer advice on your daily fortune.
 
 ## Frequently Asked Questions
 
@@ -71,8 +71,8 @@ Check-in rewards are distributed to your account immediately. Experience points 
 
 ### Can I check in every day?
 
-Yes, you can check in once per day. The daily check-in status resets at 0:00 UTC every day.
+Yes, once per day. Check-in status resets at 0:00 UTC.
 
 ### Can I make up for a missed check-in?
 
-Currently, the make-up check-in feature is not available.
+Make-up check-ins are not currently available.

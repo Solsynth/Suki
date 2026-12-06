@@ -19,7 +19,7 @@ QR Code Login lets you sign in on web or desktop clients by scanning a QR code w
 
 Before you can approve login requests, you must enable the QR Login authentication factor in your **Account Settings** > **Verification Factors**.
 
-QR Login is a first-class authentication factor with trust level 3 — the highest level, equal to TOTP.
+QR Login is an authentication factor with trust level 3, the same as TOTP.
 
 ## Security Notes
 

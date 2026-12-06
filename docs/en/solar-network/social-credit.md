@@ -11,7 +11,7 @@ Learn how your Social Trust Score on Solar Network affects your experience.
 
 ## What is the Social Trust Score?
 
-The Social Trust Score is Solar Network's way of measuring a user's trustworthiness. It's calculated based on your behavior and interactions, with a **baseline of 100 points**. A higher score indicates better reputation within the community.
+The score measures a user's trustworthiness based on behavior and interactions, with a **baseline of 100 points**. A higher score means a better reputation in the community.
 
 Your score changes over time to reflect your most recent activities.
 
@@ -69,11 +69,11 @@ Some score changes are temporary:
 
 ### Will my score ever reset to zero?
 
-No, it won't reset to zero, but it continuously changes based on your behavior. Maintaining good conduct keeps your score at a healthy level.
+No, it won't reset to zero, but it changes continuously based on your behavior.
 
 ### Does my score recover immediately?
 
-If you consistently demonstrate good behavior, your score will gradually recover. Serious violations may take longer to fully recover from.
+Your score recovers gradually if your behavior stays good. Serious violations take longer to recover from.
 
 ### Why did my score decrease?
 
@@ -89,7 +89,7 @@ Your trust tier is displayed on your profile, but the exact numerical score is n
 ## How to Maintain a Good Trust Score
 
 1. **Follow Community Guidelines**: Understand and adhere to the terms of service
-2. **Engage Positively**: Share valuable content and participate in community discussions
+2. **Engage Positively**: Share useful content and participate in community discussions
 3. **Avoid Violations**: Don't post inappropriate content or harass others
 4. **Stay Active**: Log in daily and remain engaged
 5. **Secure Your Account**: Don't share your account with others to prevent unauthorized violations

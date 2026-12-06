@@ -5,10 +5,9 @@ description: Learn about Solsynth Works' coding standards and best practices.
 
 # Coding Standards
 
-Solsynth started as a software company, 
-making the coding standards at Solsynth Works particularly critical.
-We have established a set of coding standards to ensure code quality, 
-consistency, and maintainability.
+Solsynth started as a software company, so coding standards are especially
+important at Solsynth Works. We have established a set of coding standards to
+ensure code quality, consistency, and maintainability.
 
 ## Code Style
 
@@ -42,11 +41,12 @@ We adopt a unified code style guide to ensure consistency across the entire proj
 
 ## Implementation Style
 
-While over-engineering is discouraged, 
-Solsynthizers should still strive for elegant and efficient code implementation.
-Furthermore, judging by our current Team Leader's preferences, 
-if you are building a system (e.g., an account activation module) that could be reused elsewhere (e.g., for password resets using the same data structure and logic), 
-you should ensure sufficient extensibility during development. This includes, but is not limited to:
+While over-engineering is discouraged, Solsynthizers should still aim for
+elegant, efficient code. Also, judging by our current Team Leader's
+preferences, if you are building a system (e.g., an account activation module)
+that could be reused elsewhere (e.g., for password resets using
+the same data structure and logic), build in enough extensibility from the
+start. This includes, but is not limited to:
 
 1. Neutral Naming
     - Avoid overly specific names to ensure the code can be reused across different scenarios.

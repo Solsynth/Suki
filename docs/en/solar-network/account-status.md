@@ -9,7 +9,7 @@ Learn how to manage your online status, customize your personal settings, and vi
 
 ## Online Status Types
 
-Solar Network offers four online statuses that you can switch between freely based on your needs:
+Solar Network has four online statuses, and you can switch between them at any time:
 
 | Status Type | Value | Description | What Others See |
 |-------------|-------|-------------|-----------------|
@@ -21,7 +21,7 @@ Solar Network offers four online statuses that you can switch between freely bas
 ### Status Details
 
 - **Normal**: Your default status; others can see that you are online as usual.
-- **Busy**: Indicates you are occupied with other things and prefer not to be disturbed.
+- **Busy**: Shows you are busy and would rather not be disturbed.
 - **Do Not Disturb**: When enabled, push notifications will be disabled.
 - **Invisible**: Completely hides your online status; others will see you as offline.
 
@@ -52,7 +52,7 @@ You can set your status to automatically clear at a specific time. For example:
 
 ## Status Sentiment
 
-In addition to your online status, you can set a "Status Sentiment" to express your current mood:
+You can also set a "Status Sentiment" to show your current mood:
 
 | Sentiment Type | Description |
 |----------------|-------------|
@@ -92,7 +92,7 @@ Status display might have a slight delay because the system caches your status i
 
 This could be because you have set your status to "Invisible". In this case, your online status is hidden from other users.
 
-Alternatively, the client's WebSocket connection might have been disconnected, failing to accurately report your online status to the server.
+The client's WebSocket connection may also have dropped, so your status may not reach the server.
 
 ### Can I set multiple statuses at the same time?
 

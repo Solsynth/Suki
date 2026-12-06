@@ -6,7 +6,7 @@ outline: false
 
 # Express
 
-**Express** (DistributionCenter) is the release control plane and marketplace for Solsynth apps. It stores publisher-owned products, channels, releases and artifacts, powers update checks, hosts reviews and the developer portal, and syncs releases to GitHub, GitLab, Gitea and webhooks.
+**Express** (DistributionCenter) is the release control plane and marketplace for Solsynth apps. It stores publisher-owned products, channels, releases and artifacts, powers update checks, and hosts reviews and the developer portal. Releases also sync to GitHub, GitLab, Gitea and webhooks.
 
 Base URL: `https://dx.solsynth.dev/api` by default. Clients can also reach it through the gateway as `https://api.solian.app/express/...`.
 

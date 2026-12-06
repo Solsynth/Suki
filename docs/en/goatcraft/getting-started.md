@@ -5,35 +5,35 @@ description: Something important for new players of GoatCraft
 
 # Getting Started
 
-GoatCraft is a server that use plugins,so we have some different tips from common edition game.
-Get to know these information can help you enjoy the time in GoatCraft and integrate our community.
+GoatCraft runs on plugins, so a few things work differently from a vanilla server.
+These tips will help you enjoy your time on GoatCraft and fit in with the community.
 
 
 ## Solar Network Integration
 
-As both are products of Solsynth, GoatCraft and Solar Network have achieved chat integration.
-This means you can send messages between GoatCraft and Solar Network.
+GoatCraft and Solar Network are both Solsynth products, and their chat is integrated.
+You can send messages between the two.
 
-The currently integrated chat room is the `摸鱼 | General` chat room under the `Solsynth` realm.
+The currently integrated chat room is `摸鱼 | General` under the `Solsynth` realm.
 You can join the Solsynth realm from [here](https://solian.app/realms/solsynth?invite=1).
 
-Additionally, the server provides a `/sn` command, allowing you to convert in-game currency into Solar Network's Source Points.
-The exchange rate is 1:100 (i.e., 1 Source Point equals 100 in-game currency), and an additional 20% handling fee will be charged during withdrawal.
-You can also purchase in-game currency using Source Points, and there is no handling fee for purchases.
+The server also has a `/sn` command that converts in-game currency into Solar Network's Source Points.
+The exchange rate is 1:100 (1 Source Point equals 100 in-game currency), and withdrawals carry an extra 20% handling fee.
+You can also buy in-game currency with Source Points, with no handling fee.
 
 ## Web Map
 
-GoatCraft features a web-based map that you can access via your browser at [playmc.solsynth.dev](https://playmc.solsynth.dev).
-This map displays the locations of all online players, as well as the structures they have built and other information.
+GoatCraft has a web map at [playmc.solsynth.dev](https://playmc.solsynth.dev).
+It shows the locations of all online players, along with the structures they have built and other information.
 
 Powered by BlueMap.
 
 ## Teleportation System
 
-Any GoatCraft player can use the `/tpa` and `/tpahere` commands to request to teleport to a selected player or invite them to teleport to your current location.
+Any GoatCraft player can use `/tpa` to request a teleport to another player, or `/tpahere` to invite them to your location.
 
-You can press the <kbd>T</kbd> key (to open the chat box) and click Accept or Reject to decide whether to accept the request.
-Alternatively, you can type the command `/tpaccept` to accept the teleport request.
+Press <kbd>T</kbd> to open the chat box, then click Accept or Reject.
+You can also type `/tpaccept` to accept the request.
 
 ## Land Claim System
 
@@ -49,8 +49,8 @@ Powered by QuickShop-Hikari.
 
 ## Slimefun
 
-GoatCraft has Slimefun4 installed. However, since its development has ceased,
-the current experimental version for 1.21.8 may not be stable.
-Nevertheless, if you feel like you've exhausted the vanilla gameplay, you might want to give it a try.
+GoatCraft has Slimefun4 installed. Development has ceased,
+so the current experimental version for 1.21.8 may not be stable.
+If you have exhausted the vanilla gameplay, you might want to give it a try.
 
 *Let's observe a moment of silence for Slimefun4...*

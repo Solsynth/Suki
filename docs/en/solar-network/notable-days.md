@@ -5,7 +5,7 @@ description: Holidays, events, and special occasions on Solar Network
 
 # Notable Days
 
-Notable Days is a system that tracks holidays, events, festivals, and special occasions. It powers the calendar view and provides context for daily check-in fortunes.
+Notable Days tracks holidays, events, festivals, and special occasions. It powers the calendar view and provides context for daily check-in fortunes.
 
 ## Types of Notable Days
 
@@ -29,4 +29,4 @@ Notable Days is a system that tracks holidays, events, festivals, and special oc
 
 - **Daily check-in:** Notable days influence your fortune report
 - **Calendar view:** See upcoming events in your activity calendar
-- **Community:** Know when special occasions are happening
+- **Community:** See when special occasions are happening

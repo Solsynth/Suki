@@ -11,7 +11,7 @@ outline: false
 Gateway prefix: `https://api.solian.app/ideask`
 
 ::: warning Recent rebuild
-Ideask was rebuilt around folders, pages and collections. The older board-centric API and the GitHub App issue sync are retired in the current backend; some clients still show the older board UI and are catching up. Historical permission keys keep the `boards.*` names.
+Ideask was rebuilt around folders, pages and collections. The older board-centric API and the GitHub App issue sync are retired in the current backend; some clients still show the older board UI and have not migrated yet. Historical permission keys keep the `boards.*` names.
 :::
 
 ## Folders and pages

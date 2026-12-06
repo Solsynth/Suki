@@ -5,7 +5,7 @@ description: How Solar Network's multi-factor authentication system works
 
 # Multi-Factor Login
 
-Solar Network uses a self-developed **Multi-Factor Authentication (MFA)** system. Unlike traditional 2FA that requires exactly two steps, our system is flexible — you can configure multiple verification factors and use any of them to log in.
+Traditional 2FA requires exactly two steps. Solar Network uses a self-developed **Multi-Factor Authentication (MFA)** system instead: you configure several verification factors and can log in with any one of them.
 
 ## How Login Works
 
@@ -47,7 +47,7 @@ Each factor has a trust level. The system uses these levels to determine how man
 
 ## Cross-Device Login Approval
 
-If you have other devices logged in, you can approve a login attempt from another device without completing the second factor yourself:
+If another device is already logged in, it can approve a login attempt without you completing the second factor:
 
 1. Start login on Device A (e.g., a new phone)
 2. After password verification, Device A shows "Waiting for approval"
@@ -81,8 +81,8 @@ Solar Network uses unified JWT authentication:
 
 ## Recommended Setup
 
-1. **Recovery Code** (required) — your safety net
-2. **Passkey or TOTP** (recommended) — daily driver
-3. **Email or In-App Notification** — backup method
+1. **Recovery Code** (required): your backup if you lose access to the others
+2. **Passkey or TOTP** (recommended): for everyday logins
+3. **Email or In-App Notification**: backup methods
 
-This gives you: fast login (passkey), offline capability (TOTP), and fallback options (email, recovery code).
+Passkeys are the fastest option, TOTP works offline, and email or a recovery code gets you back in if the others fail.

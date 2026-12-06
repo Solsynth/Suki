@@ -165,7 +165,7 @@ Added reactions broadcast `messages.reaction.added`, removals broadcast `message
 
 ### Sync Integration
 
-Reaction changes are stored as sync messages in the room. When syncing via the global sync endpoint, reaction changes are delivered as `messages.reaction.added` / `messages.reaction.removed` message types. The `meta.reactions_count` already includes the updated snapshot — no second enrichment pass needed.
+Reaction changes are stored as sync messages in the room. When syncing via the global sync endpoint, reaction changes are delivered as `messages.reaction.added` / `messages.reaction.removed` message types. The `meta.reactions_count` already includes the updated snapshot, so clients do not need a second enrichment pass.
 
 Recommended client behavior:
 - Use `meta.message_id` to locate the target message
@@ -328,7 +328,7 @@ POST /api/chat/{roomId}/messages/redirect
 
 ## System Messages
 
-Backend-generated events delivered as `messages.new` packets:
+Backend-generated events arrive as `messages.new` packets:
 
 | Type | Purpose |
 |------|---------|

@@ -5,7 +5,7 @@ description: Understand how tags can be owned and protected by publishers
 
 # Tag Ownership
 
-Tags on Solar Network can be owned by publishers, giving them control over how their tags are used.
+Publishers can own tags on Solar Network and control how they are used.
 
 ## Tag Types
 
@@ -20,7 +20,7 @@ Tags on Solar Network can be owned by publishers, giving them control over how t
 
 Any publisher can claim an unowned tag. Once claimed:
 
-- The tag is associated with your publisher
+- Your publisher owns the tag
 - You can choose to protect it
 - Admins can assign ownership to any publisher
 

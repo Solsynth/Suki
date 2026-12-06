@@ -21,7 +21,7 @@ Workspaces are either individual (`0`) or organization (`1`). Each account has a
 | Admin | 75 | Manage members and projects |
 | Owner | 100 | Manage plan, billing and deletion |
 
-Permission flags include `can_manage_workspace`, `can_manage_members`, `can_manage_billing`, `can_create_projects`, `can_manage_projects`, `can_use_ideask` and `can_use_drive`. Permission resolution is: per-account override → role template → built-in role defaults.
+Permission flags include `can_manage_workspace`, `can_manage_members`, `can_manage_billing`, `can_create_projects`, `can_manage_projects`, `can_use_ideask` and `can_use_drive`. Permission resolution follows this order: per-account override → role template → built-in role defaults.
 
 | Method | Path | Description |
 |--------|------|-------------|
@@ -42,7 +42,7 @@ Permission flags include `can_manage_workspace`, `can_manage_members`, `can_mana
 | Pro | 20 | 50 | 1000 | 10 GiB | 5 |
 | Enterprise | 100 | 500 | 10000 | 100 GiB | 25 |
 
-Plan presets are seeded into the database and mirrored to the wallet catalog. Add-ons grant extra projects, members, storage or daemons for 30 days. Account storage quota combines leveling, perks and purchased extra quota; workspace quota combines the plan preset and active add-ons.
+Plan presets are seeded into the database and mirrored to the wallet catalog. Add-ons grant extra projects, members, storage or daemons for 30 days. Account storage quota combines leveling, perks and purchased extra quota; workspace quota is the plan preset plus active add-ons.
 
 | Method | Path | Description |
 |--------|------|-------------|

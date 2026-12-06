@@ -5,7 +5,7 @@ description: Understand how publisher reputation affects visibility
 
 # Publisher Rating
 
-Publisher Rating is a reputation score assigned to each publisher. It affects how your content is ranked and discovered on Solar Network.
+Each publisher has a reputation score called Publisher Rating. It affects how your content is ranked and discovered on Solar Network.
 
 ## How Rating Works
 
@@ -15,7 +15,7 @@ Every publisher starts with a **base rating of 100**. The rating changes based o
 - **Negative reactions** decrease your rating
 - **Awards** on your posts also contribute
 
-Rating changes are recorded as individual records and are permanent — they do not decay over time.
+Each rating change is recorded separately and is permanent: ratings do not decay over time.
 
 ## Rating Levels
 

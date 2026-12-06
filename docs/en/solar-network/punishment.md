@@ -9,7 +9,7 @@ Learn about Solar Network's moderation policies and how to avoid violations.
 
 ## What is Moderation?
 
-Moderation refers to the administrative actions Solar Network takes against users who violate the Terms of Service or Community Guidelines. The purpose of moderation is to maintain community order and protect the rights of other users.
+Moderation covers the administrative actions Solar Network takes against users who violate the Terms of Service or Community Guidelines. It keeps community order and protects the rights of other users.
 
 ## Types of Penalties
 
@@ -22,7 +22,7 @@ Moderation refers to the administrative actions Solar Network takes against user
 
 ### Feature Restrictions
 
-When you receive a feature restriction penalty, certain functionalities will be temporarily disabled, such as:
+When you receive a feature restriction penalty, some features are temporarily disabled, such as:
 
 - Unable to send chat messages
 - Unable to upload files
@@ -32,14 +32,14 @@ Restrictions can be single-feature (e.g., chat only) or multi-feature (multiple 
 
 ## Relationship with Trust Score
 
-Solar Network uses a **Social Trust Score** system to evaluate user trustworthiness. Penalties directly impact your Trust Score:
+Solar Network rates user trustworthiness with a **Social Trust Score**. Penalties directly affect your score:
 
 - **Warning**: Minor score deduction
 - **Feature Restrictions**: Score deduction based on violation severity
 - **Login Restriction**: Significant score deduction
 - **Account Suspension**: Major score deduction, potentially leading to account trust freeze
 
-The lower your Trust Score, the more restrictions you'll face on the platform. Conversely, maintaining a good Trust Score allows you to enjoy more features and services.
+A lower Trust Score means more restrictions on the platform. A good score keeps more features and services available.
 
 Learn more: [Social Trust Score System](./social-credit.md)
 

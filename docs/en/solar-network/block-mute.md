@@ -42,4 +42,4 @@ When you mute someone:
 
 ## Managing Your Block/Mute List
 
-You can view and manage your blocked and muted users in your account settings. You can unblock or unmute users at any time.
+You can view and manage blocked and muted users in your account settings, and unblock or unmute them at any time.

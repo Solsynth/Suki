@@ -7,7 +7,7 @@ description: The Patronage Plan for Solar Network
 
 > *Because I am a star, Stellar Stellar —— [Stellar Stellar](https://youtu.be/a51VH9BYzZA?si=yuFvOGtfkuU80hwb)*
 
-The Stellar Program is the membership system for Solar Network. Subscribers gain access to special perks and privileges, including early access to new features.
+The Stellar Program is the membership system for Solar Network. Subscribers get special perks, including early access to new features.
 
 ## Tiers
 
@@ -40,7 +40,7 @@ Each higher tier includes all the features of the previous tier.
 
 ## Obtaining
 
-Users can obtain the Stellar Program via three methods: **In-app purchase using Source Points**, **as a gift when sponsoring the development of Solar Network**, or **by redeeming a gift subscription** from another user.
+You can get the Stellar Program in three ways: buying it in-app with **Source Points**, receiving it as a gift when you sponsor Solar Network's development, or redeeming a gift subscription from another user.
 
 ::: warning
 It is currently **not possible** to purchase the **Supernova** tier via in-app **Source Points**, either for gifting or self-use.
@@ -48,7 +48,7 @@ It is currently **not possible** to purchase the **Supernova** tier via in-app *
 
 ### In-app Purchase
 
-In-app purchases via Solarpay require you to set up a PIN Code in advance for order payment. For details, please refer to the "Source Points Wallet" section.
+In-app purchases through Solarpay require you to set up a PIN Code in advance for order payment. See the "Source Points Wallet" section for details.
 
 The in-app purchase prices are as follows:
 
@@ -58,11 +58,11 @@ The in-app purchase prices are as follows:
 
 ### Sponsorship (Gift with Support)
 
-Before obtaining the Stellar Program via sponsorship, you need to link your account from the sponsoring platform in the Account Settings to allow the system to automatically verify your order status.
+To get the Stellar Program through sponsorship, link your account from the sponsoring platform in Account Settings so the system can verify your order status automatically.
 
 Although you may need to provide an order number as proof, linking the corresponding account is still mandatory to receive the subscription.
 
-You can sponsor LittleSheep to support the development of Solar Network and receive a Stellar Program subscription through the following method:
+You can sponsor LittleSheep to support Solar Network and get a Stellar Program subscription:
 
 <iframe src="https://afdian.com/leaflet?slug=littlesheep" width="640" scrolling="no" height="200" frameborder="0"></iframe>
 

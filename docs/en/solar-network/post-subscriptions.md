@@ -5,7 +5,7 @@ description: Get notified about new posts and updates
 
 # Post Subscriptions
 
-Post Subscriptions let you subscribe to notifications about categories, tags, collections, or individual posts.
+Post Subscriptions let you follow categories, tags, collections or individual posts and get notified about them.
 
 ## Collection Subscriptions
 

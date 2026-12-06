@@ -5,7 +5,7 @@ description: Add your Solar Network membership card to Apple Wallet
 
 # Apple Wallet Pass
 
-Solar Network supports Apple Wallet integration, allowing you to add a membership card to the Wallet app on your iPhone.
+Solar Network supports Apple Wallet, so you can add a membership card to the Wallet app on your iPhone.
 
 ## Downloading Your Pass
 
