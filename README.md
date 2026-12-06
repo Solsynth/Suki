@@ -19,6 +19,24 @@ bun run preview    # serve the production build
 page, build with VitePress, then copy every page to a directory-style
 `page/index.html` so both `/page` and the old MkDocs `/page/` URLs resolve.
 
+The root `.vitepress/` directory is a small compatibility shim for hosts that
+autodetect `npx vitepress build` from the repository root (Cloudflare Pages does
+this). It points VitePress at `docs/` and runs the directory-copy step too.
+
+## Deploying
+
+For Cloudflare Pages, use:
+
+| Setting | Value |
+|---------|-------|
+| Build command | `bun run build` |
+| Build output directory | `docs/.vitepress/dist` |
+| Root directory | `/` |
+
+The autodetected `npx vitepress build` command also works through the root
+shim, but `bun run build` additionally refreshes the home-page counters and the
+OpenAPI-derived stats.
+
 ## Layout
 
 | Path | What lives there |

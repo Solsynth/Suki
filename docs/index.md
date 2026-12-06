@@ -15,5 +15,5 @@ head:
 
 This is the Solsynth knowledge base. Choose a language:
 
-- [English](/en/)
-- [简体中文](/zh/)
+- <a href="/en/">English</a>
+- <a href="/zh/">简体中文</a>
