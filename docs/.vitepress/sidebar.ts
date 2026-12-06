@@ -22,13 +22,13 @@ const LABELS = {
     media: "Media",
     account: "Account and rewards",
     platform: "Platform",
+    clients: "Clients",
     more: "More",
     developers: "Open Platform",
     apis: "API Reference",
     solwatt: "SolWatt",
     goatcraft: "GoatCraft",
     groovybox: "GroovyBox",
-    termian: "Termian",
     maidkit: "MaidKit",
     standards: "Standards",
     guide: "Guide",
@@ -41,13 +41,13 @@ const LABELS = {
     media: "媒体",
     account: "账号与奖励",
     platform: "平台功能",
+    clients: "客户端",
     more: "更多",
     developers: "开放平台",
     apis: "API 参考",
     solwatt: "SolWatt",
     goatcraft: "GoatCraft",
     groovybox: "GroovyBox",
-    termian: "Termian",
     maidkit: "MaidKit",
     standards: "标准",
     guide: "指南",
@@ -122,6 +122,7 @@ const SOLAR_GROUPS: Record<
         "social-credit",
       ],
     },
+    { key: "clients", files: ["termian"] },
   ],
   zh: [
     {
@@ -187,6 +188,7 @@ const SOLAR_GROUPS: Record<
         "social-credit",
       ],
     },
+    { key: "clients", files: ["termian"] },
   ],
 };
 
@@ -233,7 +235,6 @@ const PRODUCT_ORDER: Record<string, string[]> = {
   maidkit: ["index", "maidcafe"],
   standards: ["index", "programming", "typography", "media-production"],
   groovybox: ["index"],
-  termian: ["index"],
 };
 
 function titleFromFile(locale: Locale, relativePath: string): string {
@@ -377,9 +378,6 @@ export function createSidebar(locale: Locale): Record<string, SidebarItem[]> {
     ],
     [`/${locale}/groovybox/`]: [
       productSidebar(locale, "groovybox", labels.groovybox),
-    ],
-    [`/${locale}/termian/`]: [
-      productSidebar(locale, "termian", labels.termian),
     ],
     [`/${locale}/maidkit/`]: [
       productSidebar(locale, "maidkit", labels.maidkit),

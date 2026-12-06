@@ -29,7 +29,7 @@ Solar Network 指的是 Solsynth 官方运营的社交媒体平台，由开源�
 
 - **LightHouse** 是 Solar Network 的开源服务端，负责账号、帖子、聊天、通知、文件等全部服务器侧能力。
 - **Solian** 是 Solar Network 目前最主要的官方客户端，其内部项目代号为 Island。
-- **HyperNet** 是 Solsynth 围绕 Solar Network 构建的软件生态，除了 Solian 之外还包括 SolWatt（工作区）、GroovyBox（音乐播放器）和 MaidKit（开发者工具包）等。
+- **HyperNet** 是 Solsynth 围绕 Solar Network 构建的软件生态，除了 Solian 之外还包括 SolWatt（工作区）、GroovyBox（音乐播放器）、Termian（终端客户端）和 MaidKit（开发者工具包）等。
 
 虽然 Solar Network 和 Solian 的缩写都是 SN，但一般来讲，SN 指代 Solar Network 的情况比较多。还请正确使用对应的名称。
 

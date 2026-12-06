@@ -4,10 +4,10 @@ import { createSidebar } from "./sidebar";
 const SITE = "https://kb.solsynth.dev";
 const TITLE = "Suki";
 const DESCRIPTION =
-  "The Solsynth knowledge base: guides for Solar Network, SolWatt, GroovyBox, Termian, MaidKit and GoatCraft, plus the Solar Network API reference and playground.";
+  "The Solsynth knowledge base: guides for Solar Network, SolWatt, GroovyBox, MaidKit and GoatCraft, plus the Solar Network API reference and playground.";
 
 const ZH_DESCRIPTION =
-  "Solsynth 知识库：Solar Network、SolWatt、GroovyBox、Termian、MaidKit 与 GoatCraft 的使用指南，以及 Solar Network API 参考与调试台。";
+  "Solsynth 知识库：Solar Network、SolWatt、GroovyBox、MaidKit 与 GoatCraft 的使用指南，以及 Solar Network API 参考与调试台。";
 
 const searchTranslations = {
   en: {
@@ -63,12 +63,11 @@ const enTheme = {
     {
       text: "Products",
       activeMatch:
-        "^/en/(solar-network/(?!apis/)|solwatt/|groovybox/|termian/|maidkit/|goatcraft/)",
+        "^/en/(solar-network/(?!apis/)|solwatt/|groovybox/|maidkit/|goatcraft/)",
       items: [
         { text: "Solar Network", link: "/en/solar-network/" },
         { text: "SolWatt", link: "/en/solwatt/" },
         { text: "GroovyBox", link: "/en/groovybox/" },
-        { text: "Termian", link: "/en/termian/" },
         { text: "MaidKit", link: "/en/maidkit/" },
         { text: "GoatCraft", link: "/en/goatcraft/" },
       ],
@@ -119,12 +118,11 @@ const zhTheme = {
     {
       text: "产品",
       activeMatch:
-        "^/zh/(solar-network/(?!apis/)|solwatt/|groovybox/|termian/|maidkit/|goatcraft/)",
+        "^/zh/(solar-network/(?!apis/)|solwatt/|groovybox/|maidkit/|goatcraft/)",
       items: [
         { text: "Solar Network", link: "/zh/solar-network/" },
         { text: "SolWatt", link: "/zh/solwatt/" },
         { text: "GroovyBox", link: "/zh/groovybox/" },
-        { text: "Termian", link: "/zh/termian/" },
         { text: "MaidKit", link: "/zh/maidkit/" },
         { text: "GoatCraft", link: "/zh/goatcraft/" },
       ],

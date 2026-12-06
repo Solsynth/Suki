@@ -75,6 +75,6 @@ Termian 连接 `https://api.solian.app` 网关，使用 Stargate（认证、账�
 
 ## 相关页面
 
-- [快速开始](../solar-network/index.md) —— 账号与平台基础
+- [快速开始](index.md) —— 账号与平台基础
 - [Postal](../solwatt/postal.md) —— `termian mail` 使用的邮件服务
-- [聊天](../solar-network/chat.md) —— 官方应用中的聊天功能
+- [聊天](chat.md) —— 官方应用中的聊天功能

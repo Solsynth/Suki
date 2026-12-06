@@ -102,10 +102,15 @@
   height: 24px;
   margin-right: 9px;
   border-radius: 6px;
+  transition: transform var(--duration-base) var(--ease-back);
 }
 
 #app .VPNavBarTitle .title:hover {
-  opacity: 0.85;
+  opacity: 0.9;
+}
+
+#app .VPNavBarTitle .title:hover .logo {
+  transform: scale(1.08) rotate(-4deg);
 }
 
 #app .VPNavBarMenu {
@@ -125,7 +130,13 @@
   line-height: 1;
   transition:
     color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+#app .VPNavBarMenuLink:active,
+#app .VPNavBarMenuGroup .button:active {
+  transform: scale(0.96);
 }
 
 #app .VPNavBarMenuLink:hover,
@@ -173,6 +184,8 @@
   box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.35);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
+  transform-origin: top center;
+  animation: menu-pop 180ms var(--ease-out) both;
 }
 
 #app .VPNavBarMenuGroup .VPMenu .VPMenuLink .link,
@@ -180,6 +193,15 @@
   border-radius: 10px;
   font-size: 0.8125rem;
   font-weight: 500;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+#app .VPNavBarMenuGroup .VPMenu .VPMenuLink .link:hover,
+#app .VPNavBarExtra .VPMenu .VPMenuLink .link:hover {
+  transform: translateX(3px);
 }
 
 #app .VPNavBarSearch {
@@ -204,13 +226,18 @@
   transition:
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 #app .DocSearch-Button:hover {
   border-color: var(--color-line-soft);
   background: var(--color-base-200);
   color: var(--color-dim);
+}
+
+#app .DocSearch-Button:active {
+  transform: scale(0.97);
 }
 
 #app .DocSearch-Button .DocSearch-Search-Icon {
@@ -387,11 +414,22 @@
   padding-inline: 8px;
   border-radius: 10px;
   width: calc(100% + 16px);
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 #app .VPSidebarItem .link:hover {
   background: color-mix(in oklab, var(--color-base-200) 70%, transparent);
+  transform: translateX(2px);
+}
+
+#app .VPSidebarItem .link:active {
+  transform: scale(0.985);
+}
+
+#app .VPSidebarItem .link .text {
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 #app .VPSidebarItem .link:hover .text {
@@ -450,6 +488,9 @@
   font-weight: 500;
   line-height: 28px;
   padding: 0;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 #app .VPDocAsideOutline .outline-link:hover,
@@ -457,10 +498,17 @@
   color: var(--color-primary);
 }
 
+#app .VPDocAsideOutline .outline-link:hover {
+  transform: translateX(2px);
+}
+
 #app .VPDocAsideOutline .outline-marker {
   height: 16px;
   margin-top: -1px;
   background: var(--color-primary);
+  transition:
+    top 220ms var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
 }
 
 #app .VPDocAsideOutline .outline-link.nested {
@@ -515,18 +563,26 @@
 }
 
 #app .VPDocFooter .pager-link {
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--radius-card);
   background: var(--color-base-200);
   padding: 1rem 1.15rem;
   transition:
-    background-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
 }
 
 #app .VPDocFooter .pager-link:hover {
+  border-color: color-mix(in oklab, var(--color-primary) 24%, transparent);
   background: var(--color-base-300);
-  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -20px rgb(0 0 0 / 0.35);
+  transform: translateY(-2px);
+}
+
+#app .VPDocFooter .pager-link:active {
+  transform: translateY(0) scale(0.988);
 }
 
 #app .VPDocFooter .prev-next:has(.pager-link.next):not(:has(.pager-link.prev)) {
@@ -588,17 +644,56 @@
 
 /* ── Search modal ──────────────────────────────────────────────────────── */
 
+@keyframes menu-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body .VPLocalSearchBox .backdrop {
+  animation: fade-in 160ms var(--ease-out) both;
+}
+
 body .VPLocalSearchBox .shell {
   border: 1px solid var(--color-line-soft);
   border-radius: var(--radius-card);
   background: var(--color-base-100);
   box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.65);
+  animation: modal-pop 200ms var(--ease-out) both;
 }
 
 body .VPLocalSearchBox .search-bar {
   border: 1px solid var(--color-line);
   border-radius: var(--radius-input);
   background: var(--field-fill);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 body .VPLocalSearchBox .search-bar:focus-within {
@@ -615,11 +710,15 @@ body .VPLocalSearchBox .result {
   border: 0;
   border-radius: 10px;
   background: color-mix(in oklab, var(--color-base-200) 55%, transparent);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 body .VPLocalSearchBox .result.selected {
   border: 0;
   background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+  transform: translateX(3px);
 }
 
 /* ── Not found ─────────────────────────────────────────────────────────── */
@@ -643,12 +742,15 @@ body .VPLocalSearchBox .result.selected {
 /* ── API playground page ───────────────────────────────────────────────── */
 
 #app .api-page .VPNav,
-#app .api-page .VPLocalNav {
+#app .api-page .VPLocalNav,
+#app .api-page .VPSidebar {
   display: none;
 }
 
 #app .api-page .VPContent {
   padding-top: 0;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 @media (min-width: 768px) {

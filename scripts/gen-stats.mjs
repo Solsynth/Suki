@@ -38,7 +38,6 @@ const sections = [
   "solar-network",
   "solwatt",
   "groovybox",
-  "termian",
   "maidkit",
   "goatcraft",
   "standards",

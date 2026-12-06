@@ -452,3 +452,74 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── View transitions ──────────────────────────────────────────────────── */
+
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: vt-fade-out 180ms var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-fade-in 240ms var(--ease-out) both;
+}
+
+html:not([data-theme-transition]) #app .VPNavBar .container {
+  view-transition-name: vp-nav;
+}
+
+::view-transition-group(vp-nav) {
+  z-index: 50;
+}
+
+::view-transition-old(vp-nav),
+::view-transition-new(vp-nav) {
+  animation: none;
+}
+
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-transition]::view-transition-old(root),
+html.dark[data-theme-transition]::view-transition-new(root) {
+  z-index: 1;
+}
+
+html[data-theme-transition]::view-transition-new(root),
+html.dark[data-theme-transition]::view-transition-old(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

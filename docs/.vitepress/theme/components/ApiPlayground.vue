@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   computed,
+  inject,
   nextTick,
   onBeforeUnmount,
   onMounted,
@@ -72,8 +73,15 @@ const switchLocaleHref = computed(() =>
   withBase(`/${otherLocale.value}/solar-network/apis/playground`),
 );
 
-function toggleTheme() {
-  isDark.value = !isDark.value;
+const toggleAppearance = inject<(event?: MouseEvent) => void>(
+  "toggle-appearance",
+  () => {
+    isDark.value = !isDark.value;
+  },
+);
+
+function toggleTheme(event: MouseEvent) {
+  toggleAppearance(event);
 }
 
 const copy = computed(() =>
@@ -981,7 +989,7 @@ onBeforeUnmount(() => {
       </aside>
 
       <div v-if="selected" class="api-stage">
-        <div class="api-request-pane">
+        <div :key="selected.id" class="api-request-pane">
           <header class="operation-head">
             <div class="operation-line">
               <span
@@ -1209,7 +1217,11 @@ onBeforeUnmount(() => {
             <p>{{ copy.emptyResponse }}</p>
           </div>
 
-          <div v-else class="response-content">
+          <div
+            v-else
+            :key="`${response.url}-${response.duration}`"
+            class="response-content"
+          >
             <p class="response-url">
               <code>{{ response.url }}</code>
             </p>
@@ -1331,16 +1343,33 @@ onBeforeUnmount(() => {
   color: var(--color-primary);
 }
 
+.api-home:active {
+  transform: scale(0.97);
+}
+
 .api-home-arrow {
   width: 15px;
   height: 15px;
   color: var(--color-faint);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.api-home:hover .api-home-arrow {
+  color: var(--color-primary);
+  transform: translateX(-2px);
 }
 
 .api-brand-mark {
   width: 18px;
   height: 18px;
   border-radius: 5px;
+  transition: transform var(--duration-base) var(--ease-back);
+}
+
+.api-home:hover .api-brand-mark {
+  transform: scale(1.08) rotate(-4deg);
 }
 
 .api-divider {
@@ -1429,6 +1458,12 @@ onBeforeUnmount(() => {
   background: color-mix(in oklab, var(--color-primary) 6%, transparent);
 }
 
+.api-download:active,
+.api-top-btn:active,
+.api-top-link:active {
+  transform: scale(0.96);
+}
+
 .api-theme-btn {
   width: 30px;
   padding: 0;
@@ -1437,6 +1472,11 @@ onBeforeUnmount(() => {
 .api-theme-btn svg {
   width: 15px;
   height: 15px;
+  transition: transform var(--duration-base) var(--ease-back);
+}
+
+.api-theme-btn:hover svg {
+  transform: rotate(18deg) scale(1.08);
 }
 
 .api-state-wrap {
@@ -1539,12 +1579,17 @@ onBeforeUnmount(() => {
   cursor: pointer;
   transition:
     color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .tag-chip:hover {
   background: var(--color-base-200);
   color: var(--color-base-content);
+}
+
+.tag-chip:active {
+  transform: scale(0.95);
 }
 
 .tag-chip.active {
@@ -1588,11 +1633,17 @@ onBeforeUnmount(() => {
   background: transparent;
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
 }
 
 .endpoint:hover {
   background: color-mix(in oklab, var(--color-base-200) 55%, transparent);
+}
+
+.endpoint:hover .endpoint-body {
+  transform: translateX(2px);
 }
 
 .endpoint.active {
@@ -1652,6 +1703,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 0.1rem;
   min-width: 0;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .endpoint-path {
@@ -1705,12 +1757,24 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 
+@keyframes pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .api-request-pane {
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
   padding: 1.25rem 1.5rem 2.5rem;
   scrollbar-width: thin;
+  animation: pane-in 200ms var(--ease-out) both;
 }
 
 .api-response-pane {
@@ -1752,6 +1816,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   padding: 0.85rem 1.25rem 1.25rem;
   overflow: hidden;
+  animation: pane-in 220ms var(--ease-out) both;
 }
 
 .operation-empty-wrap {
@@ -2063,11 +2128,20 @@ onBeforeUnmount(() => {
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
     opacity var(--duration-fast) var(--ease-out);
 }
 
 .send:hover:not(:disabled) {
   background: var(--color-primary-hover);
+  box-shadow: 0 10px 22px -12px
+    color-mix(in oklab, var(--color-primary) 75%, transparent);
+  transform: translateY(-1px);
+}
+
+.send:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.97);
 }
 
 .send:disabled {
@@ -2441,7 +2515,9 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skeleton {
+  .skeleton,
+  .api-request-pane,
+  .response-content {
     animation: none;
   }
 }

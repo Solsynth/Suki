@@ -5,10 +5,9 @@
   "pages": 162,
   "version": "0.2.0",
   "sections": {
-    "solar-network": 61,
+    "solar-network": 62,
     "solwatt": 7,
     "groovybox": 1,
-    "termian": 1,
     "maidkit": 2,
     "goatcraft": 4,
     "standards": 4

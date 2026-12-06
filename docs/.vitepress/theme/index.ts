@@ -1,3 +1,4 @@
+import { nextTick } from "vue";
 import type { Theme } from "vitepress";
 import DefaultTheme from "vitepress/theme-without-fonts";
 import Layout from "./Layout.vue";
@@ -7,11 +8,39 @@ import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/chrome.css";
 
+function supportsViewTransitions(): boolean {
+  return (
+    typeof document !== "undefined" &&
+    "startViewTransition" in document &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 export default {
   extends: DefaultTheme,
   Layout,
-  enhanceApp({ app }) {
+  enhanceApp({ app, router }) {
     app.component("ApiPlayground", ApiPlayground);
     app.component("HomeShowcase", HomeShowcase);
+
+    if (typeof window !== "undefined") {
+      let currentPath = window.location.pathname;
+
+      router.onAfterPageLoad = async (href) => {
+        const nextPath = new URL(href, window.location.origin).pathname;
+        const pathChanged = nextPath !== currentPath;
+        currentPath = nextPath;
+
+        if (!pathChanged || !supportsViewTransitions()) return;
+
+        await new Promise<void>((resolveReady) => {
+          (document as any).startViewTransition(async () => {
+            resolveReady();
+            await Promise.resolve();
+            await nextTick();
+          });
+        });
+      };
+    }
   },
 } satisfies Theme;

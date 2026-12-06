@@ -21,7 +21,6 @@ const copy = computed(() =>
         solarNetwork: "Solar Network",
         solwatt: "SolWatt",
         groovybox: "GroovyBox",
-        termian: "Termian",
         maidkit: "MaidKit",
         goatcraft: "GoatCraft",
         api: "API 调试台",
@@ -44,7 +43,6 @@ const copy = computed(() =>
         solarNetwork: "Solar Network",
         solwatt: "SolWatt",
         groovybox: "GroovyBox",
-        termian: "Termian",
         maidkit: "MaidKit",
         goatcraft: "GoatCraft",
         api: "API playground",
@@ -73,7 +71,6 @@ const productLinks = computed(() => [
     label: copy.value.groovybox,
     href: localePath(`${locale.value}/groovybox`),
   },
-  { label: copy.value.termian, href: localePath(`${locale.value}/termian`) },
   { label: copy.value.maidkit, href: localePath(`${locale.value}/maidkit`) },
   {
     label: copy.value.goatcraft,
@@ -274,10 +271,15 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
 .footer-mark svg {
   width: 24px;
   height: 24px;
+  transition: transform var(--duration-base) var(--ease-back);
 }
 
 .footer-mark:hover {
-  opacity: 0.85;
+  opacity: 0.9;
+}
+
+.footer-mark:hover svg {
+  transform: scale(1.08) rotate(-4deg);
 }
 
 .footer-tagline {
@@ -303,11 +305,14 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
   font-size: 0.8125rem;
   font-weight: 500;
   text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-out);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .footer-link:hover {
   color: var(--color-primary);
+  transform: translateX(3px);
 }
 
 .footer-base {
@@ -346,12 +351,17 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
   transition:
     color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .locale-link:hover {
   color: var(--color-base-content);
   border-color: var(--color-line);
+}
+
+.locale-link:active {
+  transform: scale(0.95);
 }
 
 .locale-link.is-current {

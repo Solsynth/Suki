@@ -1,10 +1,38 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useData, withBase } from "vitepress";
 import stats from "../data/stats.json";
 
 const { lang } = useData();
 const isZh = computed(() => lang.value.startsWith("zh"));
+const homeRef = ref<HTMLElement | null>(null);
+let observer: IntersectionObserver | null = null;
+
+onMounted(() => {
+  const root = homeRef.value;
+  if (!root || typeof IntersectionObserver === "undefined") return;
+  const targets = root.querySelectorAll<HTMLElement>("[data-reveal]");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer?.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
+  );
+  targets.forEach((el) => observer?.observe(el));
+});
+
+onBeforeUnmount(() => {
+  observer?.disconnect();
+});
 
 function formatNumber(value: number): string {
   return new Intl.NumberFormat(isZh.value ? "zh-CN" : "en-US").format(value);
@@ -84,13 +112,6 @@ const products = computed(() => {
           section: "groovybox",
         },
         {
-          mark: "TE",
-          name: "Termian",
-          desc: "终端里的 Solian。",
-          link: base("termian"),
-          section: "termian",
-        },
-        {
           mark: "MK",
           name: "MaidKit",
           desc: "SSH 服务器与运维工作台，以及 MaidCafe。",
@@ -133,13 +154,6 @@ const products = computed(() => {
           desc: "The cross-platform music player.",
           link: base("groovybox"),
           section: "groovybox",
-        },
-        {
-          mark: "TE",
-          name: "Termian",
-          desc: "Solian in the terminal.",
-          link: base("termian"),
-          section: "termian",
         },
         {
           mark: "MK",
@@ -275,20 +289,20 @@ const secondaryLink = computed(() =>
 </script>
 
 <template>
-  <div class="home">
+  <div ref="homeRef" class="home">
     <section class="hero">
       <div class="hero-copy">
-        <p class="hero-kicker">
+        <p class="hero-kicker hero-enter" style="--d: 0ms">
           {{ copy.kicker }}
         </p>
-        <h1 class="hero-title">
+        <h1 class="hero-title hero-enter" style="--d: 60ms">
           {{ copy.title }}<br />
           <span>{{ copy.titleLine }}</span>
         </h1>
-        <p class="hero-lede">
+        <p class="hero-lede hero-enter" style="--d: 120ms">
           {{ copy.lede }}
         </p>
-        <div class="hero-actions">
+        <div class="hero-actions hero-enter" style="--d: 180ms">
           <a class="button button-primary" :href="primaryLink">
             {{ copy.primary }}
           </a>
@@ -296,16 +310,17 @@ const secondaryLink = computed(() =>
             {{ copy.secondary }}
           </a>
         </div>
-        <p class="hero-foot">
+        <p class="hero-foot hero-enter" style="--d: 240ms">
           {{ copy.foot(stats.services, stats.operations, stats.pages) }}
         </p>
       </div>
 
       <nav class="hero-index" :aria-label="copy.indexLabel">
         <a
-          v-for="product in products"
+          v-for="(product, idx) in products"
           :key="product.link"
-          class="index-row"
+          class="index-row hero-enter"
+          :style="{ '--d': `${80 + idx * 45}ms` }"
           :href="withBase(product.link)"
         >
           <span class="index-mark">{{ product.mark }}</span>
@@ -318,7 +333,7 @@ const secondaryLink = computed(() =>
       </nav>
     </section>
 
-    <section class="home-section">
+    <section class="home-section reveal" data-reveal>
       <div class="section-head">
         <div>
           <p class="section-kicker">
@@ -335,9 +350,10 @@ const secondaryLink = computed(() =>
 
       <div class="path-grid">
         <a
-          v-for="path in paths"
+          v-for="(path, idx) in paths"
           :key="path.link"
           class="path-card"
+          :style="{ '--stagger': `${idx * 70}ms` }"
           :href="withBase(path.link)"
         >
           <span class="path-kicker">{{ path.kicker }}</span>
@@ -347,7 +363,7 @@ const secondaryLink = computed(() =>
       </div>
     </section>
 
-    <section class="reference">
+    <section class="reference reveal" data-reveal>
       <div class="reference-copy">
         <p class="section-kicker">
           {{ copy.referenceLabel }}
@@ -362,9 +378,10 @@ const secondaryLink = computed(() =>
 
       <div class="reference-links">
         <a
-          v-for="reference in references"
+          v-for="(reference, idx) in references"
           :key="reference.link"
           class="reference-link"
+          :style="{ '--stagger': `${idx * 55}ms` }"
           :href="withBase(reference.link)"
         >
           <span class="reference-title">{{ reference.title }}</span>
@@ -429,6 +446,53 @@ const secondaryLink = computed(() =>
   margin-top: 2rem;
 }
 
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-rise 460ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal .path-card,
+.reveal .reference-link {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.reveal.is-visible .path-card,
+.reveal.is-visible .reference-link {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 420ms var(--ease-out) var(--stagger, 0ms),
+    transform 420ms var(--ease-out) var(--stagger, 0ms),
+    background-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -442,11 +506,16 @@ const secondaryLink = computed(() =>
   transition:
     background-color var(--duration-base) var(--ease-out),
     color var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out);
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.button:hover {
+  transform: translateY(-1.5px);
 }
 
 .button:active {
-  transform: translateY(1px) scale(0.99);
+  transform: translateY(0.5px) scale(0.975);
 }
 
 .button-primary {
@@ -457,6 +526,8 @@ const secondaryLink = computed(() =>
 .button-primary:hover {
   background: var(--color-primary-hover);
   color: var(--color-primary-content);
+  box-shadow: 0 10px 24px -12px
+    color-mix(in oklab, var(--color-primary) 75%, transparent);
 }
 
 .button-quiet {
@@ -514,6 +585,10 @@ const secondaryLink = computed(() =>
   height: 62%;
 }
 
+.index-row:active {
+  transform: scale(0.992);
+}
+
 .index-mark {
   display: grid;
   place-items: center;
@@ -526,6 +601,14 @@ const secondaryLink = computed(() =>
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.02em;
+  transition:
+    transform var(--duration-base) var(--ease-back),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.index-row:hover .index-mark {
+  background: color-mix(in oklab, var(--color-primary) 14%, transparent);
+  transform: scale(1.06);
 }
 
 .index-body {
@@ -533,6 +616,11 @@ const secondaryLink = computed(() =>
   flex-direction: column;
   gap: 0.1rem;
   min-width: 0;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.index-row:hover .index-body {
+  transform: translateX(3px);
 }
 
 .index-name {
@@ -540,6 +628,11 @@ const secondaryLink = computed(() =>
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.index-row:hover .index-name {
+  color: var(--color-primary);
 }
 
 .index-desc {
@@ -553,6 +646,11 @@ const secondaryLink = computed(() =>
   font-family: var(--font-mono);
   font-size: 0.625rem;
   white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.index-row:hover .index-meta {
+  color: var(--color-dim);
 }
 
 .home-section {
@@ -605,18 +703,27 @@ const secondaryLink = computed(() =>
   gap: 0.4rem;
   min-height: 11.5rem;
   padding: 1.25rem;
+  border: 1px solid transparent;
   border-radius: var(--radius-card);
   background: color-mix(in oklab, var(--color-base-200) 65%, transparent);
   color: inherit;
   text-decoration: none;
   transition:
     background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
     transform var(--duration-base) var(--ease-out);
 }
 
 .path-card:hover {
+  border-color: color-mix(in oklab, var(--color-primary) 22%, transparent);
   background: var(--color-base-200);
-  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -22px rgb(0 0 0 / 0.35);
+  transform: translateY(-4px);
+}
+
+.path-card:active {
+  transform: translateY(-1px) scale(0.988);
 }
 
 .path-kicker {
@@ -632,6 +739,14 @@ const secondaryLink = computed(() =>
   font-size: 1.0625rem;
   font-weight: 700;
   letter-spacing: -0.015em;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.path-card:hover .path-title {
+  color: var(--color-primary);
+  transform: translateX(2px);
 }
 
 .path-desc {
@@ -691,11 +806,14 @@ const secondaryLink = computed(() =>
   color: var(--color-base-content);
   font-size: 0.9375rem;
   font-weight: 700;
-  transition: color var(--duration-fast) var(--ease-out);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
 }
 
 .reference-link:hover .reference-title {
   color: var(--color-primary);
+  transform: translateX(4px);
 }
 
 .reference-desc {
@@ -751,6 +869,18 @@ const secondaryLink = computed(() =>
 
   .button {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .reveal,
+  .reveal .path-card,
+  .reveal .reference-link {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 </style>
