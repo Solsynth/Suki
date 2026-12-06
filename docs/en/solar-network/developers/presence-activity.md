@@ -1,6 +1,9 @@
 ---
 title: Presence Activity
+description: "Solar Network tracks two kinds of presence: the account status and presence activities."
 ---
+
+# Presence Activity
 
 Solar Network tracks two kinds of presence: the **account status** (a short label such as "Working" or "On a break") and **presence activities** (what the account is doing, such as a track playing or a game session).
 

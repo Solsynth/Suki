@@ -1,9 +1,10 @@
 ---
 title: Metoer API
 description: Notifications, push delivery and notification preferences
-hide:
-  - toc
+outline: false
 ---
+
+# Metoer API
 
 **Metoer** is the notification service (the successor to DysonNetwork.Ring). It stores notifications, delivers push messages and exposes per-topic preferences.
 

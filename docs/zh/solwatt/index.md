@@ -3,6 +3,8 @@ title: SolWatt
 description: Solar Network 的工作区应用
 ---
 
+# SolWatt
+
 **SolWatt** 是 Solar Network 的工作区应用。它以桌面端为主，同时支持移动端和网页，把团队需要的工具——邮件、看板、文件和加密存档——集中在一个工作区中。
 
 ## 登录
@@ -42,9 +44,9 @@ SolWatt 使用你的 Solar Network 账号登录：
 
 **看板** 标签页由 Ideask 提供。看板包含分组（泳道）与一个 **未分组** 泳道；任务支持描述、优先级、截止时间、完成状态、负责人、标签与附件，评论挂在任务上。
 
-!!! note "后端正在迁移"
-
-    Ideask 已围绕文件夹、页面与集合重建，GitHub App 同步也在服务端停用。SolWatt 的看板界面仍指向旧的看板 API，正在迁移到新模型。当前 API 请参阅 [Ideask](ideask.md)。
+::: info 后端正在迁移
+Ideask 已围绕文件夹、页面与集合重建，GitHub App 同步也在服务端停用。SolWatt 的看板界面仍指向旧的看板 API，正在迁移到新模型。当前 API 请参阅 [Ideask](ideask.md)。
+:::
 
 ## 文件
 
@@ -102,4 +104,3 @@ Express 直接通过其分发主机访问（默认 `https://dx.solsynth.dev/api`
 - [Postal](postal.md) —— 邮件服务（ElecPostal）
 - [Persona](persona.md) —— 智能体运行时与 AI API
 - [Express](express.md) —— 应用分发与市场
-

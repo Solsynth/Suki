@@ -1,0 +1,73 @@
+# Suki
+
+Suki is the Solsynth knowledge base: product guides, developer documentation
+and the Solar Network API reference. It is built with
+[VitePress](https://vitepress.dev/) and uses the same design language as the
+Solarpass console (`LightHouse/internal/stargate/web`) and
+[solsynth.dev](https://solsynth.dev).
+
+## Run it
+
+```bash
+bun install
+bun run dev        # http://localhost:5173
+bun run build      # production build in docs/.vitepress/dist
+bun run preview    # serve the production build
+```
+
+`bun run build` runs three steps: generate the size counters used by the home
+page, build with VitePress, then copy every page to a directory-style
+`page/index.html` so both `/page` and the old MkDocs `/page/` URLs resolve.
+
+## Layout
+
+| Path | What lives there |
+|------|------------------|
+| `docs/en/` | English sources |
+| `docs/zh/` | Simplified Chinese sources |
+| `docs/public/openapi.json` | The generated OpenAPI document, served at `/openapi.json` |
+| `docs/public/fonts/` | Nunito, IBM Plex Mono and Noto Sans SC |
+| `docs/.vitepress/config.ts` | Locales, nav, search, head, canonical URLs |
+| `docs/.vitepress/sidebar.ts` | Sidebar generated from the filesystem |
+| `docs/.vitepress/theme/` | Custom VitePress theme, design tokens and components |
+| `scripts/openapi-gen/` | The Go extractor that produces `openapi.json` |
+
+## Adding a page
+
+1. Create the English page under `docs/en/<product>/` and the Chinese page at
+   the same path under `docs/zh/<product>/`.
+2. Give both files a frontmatter `title`, an optional `description`, and a
+   leading `#` heading. VitePress does not render the frontmatter title as the
+   page heading.
+3. The sidebar picks up new files automatically. The Solar Network section
+   groups pages into categories in `docs/.vitepress/sidebar.ts`; a page that is
+   not listed there appears under "More".
+
+## API playground
+
+`docs/en/solar-network/apis/playground.md` and its Chinese counterpart render
+the `ApiPlayground` component. It loads `/openapi.json` in the browser, resolves
+the Go-derived schemas, and sends requests to `https://api.solian.app` with a
+token supplied by the reader.
+
+Regenerate the document after route or model changes:
+
+```bash
+cd scripts/openapi-gen
+go run . --lighthouse ../../../LightHouse --out ../../docs/public/openapi.json
+```
+
+Then rebuild. The playground, the download link and the error-code page all
+read the same file.
+
+## Design notes
+
+- Palette: Solsynth amber (`#f98900` dark, `#b85f00` light) on the
+  near-neutral lavender-gray ramp from the Solarpass console. One signal colour;
+  state colours appear only for state.
+- Type: Nunito for everything, IBM Plex Mono only for machine-checkable strings
+  and code, Noto Sans SC for Chinese.
+- Surfaces are tonal plates, not outlined cards. Radii follow the Solsynth
+  scale: chip 12, field 16, card 20, sheet 28.
+- The API playground is the one wide, tool-like surface; document prose keeps a
+  46rem reading measure.

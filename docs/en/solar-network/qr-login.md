@@ -3,6 +3,8 @@ title: QR Code Login
 description: Sign in on web or desktop by scanning a QR code with your mobile device
 ---
 
+# QR Code Login
+
 QR Code Login lets you sign in on web or desktop clients by scanning a QR code with your already-authenticated mobile device.
 
 ## How It Works

@@ -3,6 +3,8 @@ title: Plugins
 description: Extend Solian with community-built plugins
 ---
 
+# Plugins
+
 Solian supports **plugins**: small JavaScript bundles that extend the app with commands, panels, notifications and automation. Plugins run locally on your device, not on the server.
 
 ## Managing plugins

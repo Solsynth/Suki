@@ -1,6 +1,9 @@
 ---
 title: Chat Sync & Messaging
+description: "Chat messages are handled by the Messager service. When accessing via the gateway, replace /api with /messager/chat."
 ---
+
+# Chat Sync & Messaging
 
 Chat messages are handled by the **Messager** service. When accessing via the gateway, replace `/api` with `/messager/chat`.
 

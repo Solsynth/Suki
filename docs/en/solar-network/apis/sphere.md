@@ -1,9 +1,10 @@
 ---
 title: Sphere API
 description: Posts, publishers, timelines, surveys, stickers, livestreams and ActivityPub
-hide:
-  - toc
+outline: false
 ---
+
+# Sphere API
 
 **Sphere** is the community service: posts, publishers, timelines, tags, collections, surveys, stickers, livestreams and ActivityPub federation.
 

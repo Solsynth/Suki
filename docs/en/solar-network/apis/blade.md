@@ -1,9 +1,10 @@
 ---
 title: Blade Gateway API
 description: Service routing, websocket gateway, health and relay discovery
-hide:
-  - toc
+outline: false
 ---
+
+# Blade Gateway API
 
 **Blade** is the edge gateway. It proxies HTTP, terminates websockets, watches service health and publishes the L4 relay catalog. It is not a feature service and has no account API of its own.
 

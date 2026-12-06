@@ -25,9 +25,9 @@ Solar Network offers four online statuses that you can switch between freely bas
 - **Do Not Disturb**: When enabled, push notifications will be disabled.
 - **Invisible**: Completely hides your online status; others will see you as offline.
 
-!!! tip
-
-    If you set your status to "Invisible", others will see "Offline" when viewing your profile, with no way of knowing you are actually online.
+::: tip
+If you set your status to "Invisible", others will see "Offline" when viewing your profile, with no way of knowing you are actually online.
+:::
 
 ## Setting Your Status
 

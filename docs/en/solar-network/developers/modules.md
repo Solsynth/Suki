@@ -3,6 +3,8 @@ title: Modules and Feature Flags
 description: How LightHouse mounts and unmounts features per deployment
 ---
 
+# Modules and Feature Flags
+
 Every LightHouse service is assembled from **modules**. A module is a compile-time registry entry that declares its ID, whether it is enabled by default, the ports it needs and provides, and the HTTP routes it mounts. Deployments can disable modules they do not want, and clients can discover the resolved set at runtime.
 
 ## Module IDs

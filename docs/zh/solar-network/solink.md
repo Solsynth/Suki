@@ -3,6 +3,8 @@ title: Solink
 description: 在 Solar Network 上记录音乐、动画、书籍、游戏与影片
 ---
 
+# Solink
+
 **Solink**（索尔之连）是 Solar Network 的媒体追踪功能。它会记录你正在听和正在看的内容，镜像你的 Bangumi 与 Steam 收藏，并与好友分享评价和收藏。
 
 该功能由 **Pulsar** 服务提供支持。

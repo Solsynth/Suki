@@ -1,6 +1,9 @@
 ---
 title: 标签所有权 API
+description: "所有端点前缀为 /api/posts/tags。pub 查询参数选择发布者（默认为当前用户的默认发布者）。"
 ---
+
+# 标签所有权 API
 
 ## 数据模型
 

@@ -1,9 +1,10 @@
 ---
 title: Pulsar API
 description: Playback tracking, scrobbles, lyrics, media catalog and Bangumi sync
-hide:
-  - toc
+outline: false
 ---
+
+# Pulsar API
 
 **Pulsar** powers the media tracking features shown in Solian as **Solink**: now-playing presence, scrobbles, reviews, lyrics, collections, year-in-review and Bangumi/Steam integrations.
 

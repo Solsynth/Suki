@@ -3,6 +3,8 @@ title: Solar Network 推送
 description: Solar Network 的原生推送通知系统
 ---
 
+# Solar Network 推送
+
 Solar Network Push（也称为 **SOP**，即 Solar Open Push，由 **Metoer** 服务提供）是平台原生的通知推送系统。与第三方推送服务（APNs、FCM）不同，Solar Network Push 不需要外部推送令牌——它直接与你的认证会话配合工作。
 
 ## 接口

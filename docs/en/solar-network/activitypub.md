@@ -1,5 +1,6 @@
 ---
 title: ActivityPub
+description: "Starting from the DysonNetwork era, Solar Network's server software has provided ActivityPub support. The current LightHouse backend keeps the federation sur…"
 ---
 
 # ActivityPub

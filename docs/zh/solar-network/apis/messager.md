@@ -1,9 +1,10 @@
 ---
 title: Messager API
 description: 聊天室、消息、表情反应、语音与实时通话
-hide:
-  - toc
+outline: false
 ---
+
+# Messager API
 
 **Messager** 负责聊天：聊天室、私聊、群组、消息、表情反应、置顶、邀请、语音与基于 LiveKit 的通话。它原先从 Sphere 中拆分出来，现在是独立的 LightHouse 服务。
 

@@ -3,6 +3,8 @@ title: MaidCafe
 description: Cloud control plane and on-host daemon for MaidKit
 ---
 
+# MaidCafe
+
 **MaidCafe** is the optional backend for [MaidKit](index.md). It has two parts:
 
 - **MaidCafe Cloud** — a multi-tenant control plane for daemon registration, metrics, notifications, webhooks, terminal relay and quotas.

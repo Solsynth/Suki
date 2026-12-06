@@ -1,0 +1,347 @@
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("/fonts/NotoSansSC-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("/fonts/NotoSansSC-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── The Solsynth ramp ───────────────────────────────────────────────────
+   The same near-neutral lavender-gray ground the Solarpass console and
+   solsynth.dev use, with Solsynth amber as the one signal colour. Daylight
+   is the same ramp read from its light end, not a flipped dark theme. */
+:root {
+  color-scheme: light;
+
+  --color-base-100: #faf7f9;
+  --color-base-200: #f6f2f6;
+  --color-base-300: #e4e1e5;
+  --color-base-content: #1f1f22;
+
+  --console-line: #d3d1d5;
+  --console-line-soft: #e9e6ea;
+  --console-faint: #636367;
+  --console-dim: #4b4b4f;
+
+  --color-line: var(--console-line);
+  --color-line-soft: var(--console-line-soft);
+  --color-faint: var(--console-faint);
+  --color-dim: var(--console-dim);
+
+  --color-primary: #a85400;
+  --color-primary-hover: #8f4700;
+  --color-primary-content: #ffffff;
+  --color-secondary: #5b5d72;
+  --color-secondary-content: #ffffff;
+  --color-accent: #6d5966;
+  --color-accent-content: #ffffff;
+  --color-neutral: #e4e1e5;
+  --color-neutral-content: #2a2a2d;
+
+  --color-info: #2d5f79;
+  --color-info-content: #ffffff;
+  --color-success: #315936;
+  --color-success-content: #ffffff;
+  --color-warning: #6f4800;
+  --color-warning-content: #ffffff;
+  --color-error: #9f352d;
+  --color-error-content: #ffffff;
+
+  --surface-raised: #efebf0;
+  --surface-raised-hover: #e9e4eb;
+  --surface-tint: #f4ece4;
+  --field-fill: #efeaf0;
+  --field-fill-hover: #eae4eb;
+  --field-line: #cbc5cc;
+
+  --radius-mark: 8px;
+  --radius-chip: 12px;
+  --radius-input: 16px;
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 260ms;
+
+  --spacing-page: 1.25rem;
+  --spacing-page-wide: 2rem;
+  --spacing-section: 1.5rem;
+
+  --font-sans: "Nunito", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.125rem;
+  --text-4xl: 2.75rem;
+
+  --vp-font-family-base: var(--font-sans);
+  --vp-font-family-mono: var(--font-mono);
+
+  --vp-c-bg: var(--color-base-100);
+  --vp-c-bg-alt: var(--color-base-200);
+  --vp-c-bg-elv: var(--color-base-200);
+  --vp-c-bg-soft: color-mix(in oklab, var(--color-base-200) 70%, transparent);
+  --vp-c-text-1: var(--color-base-content);
+  --vp-c-text-2: var(--color-dim);
+  --vp-c-text-3: var(--color-faint);
+
+  --vp-c-brand-1: var(--color-primary);
+  --vp-c-brand-2: var(--color-primary-hover);
+  --vp-c-brand-3: var(--color-primary);
+  --vp-c-brand-soft: color-mix(in oklab, var(--color-primary) 12%, transparent);
+
+  --vp-c-divider: var(--color-line-soft);
+  --vp-c-border: var(--color-line);
+  --vp-c-gutter: var(--color-base-100);
+
+  --vp-c-tip-1: var(--color-success);
+  --vp-c-tip-2: color-mix(in oklab, var(--color-success) 80%, black);
+  --vp-c-tip-soft: color-mix(in oklab, var(--color-success) 12%, transparent);
+  --vp-c-info-1: var(--color-info);
+  --vp-c-info-2: color-mix(in oklab, var(--color-info) 80%, black);
+  --vp-c-info-soft: color-mix(in oklab, var(--color-info) 12%, transparent);
+  --vp-c-warning-1: var(--color-warning);
+  --vp-c-warning-2: color-mix(in oklab, var(--color-warning) 80%, black);
+  --vp-c-warning-soft: color-mix(
+    in oklab,
+    var(--color-warning) 12%,
+    transparent
+  );
+  --vp-c-danger-1: var(--color-error);
+  --vp-c-danger-2: color-mix(in oklab, var(--color-error) 80%, black);
+  --vp-c-danger-soft: color-mix(in oklab, var(--color-error) 12%, transparent);
+
+  --vp-code-block-bg: var(--color-base-200);
+  --vp-code-bg: color-mix(in oklab, var(--color-base-300) 55%, transparent);
+  --vp-code-line-highlight-color: color-mix(
+    in oklab,
+    var(--color-primary) 10%,
+    transparent
+  );
+  --vp-code-copy-code-bg: color-mix(
+    in oklab,
+    var(--color-base-300) 80%,
+    transparent
+  );
+  --vp-code-copy-code-hover-bg: var(--color-base-300);
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: var(--color-primary-content);
+  --vp-button-brand-bg: var(--color-primary);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: var(--color-primary-content);
+  --vp-button-brand-hover-bg: var(--color-primary-hover);
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: var(--color-primary-content);
+  --vp-button-brand-active-bg: var(--color-primary-hover);
+
+  --vp-custom-block-info-border: transparent;
+  --vp-custom-block-info-text: var(--color-info);
+  --vp-custom-block-info-bg: color-mix(
+    in oklab,
+    var(--color-info) 9%,
+    transparent
+  );
+  --vp-custom-block-info-code-bg: color-mix(
+    in oklab,
+    var(--color-info) 14%,
+    transparent
+  );
+  --vp-custom-block-tip-border: transparent;
+  --vp-custom-block-tip-text: var(--color-success);
+  --vp-custom-block-tip-bg: color-mix(
+    in oklab,
+    var(--color-success) 9%,
+    transparent
+  );
+  --vp-custom-block-tip-code-bg: color-mix(
+    in oklab,
+    var(--color-success) 14%,
+    transparent
+  );
+  --vp-custom-block-warning-border: transparent;
+  --vp-custom-block-warning-text: var(--color-warning);
+  --vp-custom-block-warning-bg: color-mix(
+    in oklab,
+    var(--color-warning) 10%,
+    transparent
+  );
+  --vp-custom-block-warning-code-bg: color-mix(
+    in oklab,
+    var(--color-warning) 16%,
+    transparent
+  );
+  --vp-custom-block-danger-border: transparent;
+  --vp-custom-block-danger-text: var(--color-error);
+  --vp-custom-block-danger-bg: color-mix(
+    in oklab,
+    var(--color-error) 9%,
+    transparent
+  );
+  --vp-custom-block-danger-code-bg: color-mix(
+    in oklab,
+    var(--color-error) 15%,
+    transparent
+  );
+  --vp-custom-block-details-border: var(--color-line-soft);
+  --vp-custom-block-details-text: var(--color-dim);
+  --vp-custom-block-details-bg: color-mix(
+    in oklab,
+    var(--color-base-200) 70%,
+    transparent
+  );
+  --vp-custom-block-details-code-bg: var(--color-base-300);
+
+  --vp-nav-height: 64px;
+  --vp-sidebar-width: 17.5rem;
+  --vp-layout-max-width: 1440px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-base-100: #171618;
+  --color-base-200: #1d1d20;
+  --color-base-300: #2e2e31;
+  --color-base-content: #edeaee;
+
+  --console-line: #4b4b4f;
+  --console-line-soft: #2a2a2d;
+  --console-faint: #97959b;
+  --console-dim: #c8c5ca;
+
+  --color-primary: #f98900;
+  --color-primary-hover: #ffa22e;
+  --color-primary-content: #171618;
+  --color-secondary: #c3c5dd;
+  --color-secondary-content: #2d2f42;
+  --color-accent: #d9bfcf;
+  --color-accent-content: #3a2b35;
+  --color-neutral: #242326;
+  --color-neutral-content: #c8c5ca;
+
+  --color-info: #a1cce8;
+  --color-info-content: #171618;
+  --color-success: #a8d1a8;
+  --color-success-content: #171618;
+  --color-warning: #fdba55;
+  --color-warning-content: #171618;
+  --color-error: #ffb4ab;
+  --color-error-content: #171618;
+
+  --surface-raised: #232326;
+  --surface-raised-hover: #2a2a2e;
+  --surface-tint: #2a2620;
+  --field-fill: #232326;
+  --field-fill-hover: #28282c;
+  --field-line: #3c3c40;
+
+  --vp-c-tip-2: color-mix(in oklab, var(--color-success) 80%, white);
+  --vp-c-info-2: color-mix(in oklab, var(--color-info) 80%, white);
+  --vp-c-warning-2: color-mix(in oklab, var(--color-warning) 80%, white);
+  --vp-c-danger-2: color-mix(in oklab, var(--color-error) 80%, white);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --vp-nav-height: 72px;
+  }
+}

@@ -1,9 +1,10 @@
 ---
 title: Express
 description: 应用分发、市场与开发者门户
-hide:
-  - toc
+outline: false
 ---
+
+# Express
 
 **Express**（DistributionCenter）是 Solsynth 应用的发布控制面与市场。它保存发布者拥有的商品、通道、发布与产物，提供更新检查、评论与开发者门户，并把发布同步到 GitHub、GitLab、Gitea 与 webhook。
 

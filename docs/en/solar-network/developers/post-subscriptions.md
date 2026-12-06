@@ -1,6 +1,9 @@
 ---
 title: Post Subscriptions API
+description: "Two subscription models exist:"
 ---
+
+# Post Subscriptions API
 
 ## Overview
 

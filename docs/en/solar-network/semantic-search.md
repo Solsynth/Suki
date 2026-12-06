@@ -3,6 +3,8 @@ title: Semantic Search
 description: Search posts using natural language understanding
 ---
 
+# Semantic Search
+
 Semantic Search lets you find posts using natural language queries, going beyond simple keyword matching.
 
 ## How It Works

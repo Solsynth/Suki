@@ -1,6 +1,9 @@
 ---
 title: Tag Ownership API
+description: "All endpoints prefixed with /api/posts/tags. The pub query param selects the publisher."
 ---
+
+# Tag Ownership API
 
 ## Data Model
 

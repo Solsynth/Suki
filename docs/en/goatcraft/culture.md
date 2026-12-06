@@ -3,6 +3,8 @@ title: GoatCraft Culture
 description: An introduction to the various nations
 ---
 
+# GoatCraft Culture
+
 In GoatCraft, players have established numerous nations using the Towny plugin. This chapter introduces you to the unique culture and characteristics of these regions.
 
 ## The Chinese Sheep Nation

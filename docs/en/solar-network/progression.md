@@ -111,6 +111,6 @@ Quests refresh periodically and provide rewards upon completion.
 2. Click the **Achievements** or **Quests** tab
 3. View your progress and completed items
 
-!!! tip
-
-    Streak achievements (like consecutive posting or daily login) require consistent daily participation—missing just one day will reset your counter!
+::: tip
+Streak achievements (like consecutive posting or daily login) require consistent daily participation—missing just one day will reset your counter!
+:::

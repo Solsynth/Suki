@@ -3,6 +3,8 @@ title: Termian
 description: Solar Network 的终端客户端
 ---
 
+# Termian
+
 **Termian** 是 Solian 的终端客户端。它同时提供基于 Charm 的 TUI 和可脚本化的 CLI，两者共用同一套认证核心，让你不用离开终端就能浏览、发帖和聊天。
 
 ## 安装

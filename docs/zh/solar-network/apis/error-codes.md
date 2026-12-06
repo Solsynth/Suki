@@ -3,9 +3,11 @@ title: 错误码
 description: Solar Network API 返回的错误码
 ---
 
+# 错误码
+
 所有服务都以 `{"code": "...", "error": "..."}` 的形式返回错误。[调试台](playground.md) 中的 `Error` schema 即对应此结构。分类名称沿用历史注册表中的名称，与当前服务群的对应关系为：Passport 与 Padlock → Stargate 身份/认证，Chat → Messager，Ring → Metoer，Develop → Blade/Express，Wallet → Stargate 钱包，Sphere → Sphere。
 
-本页由注册表生成；机器可读列表位于 [openapi.json](openapi.json) 的 `x-error-codes` 字段。
+本页由注册表生成；机器可读列表位于 [openapi.json](/openapi.json) 的 `x-error-codes` 字段。
 
 ## Generic
 

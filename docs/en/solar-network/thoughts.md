@@ -3,6 +3,8 @@ title: Thoughts
 description: Chat with your AI companion and manage its skills
 ---
 
+# Thoughts
+
 **Thoughts** is Solar Network's AI companion. It is a conversational assistant that can read your Solar Network data and act on your behalf — send messages, schedule events, post, check in — within the skills you allow.
 
 ## Opening Thoughts

@@ -3,6 +3,8 @@ title: Solink
 description: Track music, anime, books, games and video on Solar Network
 ---
 
+# Solink
+
 **Solink** is Solar Network's media tracking feature. It keeps a record of what you are listening to and watching, mirrors your Bangumi and Steam libraries, and shares reviews and collections with your friends.
 
 The feature is powered by the **Pulsar** service.

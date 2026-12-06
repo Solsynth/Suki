@@ -1,6 +1,9 @@
 ---
 title: OAuth Authentication
+description: "Solar Network uses OAuth 2.0 / OpenID Connect for third-party app authentication. This guide covers the two main flows: Authorization Code and Device Code."
 ---
+
+# OAuth Authentication
 
 Solar Network uses OAuth 2.0 / OpenID Connect for third-party app authentication. This guide covers the two main flows: **Authorization Code** (for apps with a backend) and **Device Code** (for CLI/TV/limited-input devices).
 

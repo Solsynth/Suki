@@ -50,9 +50,9 @@ When you receive a penalty, the system will:
 1. **Send a Push Notification**: An in-app notification explaining the reason and duration of the penalty
 2. **Send a Removal Notification**: You'll also be notified when the penalty expires and is lifted
 
-!!! tip
-
-    Please ensure your notification settings are enabled to stay informed about your account status.
+::: tip
+Please ensure your notification settings are enabled to stay informed about your account status.
+:::
 
 ## Common Reasons for Penalties
 

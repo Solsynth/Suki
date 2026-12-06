@@ -3,6 +3,8 @@ title: Getting Started
 description: Something important for new players of GoatCraft
 ---
 
+# Getting Started
+
 GoatCraft is a server that use plugins,so we have some different tips from common edition game.
 Get to know these information can help you enjoy the time in GoatCraft and integrate our community.
 
@@ -13,7 +15,7 @@ As both are products of Solsynth, GoatCraft and Solar Network have achieved chat
 This means you can send messages between GoatCraft and Solar Network.
 
 The currently integrated chat room is the `摸鱼 | General` chat room under the `Solsynth` realm.
-You can join the Solsynth realm from <here> (https://solian.app/realms/solsynth?invite=1).
+You can join the Solsynth realm from [here](https://solian.app/realms/solsynth?invite=1).
 
 Additionally, the server provides a `/sn` command, allowing you to convert in-game currency into Solar Network's Source Points.
 The exchange rate is 1:100 (i.e., 1 Source Point equals 100 in-game currency), and an additional 20% handling fee will be charged during withdrawal.
@@ -21,7 +23,7 @@ You can also purchase in-game currency using Source Points, and there is no hand
 
 ## Web Map
 
-GoatCraft features a web-based map that you can access via your browser at <playmc.solsynth.dev> (https://playmc.solsynth.dev).
+GoatCraft features a web-based map that you can access via your browser at [playmc.solsynth.dev](https://playmc.solsynth.dev).
 This map displays the locations of all online players, as well as the structures they have built and other information.
 
 Powered by BlueMap.

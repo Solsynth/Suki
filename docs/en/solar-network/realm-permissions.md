@@ -3,6 +3,8 @@ title: Realm Permissions
 description: Manage access control for your realm members
 ---
 
+# Realm Permissions
+
 The Realm Permissions System provides fine-grained access control for realm members. As a realm owner, you can configure what actions different roles and individual users can perform.
 
 ## Roles

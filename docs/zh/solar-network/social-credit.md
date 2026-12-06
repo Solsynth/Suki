@@ -1,3 +1,8 @@
+---
+title: "社会信用点"
+description: "了解 Solar Network 的社会信用分如何影响您的体验。"
+---
+
 # 社会信用点
 
 ![Social Credit Meme](https://api.solian.app/drive/files/EIy1WFPlrfP3qGtwb8Nuv)

@@ -1,9 +1,10 @@
 ---
 title: Stargate API
 description: 账号、认证、钱包、领域、签到、成长与身份服务
-hide:
-  - toc
+outline: false
 ---
+
+# Stargate API
 
 **Stargate** 是身份与账号服务，整合了旧 DysonNetwork 技术栈中 Passport、Padlock 和 Wallet 的职责。
 

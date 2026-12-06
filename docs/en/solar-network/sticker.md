@@ -3,6 +3,8 @@ title: Stickers & Sticker Packs
 description: Learn about the sticker system on Solar Network
 ---
 
+# Stickers & Sticker Packs
+
 Stickers are custom emojis on Solar Network.
 You can upload images to create emojis, which can be used in almost all places that support Markdown rich text.
 

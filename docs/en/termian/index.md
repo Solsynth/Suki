@@ -3,6 +3,8 @@ title: Termian
 description: The Solar Network terminal client
 ---
 
+# Termian
+
 **Termian** is the terminal client for Solian. It ships as a Charm-based TUI and a scriptable CLI over one authentication core, so you can browse, post and chat without leaving the terminal.
 
 ## Install

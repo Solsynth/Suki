@@ -1,6 +1,9 @@
 ---
 title: Realtime Call
+description: "This document describes the Realtime Call API for voice/video calls in Solar Network. The implementation uses LiveKit as the underlying real-time communicati…"
 ---
+
+# Realtime Call
 
 This document describes the Realtime Call API for voice/video calls in Solar Network. The implementation uses LiveKit as the underlying real-time communication provider.
 

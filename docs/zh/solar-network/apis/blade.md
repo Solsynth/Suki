@@ -1,9 +1,10 @@
 ---
 title: Blade 网关 API
 description: 服务路由、WebSocket 网关、健康检查与中继发现
-hide:
-  - toc
+outline: false
 ---
+
+# Blade 网关 API
 
 **Blade** 是边缘网关，负责转发 HTTP、处理 WebSocket、监控服务健康状态并发布 L4 中继目录。它本身不是功能服务，没有账号接口。
 

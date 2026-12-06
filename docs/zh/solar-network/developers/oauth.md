@@ -1,6 +1,9 @@
 ---
 title: OAuth 认证
+description: "Solar Network 使用 OAuth 2.0 / OpenID Connect 进行第三方应用认证。本指南涵盖两种主要流程：授权码（适用于有后端的应用）和设备码（适用于 CLI/电视/输入受限设备）。"
 ---
+
+# OAuth 认证
 
 Solar Network 使用 OAuth 2.0 / OpenID Connect 进行第三方应用认证。本指南涵盖两种主要流程：**授权码**（适用于有后端的应用）和**设备码**（适用于 CLI/电视/输入受限设备）。
 

@@ -3,6 +3,8 @@ title: Tag Ownership
 description: Understand how tags can be owned and protected by publishers
 ---
 
+# Tag Ownership
+
 Tags on Solar Network can be owned by publishers, giving them control over how their tags are used.
 
 ## Tag Types

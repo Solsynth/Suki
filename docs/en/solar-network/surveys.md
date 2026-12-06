@@ -3,6 +3,8 @@ title: Surveys
 description: Create questionnaires and collect responses from your community
 ---
 
+# Surveys
+
 Surveys let publishers create questionnaires to collect responses from the community.
 
 ## Survey Lifecycle

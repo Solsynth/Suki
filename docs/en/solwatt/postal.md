@@ -1,9 +1,10 @@
 ---
 title: Postal
 description: Solar Network mail (ElecPostal)
-hide:
-  - toc
+outline: false
 ---
+
+# Postal
 
 **Postal** is the Solar Network mail product. Its backend is **ElecPostal**, a full mail service with mailboxes, JMAP/IMAP/POP3/SMTP, spam and sender authentication, custom domains and quota. It powers the Mail tab in SolWatt, `termian mail`, and the webmail console.
 

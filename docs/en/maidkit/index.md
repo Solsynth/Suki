@@ -3,6 +3,8 @@ title: MaidKit
 description: SSH server manager and operations workspace
 ---
 
+# MaidKit
+
 **MaidKit** is a calm, cross-platform SSH server manager and operations workspace. Day-to-day management is **100% SSH-based**: nothing has to be installed on your hosts. When you want fleet-wide metrics, alarms and push notifications, the optional [MaidCafe](maidcafe.md) cloud layer adds a lightweight, outbound-only daemon.
 
 ## Platforms

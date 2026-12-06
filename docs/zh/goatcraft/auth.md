@@ -3,6 +3,8 @@ title: GoatCraft Auth
 description: 如何使用 GoatCraft Auth 登陆服务器
 ---
 
+# GoatCraft Auth
+
 GoatCraft Auth（简称 GCA）是一个外置的登录工具，
 允许玩家在不使用正版 Minecraft 账户的情况下登录 GoatCraft 服务器。
 这对于那些没有正版账户但仍然希望体验 GoatCraft 的玩家来说非常有用。
@@ -16,11 +18,11 @@ GoatCraft Auth（简称 GCA）是一个外置的登录工具，
 
 同时，你还需要一个 Solarpass 帐号，来授权 GoatCraft Auth 进行登录。
 
-!!! note
-
-      GoatCraft Auth 是 Drasl 开源项目的部署实例，感谢其开发团队的贡献。
-      如果你也想要一个外置登陆站同时不喜欢 Blessing 的 PHP 和臃肿的功能，
-      你可以参考看看 [Drasl](https://github.com/unmojang/drasl) 项目。
+::: info 说明
+  GoatCraft Auth 是 Drasl 开源项目的部署实例，感谢其开发团队的贡献。
+  如果你也想要一个外置登陆站同时不喜欢 Blessing 的 PHP 和臃肿的功能，
+  你可以参考看看 [Drasl](https://github.com/unmojang/drasl) 项目。
+:::
 
 ## 直接使用 GCA
 

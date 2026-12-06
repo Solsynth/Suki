@@ -3,6 +3,8 @@ title: GoatCraft 是什么？
 description: 能吃吗？
 ---
 
+# GoatCraft 是什么？
+
 GoatCraft 是 Solsynth 开设的 Minecraft 服务器，
 旨在为玩家提供一个充满乐趣和创造力的游戏环境。无论你是建筑大师、
 冒险家还是红石工程师，GoatCraft 都欢迎你的加入！

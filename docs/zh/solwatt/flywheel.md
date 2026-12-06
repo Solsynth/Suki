@@ -1,9 +1,10 @@
 ---
 title: Flywheel
 description: 工作区应用的加密云存档
-hide:
-  - toc
+outline: false
 ---
+
+# Flywheel
 
 **Flywheel** 为工作区应用（例如 MaidKit）存储不透明的、客户端加密的 blob。它永远看不到明文：只保存字节、大小、SHA-256、不可变修订、保留策略与仅含元数据的审计记录。
 

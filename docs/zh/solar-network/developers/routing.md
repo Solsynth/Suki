@@ -33,9 +33,9 @@ echo $BASE_URL/$SERVICE_ID$PATH
 | `drive` | DysonFS | 文件上传、存储、配额、WebDAV、WOPI、S3 |
 | `blade` | Blade | 网关、WebSocket、服务发现（不含账号 API） |
 
-!!! note "旧服务名"
-
-    上表中的服务 ID 是 LightHouse 的名称。旧 DysonNetwork 中的 `passport`、`padlock`、`develop` 等服务名**不可路由**。部分部署为 Metoer 保留了 `ring` 别名以兼容旧客户端；身份相关接口请优先使用 `stargate`。
+::: info 旧服务名
+上表中的服务 ID 是 LightHouse 的名称。旧 DysonNetwork 中的 `passport`、`padlock`、`develop` 等服务名**不可路由**。部分部署为 Metoer 保留了 `ring` 别名以兼容旧客户端；身份相关接口请优先使用 `stargate`。
+:::
 
 ## 特殊路由
 

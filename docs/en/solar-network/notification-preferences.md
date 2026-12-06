@@ -1,6 +1,9 @@
 ---
 title: Notification Preferences
+description: "Control how you receive different types of notifications. You can adjust these settings in your Account Settings."
 ---
+
+# Notification Preferences
 
 Control how you receive different types of notifications. You can adjust these settings in your Account Settings.
 

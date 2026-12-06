@@ -3,6 +3,8 @@ title: Chat Reactions
 description: Express yourself with reactions on chat messages
 ---
 
+# Chat Reactions
+
 Chat Reactions let you add emoji-style reactions to messages in chat rooms.
 
 ## Available Reactions

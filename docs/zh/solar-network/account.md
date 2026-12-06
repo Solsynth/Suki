@@ -1,17 +1,20 @@
 ---
 title: Solarpass
+description: "Solar Network 上的帐号又称为 Solarpass，其可以在所有 Solsynth 的产品中使用。"
 ---
+
+# Solarpass
 
 Solar Network 上的帐号又称为 Solarpass，其可以在所有 Solsynth 的产品中使用。
 
-!!! warning
+::: warning 警告
+根据 Solar Network 用户协议 3.5 条中规定，您不能在 Solar Network 上创建第二个帐号。即「开小号」的行为是违反用户协议的。
+包括在封禁之后再次创建帐号来躲避处罚也是禁止的。**但删除帐号数据后再次创建帐号不在此列中。**
 
-    根据 Solar Network 用户协议 3.5 条中规定，您不能在 Solar Network 上创建第二个帐号。即「开小号」的行为是违反用户协议的。
-    包括在封禁之后再次创建帐号来躲避处罚也是禁止的。**但删除帐号数据后再次创建帐号不在此列中。**
+> 一个自然人只能注册、拥有一个 Solarpass 帐号，我们有权对其他同用户的子帐号采取删除数据的措施。
 
-    > 一个自然人只能注册、拥有一个 Solarpass 帐号，我们有权对其他同用户的子帐号采取删除数据的措施。
-
-    事实查证：[Solsynth ToS](https://solsynth.dev/zh/legal/user-agreement#账户管理和安全)
+事实查证：[Solsynth ToS](https://solsynth.dev/zh/legal/user-agreement#账户管理和安全)
+:::
 
 ## 创建帐号
 
@@ -38,9 +41,9 @@ Solar Network 采用自主研发的多因素验证系统，相比传统的两步
 
 账户恢复码是您账号的重要安全备份。当您无法通过其他方式（如邮箱验证码、应用动态码）登录时，恢复码可以帮助您找回账号。
 
-!!! warning
-
-    **请务必妥善保管您的恢复码！** 恢复码只能显示一次，丢失后将无法找回。
+::: warning 警告
+**请务必妥善保管您的恢复码！** 恢复码只能显示一次，丢失后将无法找回。
+:::
 
 #### 为什么需要恢复码
 
@@ -104,10 +107,10 @@ Solar Network 采用自主研发的多因素验证系统，相比传统的两步
 2. 您将无法登录您的帐户
 3. 数据删除将会延迟处理，最高延迟 48 小时。
 
-!!! warning
-
-    删除 Solarpass 只会自动清空您在 Solar Network 上的数据，对于 SolarWatt、Solsynth Git 等
-    其他附属服务的帐号及数据请在注销 Solarpass 帐号前进行删除 / 清空，否则您将失去对其的存取权限。
+::: warning 警告
+删除 Solarpass 只会自动清空您在 Solar Network 上的数据，对于 SolarWatt、Solsynth Git 等
+其他附属服务的帐号及数据请在注销 Solarpass 帐号前进行删除 / 清空，否则您将失去对其的存取权限。
+:::
 
 ### 如何删除帐户
 

@@ -1,9 +1,10 @@
 ---
 title: DysonFS API
 description: 文件上传、存储池、配额、WebDAV、WOPI 与 S3 网关
-hide:
-  - toc
+outline: false
 ---
+
+# DysonFS API
 
 **DysonFS**（服务名 `drive`）是文件系统服务：上传、媒体处理、预览、存储池、配额、WebDAV、WOPI 以及兼容 S3 的网关。
 

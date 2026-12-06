@@ -3,6 +3,8 @@ title: 加密聊天
 description: 基于 MLS 的端到端加密消息
 ---
 
+# 加密聊天
+
 Solian 支持使用 MLS（Messaging Layer Security）的**端到端加密**聊天。聊天室加密后，消息内容会在发送方设备上加密，只有成员设备能够解密——服务器只保存密文。
 
 ## 启用加密

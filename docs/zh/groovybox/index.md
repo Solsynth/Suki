@@ -3,6 +3,8 @@ title: GroovyBox
 description: 面向自建服务器、流媒体服务与本地曲库的跨平台音乐播放器
 ---
 
+# GroovyBox
+
 **GroovyBox** 是 Solar Network 的音乐播放器。它把 OpenSubsonic 服务器、Jellyfin、Apple Music、网易云音乐、YouTube Music 与本地文件统一到一个设备内曲库中，并与 Solink（Pulsar）相连。
 
 ## 曲库来源

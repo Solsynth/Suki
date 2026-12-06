@@ -3,6 +3,8 @@ title: Post Subscriptions
 description: Get notified about new posts and updates
 ---
 
+# Post Subscriptions
+
 Post Subscriptions let you subscribe to notifications about categories, tags, collections, or individual posts.
 
 ## Collection Subscriptions

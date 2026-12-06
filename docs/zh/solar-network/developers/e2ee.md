@@ -3,6 +3,8 @@ title: 端到端加密（MLS）
 description: Solar Network 的加密聊天如何运作
 ---
 
+# 端到端加密（MLS）
+
 Solar Network 使用 **MLS**（Messaging Layer Security）加密聊天，客户端基于 OpenMLS 实现。服务器永远看不到明文：它只存储加密载荷，并在设备之间转发 MLS 信封。
 
 ## 组成

@@ -3,6 +3,8 @@ title: Notable Days
 description: Holidays, events, and special occasions on Solar Network
 ---
 
+# Notable Days
+
 Notable Days is a system that tracks holidays, events, festivals, and special occasions. It powers the calendar view and provides context for daily check-in fortunes.
 
 ## Types of Notable Days

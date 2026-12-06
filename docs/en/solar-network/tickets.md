@@ -3,6 +3,8 @@ title: Support Tickets
 description: Get help from the Solar Network team
 ---
 
+# Support Tickets
+
 If something is broken, you can open a **support ticket** and talk to the team directly. Tickets are also useful for account, payment and content questions that should not be discussed in public.
 
 ## Opening a ticket

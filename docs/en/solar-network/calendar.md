@@ -3,6 +3,8 @@ title: Calendar Events
 description: Create and manage personal calendar events
 ---
 
+# Calendar Events
+
 Calendar Events let you create personal events with visibility controls, viewable in a merged calendar alongside check-ins, status updates, and notable days.
 
 ## Dashboard Countdown

@@ -3,6 +3,8 @@ title: MaidCafe
 description: MaidKit 的云控制面与主机守护进程
 ---
 
+# MaidCafe
+
 **MaidCafe** 是 [MaidKit](index.md) 的可选后端，由两部分组成：
 
 - **MaidCafe Cloud** —— 多租户控制面，负责守护进程注册、指标、通知、webhook、终端中继与配额。

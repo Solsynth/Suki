@@ -1,6 +1,9 @@
 ---
 title: Permission System
+description: "Solar Network uses a fine-grained, attribute-based permission model. Mutating endpoints declare the permission key they need, and Stargate checks the actor's…"
 ---
+
+# Permission System
 
 Solar Network uses a fine-grained, attribute-based permission model. Mutating endpoints declare the permission key they need, and Stargate checks the actor's permission nodes before the request is allowed.
 

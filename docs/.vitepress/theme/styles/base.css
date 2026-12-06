@@ -1,0 +1,454 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-base-100);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--vp-nav-height) + 1.5rem);
+}
+
+body {
+  margin: 0;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-primary) 28%, transparent);
+  color: var(--color-base-content);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border: 3px solid var(--color-base-100);
+  border-radius: 99px;
+}
+
+/* ── Prose ─────────────────────────────────────────────────────────────── */
+
+.vp-doc {
+  color: var(--color-base-content);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.vp-doc > :first-child {
+  margin-top: 0;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6 {
+  position: relative;
+  color: var(--color-base-content);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.vp-doc h1 {
+  margin: 0 0 1.25rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+}
+
+.vp-doc h2 {
+  margin: 2.75rem 0 0.9rem;
+  padding: 0;
+  border-top: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+}
+
+.vp-doc h3 {
+  margin: 2rem 0 0.65rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+.vp-doc h4 {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.vp-doc h5,
+.vp-doc h6 {
+  margin: 1.4rem 0 0.4rem;
+  color: var(--color-dim);
+  font-size: 0.9rem;
+}
+
+.vp-doc p,
+.vp-doc li {
+  color: var(--color-dim);
+}
+
+.vp-doc p {
+  margin: 1rem 0;
+}
+
+.vp-doc strong {
+  color: var(--color-base-content);
+  font-weight: 700;
+}
+
+.vp-doc a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(
+    in oklab,
+    var(--color-primary) 45%,
+    transparent
+  );
+  text-underline-offset: 3px;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.vp-doc a:hover {
+  color: var(--color-base-content);
+  text-decoration-color: var(--color-faint);
+}
+
+.vp-doc ul,
+.vp-doc ol {
+  margin: 1rem 0;
+  padding-left: 1.35rem;
+}
+
+.vp-doc li + li {
+  margin-top: 0.35rem;
+}
+
+.vp-doc li > ul,
+.vp-doc li > ol {
+  margin: 0.35rem 0;
+}
+
+.vp-doc li::marker {
+  color: var(--color-faint);
+}
+
+.vp-doc hr {
+  height: 0;
+  margin: 2.25rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-line-soft);
+}
+
+.vp-doc blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: color-mix(in oklab, var(--color-base-200) 70%, transparent);
+  color: var(--color-dim);
+}
+
+.vp-doc blockquote > p {
+  margin: 0;
+}
+
+.vp-doc img {
+  display: block;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  border-radius: var(--radius-card);
+}
+
+.vp-doc figure {
+  margin: 1.5rem 0;
+}
+
+.vp-doc figcaption {
+  margin-top: 0.5rem;
+  color: var(--color-faint);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* Inline code is a tinted chip; a code block is a panel. */
+.vp-doc :not(pre) > code {
+  padding: 0.14em 0.36em;
+  border-radius: 6px;
+  background: var(--vp-code-bg);
+  color: var(--color-base-content);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 500;
+  white-space: break-spaces;
+}
+
+.vp-doc div[class*="language-"] {
+  position: relative;
+  margin: 1.5rem 0;
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-input);
+  background: var(--color-base-200);
+  overflow: hidden;
+}
+
+.vp-doc div[class*="language-"] pre,
+.vp-doc div[class*="language-"] code {
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.vp-doc div[class*="language-"] pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+}
+
+.vp-doc div[class*="language-"] .lang {
+  top: 0.45rem;
+  right: 0.75rem;
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.vp-doc div[class*="language-"] .copy {
+  top: 0.45rem;
+  right: 0.55rem;
+}
+
+.vp-doc .line-numbers-wrapper {
+  border-right: 1px solid var(--color-line-soft);
+  color: var(--color-faint);
+}
+
+.vp-doc .line-number {
+  color: var(--color-faint);
+}
+
+/* The ledger: hairline rows, a stronger header rule, no zebra. */
+.vp-doc table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.vp-doc th {
+  padding: 0 14px 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-faint);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vp-doc td {
+  padding: 12px 14px 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line-soft);
+  background: transparent;
+  color: var(--color-dim);
+  vertical-align: top;
+}
+
+.vp-doc tr {
+  border: 0;
+  background: transparent;
+}
+
+.vp-doc tr:last-child td {
+  border-bottom: 0;
+}
+
+.vp-doc tbody tr {
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.vp-doc tbody tr:hover {
+  background: color-mix(in oklab, var(--color-base-200) 60%, transparent);
+}
+
+.vp-doc th:first-child,
+.vp-doc td:first-child {
+  padding-left: 0;
+}
+
+.vp-doc th:last-child,
+.vp-doc td:last-child {
+  padding-right: 0;
+}
+
+.vp-doc td code {
+  white-space: nowrap;
+}
+
+/* Callouts are tinted blocks, never a stray sentence with a bar beside it. */
+.vp-doc .custom-block {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-input);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.vp-doc .custom-block .custom-block-title {
+  margin-bottom: 0.35rem;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  text-transform: lowercase;
+}
+
+.vp-doc .custom-block .custom-block-title::first-letter {
+  text-transform: uppercase;
+}
+
+.vp-doc .custom-block p {
+  margin: 0.35rem 0;
+  color: inherit;
+}
+
+.vp-doc .custom-block p:first-of-type {
+  margin-top: 0;
+}
+
+.vp-doc .custom-block p:last-child {
+  margin-bottom: 0;
+}
+
+.vp-doc .custom-block a {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+
+.vp-doc .custom-block code {
+  background: var(--vp-custom-block-info-code-bg);
+  color: inherit;
+}
+
+.vp-doc .custom-block.info code {
+  background: var(--vp-custom-block-info-code-bg);
+}
+
+.vp-doc .custom-block.tip code {
+  background: var(--vp-custom-block-tip-code-bg);
+}
+
+.vp-doc .custom-block.warning code {
+  background: var(--vp-custom-block-warning-code-bg);
+}
+
+.vp-doc .custom-block.danger code {
+  background: var(--vp-custom-block-danger-code-bg);
+}
+
+.vp-doc .custom-block.details {
+  border: 1px solid var(--color-line-soft);
+}
+
+.vp-doc .custom-block.details summary {
+  color: var(--color-base-content);
+  font-weight: 700;
+}
+
+/* Headings are self-links; the anchor is a navigation affordance, not ink. */
+.vp-doc .header-anchor {
+  color: transparent;
+  text-decoration: none;
+}
+
+.vp-doc h1:hover .header-anchor,
+.vp-doc h2:hover .header-anchor,
+.vp-doc h3:hover .header-anchor,
+.vp-doc h4:hover .header-anchor {
+  color: var(--color-faint);
+}
+
+.vp-doc .header-anchor:hover {
+  color: var(--color-primary);
+}
+
+.vp-doc .external-link-icon {
+  color: var(--color-faint);
+}
+
+@media (max-width: 640px) {
+  .vp-doc h1 {
+    font-size: 1.875rem;
+  }
+
+  .vp-doc h2 {
+    margin-top: 2.25rem;
+    font-size: 1.375rem;
+  }
+
+  .vp-doc h3 {
+    font-size: 1.075rem;
+  }
+
+  .vp-doc table {
+    font-size: 0.84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -3,6 +3,8 @@ title: Coding Standards
 description: Learn about Solsynth Works' coding standards and best practices.
 ---
 
+# Coding Standards
+
 Solsynth started as a software company, 
 making the coding standards at Solsynth Works particularly critical.
 We have established a set of coding standards to ensure code quality, 

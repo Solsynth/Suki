@@ -1,0 +1,682 @@
+/* ── Navigation ──────────────────────────────────────────────────────────
+   The bar is one floating pill: the same frosted sheet the Solsynth site
+   uses, so the knowledge base reads as part of the family rather than a
+   stock docs theme. */
+#app .VPNav {
+  pointer-events: none;
+}
+
+#app .VPNavBar {
+  height: var(--vp-nav-height);
+  background: transparent;
+}
+
+#app .VPNavBar .wrapper {
+  padding: 0 var(--spacing-page);
+}
+
+#app .VPNavBar .container {
+  display: flex;
+  align-items: center;
+  max-width: 76rem;
+  height: 56px;
+  margin: 8px auto 0;
+  padding: 0 0.5rem 0 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-line-soft) 70%, transparent);
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-base-100) 78%, transparent);
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  pointer-events: auto;
+}
+
+.dark #app .VPNavBar .container {
+  background: color-mix(in oklab, var(--color-base-200) 82%, transparent);
+  border-color: color-mix(in oklab, var(--color-line) 55%, transparent);
+}
+
+#app .VPNavBar .divider {
+  display: none;
+}
+
+#app .VPNavBar:not(.home),
+#app .VPNavBar.screen-open {
+  background: transparent;
+}
+
+@media (min-width: 960px) {
+  #app .VPNavBar.has-sidebar .container {
+    max-width: 76rem;
+    padding: 0 0.5rem 0 1rem;
+  }
+
+  #app .VPNavBar.has-sidebar .title {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: transparent;
+  }
+}
+
+#app .VPNavBarTitle .title {
+  height: auto;
+  border-bottom: 0;
+  color: var(--color-base-content);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+#app .VPNavBarTitle .logo {
+  height: 24px;
+  margin-right: 9px;
+  border-radius: 6px;
+}
+
+#app .VPNavBarTitle .title:hover {
+  opacity: 0.85;
+}
+
+#app .VPNavBarMenu {
+  gap: 2px;
+}
+
+#app .VPNavBarMenuLink,
+#app .VPNavBarMenuGroup .button {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  color: var(--color-faint);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+#app .VPNavBarMenuLink:hover,
+#app .VPNavBarMenuGroup .button:hover {
+  color: var(--color-base-content);
+  background: color-mix(in oklab, var(--color-base-300) 70%, transparent);
+}
+
+#app .VPNavBarMenuLink.active,
+#app .VPNavBarMenuGroup.active .button {
+  color: var(--color-primary);
+  background: color-mix(in oklab, var(--color-primary) 13%, transparent);
+}
+
+#app .VPNavBarMenuGroup .text {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1;
+  color: inherit;
+}
+
+#app .VPNavBarMenuGroup .text-icon {
+  margin-left: 3px;
+  font-size: 12px;
+}
+
+#app .VPNavBarMenuGroup .menu,
+#app .VPNavBarExtra .menu {
+  padding: 0.4rem;
+  border: 1px solid color-mix(in oklab, var(--color-line-soft) 70%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-base-200) 92%, transparent);
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+#app .VPNavBarMenuGroup .menu .VPMenuLink .link,
+#app .VPNavBarExtra .menu .VPMenuLink .link {
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+#app .VPNavBarSearch {
+  flex-grow: 1;
+  padding-left: 1rem;
+}
+
+#app .DocSearch-Button {
+  height: 36px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-base-200) 55%, transparent);
+  color: var(--color-faint);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+#app .DocSearch-Button:hover {
+  border-color: var(--color-line-soft);
+  background: var(--color-base-200);
+  color: var(--color-dim);
+}
+
+#app .DocSearch-Button .DocSearch-Search-Icon {
+  width: 15px;
+  height: 15px;
+  color: var(--color-faint);
+}
+
+#app .DocSearch-Button .DocSearch-Button-Placeholder {
+  padding: 0 10px 0 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+#app .DocSearch-Button .DocSearch-Button-Keys {
+  display: flex;
+  gap: 3px;
+}
+
+#app .DocSearch-Button .DocSearch-Button-Key {
+  width: auto;
+  min-width: 18px;
+  height: 20px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--color-base-300) 70%, transparent);
+  box-shadow: none;
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+}
+
+#app .VPNavBarAppearance,
+#app .VPNavBarSocialLinks {
+  display: flex;
+  align-items: center;
+}
+
+#app .VPNavBarExtra {
+  margin-left: 4px;
+}
+
+#app .VPSwitchAppearance {
+  border: 0;
+  background: color-mix(in oklab, var(--color-base-300) 55%, transparent);
+}
+
+#app .VPSwitchAppearance .check {
+  background: var(--color-base-content);
+}
+
+#app .VPNavBarHamburger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+}
+
+#app .VPNavBarHamburger:hover {
+  background: color-mix(in oklab, var(--color-base-300) 70%, transparent);
+}
+
+#app .VPNavBarHamburger .top,
+#app .VPNavBarHamburger .middle,
+#app .VPNavBarHamburger .bottom {
+  background: var(--color-dim);
+}
+
+/* The mobile sheet is a floating card under the pill, not a full-width slab. */
+#app .VPNavScreen {
+  top: calc(var(--vp-nav-height) - 2px);
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  height: auto;
+  padding: 0;
+  border: 1px solid color-mix(in oklab, var(--color-line-soft) 70%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-base-100) 94%, transparent);
+  box-shadow: 0 20px 45px -12px rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  overflow-y: auto;
+}
+
+#app .VPNavScreen .container {
+  max-width: none;
+  padding: 1rem 1.25rem 3rem;
+}
+
+#app .VPNavScreen .VPNavScreenMenuLink,
+#app .VPNavScreen .VPNavScreenMenuGroupLink {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--color-dim);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+#app .VPNavScreen .VPNavScreenMenuLink.active,
+#app .VPNavScreen .VPNavScreenMenuGroupLink.active {
+  color: var(--color-primary);
+  background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+}
+
+#app .VPNavScreen .VPNavScreenMenuGroup .title {
+  min-height: 36px;
+  color: var(--color-faint);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────────────────── */
+
+#app .VPSidebar {
+  padding-top: calc(var(--vp-nav-height) + 4px);
+  padding-bottom: 5rem;
+  border-right: 1px solid var(--color-line-soft);
+  background: var(--color-base-100);
+  box-shadow: none;
+}
+
+#app .VPSidebar .curtain {
+  display: none;
+}
+
+#app .VPSidebar .nav {
+  padding-inline: 1.25rem;
+}
+
+#app .VPSidebarItem.level-0 {
+  padding-bottom: 1.15rem;
+}
+
+#app .VPSidebarItem.level-0 > .item > .text,
+#app .VPSidebarItem.level-0 > .item > .link > .text {
+  padding: 0.35rem 0 0.55rem;
+  color: var(--color-base-content);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+#app .VPSidebarItem.level-1 > .item > .text,
+#app .VPSidebarItem.level-1 > .item > .link > .text {
+  padding: 0.35rem 0;
+  color: var(--color-dim);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+#app .VPSidebarItem.level-2 > .item > .text,
+#app .VPSidebarItem.level-2 > .item > .link > .text,
+#app .VPSidebarItem.level-3 > .item > .text,
+#app .VPSidebarItem.level-3 > .item > .link > .text,
+#app .VPSidebarItem.level-4 > .item > .text,
+#app .VPSidebarItem.level-4 > .item > .link > .text {
+  padding: 0.32rem 0;
+  color: var(--color-faint);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+#app .VPSidebarItem .link {
+  margin-inline: -8px;
+  padding-inline: 8px;
+  border-radius: 10px;
+  width: calc(100% + 16px);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+#app .VPSidebarItem .link:hover {
+  background: color-mix(in oklab, var(--color-base-200) 70%, transparent);
+}
+
+#app .VPSidebarItem .link:hover .text {
+  color: var(--color-base-content);
+}
+
+#app .VPSidebarItem.is-active > .item > .link {
+  background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+}
+
+#app .VPSidebarItem.is-active > .item > .link .text {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+#app .VPSidebarItem .indicator {
+  display: none;
+}
+
+#app .VPSidebarItem .items {
+  border-left: 0;
+  padding-left: 0.75rem;
+}
+
+#app .VPSidebarItem .caret {
+  margin-right: -4px;
+  width: 28px;
+  height: 28px;
+  color: var(--color-faint);
+}
+
+#app .VPSidebarItem .caret-icon {
+  font-size: 15px;
+}
+
+/* ── Outline ───────────────────────────────────────────────────────────── */
+
+#app .VPDocAsideOutline .content {
+  border-left: 1px solid var(--color-line-soft);
+  padding-left: 1rem;
+}
+
+#app .VPDocAsideOutline .outline-title {
+  color: var(--color-faint);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+#app .VPDocAsideOutline .outline-link {
+  color: var(--color-faint);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  padding: 3px 0;
+}
+
+#app .VPDocAsideOutline .outline-link:hover,
+#app .VPDocAsideOutline .outline-link.active {
+  color: var(--color-primary);
+}
+
+#app .VPDocAsideOutline .outline-marker {
+  background: var(--color-primary);
+}
+
+#app .VPDocAsideOutline .outline-link.nested {
+  padding-left: 12px;
+}
+
+/* ── Content measure ───────────────────────────────────────────────────── */
+
+#app .VPDoc {
+  padding-top: calc(var(--vp-nav-height) + 8px);
+}
+
+#app .VPDoc.has-aside .content-container {
+  max-width: 46rem;
+}
+
+#app .VPDoc:not(.has-aside) .content-container {
+  max-width: 52rem;
+}
+
+#app .VPDoc .content {
+  padding-bottom: 7rem;
+}
+
+@media (min-width: 1280px) {
+  #app .VPDoc .content {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* ── Doc footer ────────────────────────────────────────────────────────── */
+
+#app .VPDocFooter {
+  margin-top: 3.5rem;
+}
+
+#app .VPDocFooter .edit-info {
+  padding-bottom: 1rem;
+  border-top: 1px solid var(--color-line-soft);
+}
+
+#app .VPDocFooter .last-updated {
+  color: var(--color-faint);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+#app .VPDocFooter .prev-next {
+  border-top: 0;
+  padding-top: 0;
+  gap: 0.75rem;
+}
+
+#app .VPDocFooter .pager-link {
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-base-200);
+  padding: 1rem 1.15rem;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+#app .VPDocFooter .pager-link:hover {
+  background: var(--color-base-300);
+  transform: translateY(-1px);
+}
+
+#app .VPDocFooter .prev-next:has(.pager-link.next):not(:has(.pager-link.prev)) {
+  grid-template-columns: 1fr;
+}
+
+#app
+  .VPDocFooter
+  .prev-next:has(.pager-link.next):not(:has(.pager-link.prev))
+  .pager:first-child {
+  display: none;
+}
+
+#app
+  .VPDocFooter
+  .prev-next:has(.pager-link.next):not(:has(.pager-link.prev))
+  .pager-link.next {
+  margin-left: 0;
+  text-align: left;
+}
+
+#app .VPDocFooter .prev-next:has(.pager-link.prev):not(:has(.pager-link.next)) {
+  grid-template-columns: 1fr;
+}
+
+#app
+  .VPDocFooter
+  .prev-next:has(.pager-link.prev):not(:has(.pager-link.next))
+  .pager:last-child {
+  display: none;
+}
+
+#app .VPDocFooter .pager-link .desc {
+  color: var(--color-faint);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+#app .VPDocFooter .pager-link .title {
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+/* ── Local nav (mobile) ────────────────────────────────────────────────── */
+
+#app .VPLocalNav {
+  border-bottom: 1px solid var(--color-line-soft);
+  background: color-mix(in oklab, var(--color-base-100) 90%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+#app .VPLocalNav .menu {
+  color: var(--color-dim);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ── Search modal ──────────────────────────────────────────────────────── */
+
+body .VPLocalSearchBox .shell {
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-card);
+  background: var(--color-base-100);
+  box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.65);
+}
+
+body .VPLocalSearchBox .search-bar {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-input);
+  background: var(--field-fill);
+}
+
+body .VPLocalSearchBox .search-bar:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+body .VPLocalSearchBox .search-input {
+  color: var(--color-base-content);
+  font-family: var(--font-sans);
+}
+
+body .VPLocalSearchBox .result {
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--color-base-200) 55%, transparent);
+}
+
+body .VPLocalSearchBox .result.selected {
+  border: 0;
+  background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+}
+
+/* ── Not found ─────────────────────────────────────────────────────────── */
+
+#app .VPNotFound .title {
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+#app .VPNotFound .quote {
+  color: var(--color-dim);
+}
+
+#app .VPNotFound .link {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ── API playground page ───────────────────────────────────────────────── */
+
+#app .api-page .VPDoc {
+  padding-top: calc(var(--vp-nav-height) + 8px);
+}
+
+#app .api-page .VPDoc .container {
+  max-width: 90rem;
+}
+
+#app .api-page .VPDoc .content {
+  width: 100%;
+  max-width: none;
+}
+
+#app .api-page .VPDoc .content-container {
+  max-width: 90rem;
+}
+
+#app .api-page .VPDoc .content {
+  padding-bottom: 5rem;
+}
+
+#app .api-page .vp-doc > *:not(:has(.api)) {
+  max-width: 46rem;
+}
+
+@media (min-width: 768px) {
+  #app .VPNavBarHamburger {
+    display: none;
+  }
+}
+
+/* Between the tablet and wide breakpoints VitePress folds language, theme
+   and social links into the "extra" flyout. Keeping the direct controls here
+   would push the pill past the viewport. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  #app .VPNavBarTranslations,
+  #app .VPNavBarAppearance,
+  #app .VPNavBarSocialLinks {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  #app .VPNavBar .wrapper {
+    padding: 0 12px;
+  }
+
+  #app .VPNavBar .container {
+    height: 52px;
+    margin-top: 6px;
+    padding: 0 0.4rem 0 0.8rem;
+  }
+
+  #app .VPNavBarTitle .title {
+    font-size: 1rem;
+  }
+
+  #app .VPNavBarSocialLinks {
+    display: none;
+  }
+
+  #app .VPNavBarMenuLink {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 0.75rem;
+  }
+
+  #app .DocSearch-Button {
+    height: 32px;
+    padding: 0 10px;
+  }
+
+  #app .DocSearch-Button .DocSearch-Button-Placeholder {
+    display: none;
+  }
+
+  #app .DocSearch-Button .DocSearch-Button-Keys {
+    display: none;
+  }
+
+  #app .VPDoc {
+    padding-top: calc(var(--vp-nav-height) + 4px);
+  }
+
+  #app .VPSidebar {
+    padding-top: calc(var(--vp-nav-height) + 8px);
+  }
+}

@@ -1,0 +1,2145 @@
+<script setup lang="ts">
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  reactive,
+  ref,
+  watch,
+} from "vue";
+import { useData, withBase } from "vitepress";
+import {
+  exampleBody,
+  isFormContentType,
+  isJsonContentType,
+  mergeSchema,
+  objectProperties,
+  parameterSchema,
+  resolveRef,
+} from "../lib/openapi";
+import SchemaTree from "./SchemaTree.vue";
+
+interface Operation {
+  id: string;
+  method: string;
+  path: string;
+  summary: string;
+  description: string;
+  tags: string[];
+  parameters: any[];
+  requestBody: any | null;
+  responses: Record<string, any>;
+  security: any[] | null;
+  deprecated: boolean;
+}
+
+interface ResponseResult {
+  status?: number;
+  statusText?: string;
+  ok?: boolean;
+  duration: number;
+  headers?: Record<string, string>;
+  body?: string;
+  error?: string;
+  url: string;
+  size?: number;
+}
+
+const HTTP_METHODS = [
+  "get",
+  "post",
+  "put",
+  "patch",
+  "delete",
+  "head",
+  "options",
+];
+const PARAM_GROUPS = ["path", "query", "header", "cookie"] as const;
+
+const { site, lang } = useData();
+const isZh = computed(() => lang.value.startsWith("zh"));
+
+const copy = computed(() =>
+  isZh.value
+    ? {
+        kicker: "Solar Network API",
+        title: "调试台",
+        lede: "选择一个接口，填入 Bearer 令牌，然后发送请求。下面的文档由 LightHouse 的路由注册生成，因此路径与 schema 就是网关实际提供的那些。",
+        download: "OpenAPI JSON",
+        loading: "正在载入 OpenAPI 文档…",
+        loadErrorTitle: "无法载入 API 文档。",
+        downloadInstead: "改为下载文档",
+        searchPlaceholder: "搜索接口",
+        searchLabel: "搜索接口",
+        servicesLabel: "服务",
+        endpoints: "个接口",
+        matching: "匹配",
+        showMore: "显示更多",
+        railEmpty: "没有匹配的接口。试试服务标签或更短的搜索词。",
+        tryIt: "试一试",
+        reset: "重置",
+        server: "服务器",
+        noServer: "规范中没有服务器",
+        bearerToken: "Bearer 令牌",
+        tokenPlaceholder: "粘贴访问令牌",
+        show: "显示",
+        hide: "隐藏",
+        tokenHint: "仅保存在此浏览器中。公开路由不需要令牌。",
+        parameters: "参数",
+        required: "必填",
+        requestBody: "请求体",
+        contentType: "内容类型",
+        resetExample: "重置示例",
+        schema: "Schema",
+        sendRequest: "发送请求",
+        sending: "发送中…",
+        fillPath: "请填写",
+        fixJson: "请先修正 JSON 请求体。",
+        requestHint: "请求将从此浏览器直接发往网关。",
+        emptyResponse: "发送请求后，响应会显示在这里。",
+        copyBody: "复制响应体",
+        copied: "已复制",
+        body: "响应体",
+        headers: "响应头",
+        emptyBody: "（空响应体）",
+        deprecated: "已弃用",
+        chooseEndpoint: "选择一个接口",
+        chooseEndpointDesc: "选择一个服务标签、搜索路径，或从列表打开。",
+        documentDescribes: "文档包含",
+        documentOperations: "个操作。",
+        corsHint: "如果这是 CORS 错误，说明网关没有允许当前来源。",
+      }
+    : {
+        kicker: "Solar Network API",
+        title: "Playground",
+        lede: "Choose an endpoint, add a bearer token, and send the request. The document below is generated from LightHouse's route registrations, so the paths and schemas are the ones the gateway actually serves.",
+        download: "OpenAPI JSON",
+        loading: "Loading the OpenAPI document…",
+        loadErrorTitle: "Could not load the API document.",
+        downloadInstead: "Download it instead",
+        searchPlaceholder: "Search endpoints",
+        searchLabel: "Search endpoints",
+        servicesLabel: "Services",
+        endpoints: "endpoints",
+        matching: "matching",
+        showMore: "Show more",
+        railEmpty: "No endpoint matches. Try a service tag or a shorter query.",
+        tryIt: "Try it",
+        reset: "Reset",
+        server: "Server",
+        noServer: "No server in spec",
+        bearerToken: "Bearer token",
+        tokenPlaceholder: "Paste an access token",
+        show: "Show",
+        hide: "Hide",
+        tokenHint:
+          "Stored in this browser only. Public routes work without one.",
+        parameters: "Parameters",
+        required: "required",
+        requestBody: "Request body",
+        contentType: "Content type",
+        resetExample: "Reset example",
+        schema: "Schema",
+        sendRequest: "Send request",
+        sending: "Sending…",
+        fillPath: "Fill",
+        fixJson: "Fix the JSON body first.",
+        requestHint: "The request goes from this browser to the gateway.",
+        emptyResponse: "Send a request to see the response here.",
+        copyBody: "Copy body",
+        copied: "Copied",
+        body: "Body",
+        headers: "Headers",
+        emptyBody: "(empty body)",
+        deprecated: "Deprecated",
+        chooseEndpoint: "Choose an endpoint",
+        chooseEndpointDesc:
+          "Pick a service tag, search for a path, or open one from the list.",
+        documentDescribes: "The document describes",
+        documentOperations: "operations.",
+        corsHint:
+          "If this is a CORS error, the gateway did not allow this origin.",
+      },
+);
+
+const spec = ref<any>(null);
+const loading = ref(true);
+const loadError = ref("");
+const query = ref("");
+const activeTag = ref("");
+const visibleCount = ref(120);
+const selected = ref<Operation | null>(null);
+
+const token = ref("");
+const showToken = ref(false);
+const server = ref("");
+const paramValues = reactive<Record<string, Record<string, string>>>({
+  path: {},
+  query: {},
+  header: {},
+  cookie: {},
+});
+const bodyText = ref("");
+const contentType = ref("");
+const formValues = reactive<Record<string, string>>({});
+
+const sending = ref(false);
+const response = ref<ResponseResult | null>(null);
+const responseTab = ref<"body" | "headers">("body");
+const copied = ref(false);
+const railRef = ref<HTMLElement | null>(null);
+let controller: AbortController | null = null;
+
+const servers = computed<any[]>(() => spec.value?.servers ?? []);
+
+const operations = computed<Operation[]>(() => {
+  if (!spec.value) return [];
+  const list: Operation[] = [];
+  for (const [path, methods] of Object.entries(spec.value.paths ?? {})) {
+    for (const [method, raw] of Object.entries(methods as any)) {
+      if (!HTTP_METHODS.includes(method)) continue;
+      const operation = raw as any;
+      list.push({
+        id:
+          operation.operationId ??
+          `${method.toUpperCase()}_${path.replace(/[^a-zA-Z0-9]+/g, "_")}`,
+        method: method.toUpperCase(),
+        path,
+        summary:
+          operation.summary ??
+          operation.operationId ??
+          `${method.toUpperCase()} ${path}`,
+        description: operation.description ?? "",
+        tags: operation.tags?.length ? [...operation.tags] : ["Other"],
+        parameters: (operation.parameters ?? []).map((parameter: any) =>
+          resolveRef(spec.value, parameter),
+        ),
+        requestBody: operation.requestBody
+          ? resolveRef(spec.value, operation.requestBody)
+          : null,
+        responses: operation.responses ?? {},
+        security: operation.security ?? spec.value.security ?? null,
+        deprecated: Boolean(operation.deprecated),
+      });
+    }
+  }
+  return list.sort(
+    (a, b) => a.path.localeCompare(b.path) || a.method.localeCompare(b.method),
+  );
+});
+
+const tags = computed(() => {
+  const declared = (spec.value?.tags ?? []).map((tag: any) => tag.name);
+  const present = [
+    ...new Set(operations.value.flatMap((operation) => operation.tags)),
+  ];
+  return present.sort((a, b) => {
+    const indexA = declared.indexOf(a);
+    const indexB = declared.indexOf(b);
+    if (indexA !== -1 || indexB !== -1) {
+      return (indexA === -1 ? 999 : indexA) - (indexB === -1 ? 999 : indexB);
+    }
+    return a.localeCompare(b);
+  });
+});
+
+const tagCounts = computed(() => {
+  const counts: Record<string, number> = {};
+  for (const operation of operations.value) {
+    for (const tag of operation.tags) {
+      counts[tag] = (counts[tag] ?? 0) + 1;
+    }
+  }
+  return counts;
+});
+
+const filteredOperations = computed(() => {
+  const needle = query.value.trim().toLowerCase();
+  if (!needle) {
+    return operations.value.filter((operation) =>
+      operation.tags.includes(activeTag.value),
+    );
+  }
+  return operations.value.filter((operation) => {
+    const haystack =
+      `${operation.method} ${operation.path} ${operation.summary} ${operation.id} ${operation.tags.join(" ")}`.toLowerCase();
+    return haystack.includes(needle);
+  });
+});
+
+const visibleOperations = computed(() =>
+  filteredOperations.value.slice(0, visibleCount.value),
+);
+
+const hasMore = computed(
+  () => filteredOperations.value.length > visibleCount.value,
+);
+
+const groupedParams = computed(() => {
+  const groups: Record<string, any[]> = {
+    path: [],
+    query: [],
+    header: [],
+    cookie: [],
+  };
+  for (const parameter of selected.value?.parameters ?? []) {
+    const group = PARAM_GROUPS.includes(parameter.in) ? parameter.in : "query";
+    if (
+      group === "header" &&
+      String(parameter.name).toLowerCase() === "authorization"
+    ) {
+      continue;
+    }
+    groups[group].push(parameter);
+  }
+  return groups;
+});
+
+const hasParameters = computed(() =>
+  Object.values(groupedParams.value).some((group) => group.length),
+);
+
+const bodyContent = computed(() => selected.value?.requestBody?.content ?? {});
+const bodyTypes = computed(() => Object.keys(bodyContent.value));
+const bodySchema = computed(
+  () => bodyContent.value[contentType.value]?.schema ?? null,
+);
+const bodyIsJson = computed(() => isJsonContentType(contentType.value));
+const bodyIsForm = computed(() => isFormContentType(contentType.value));
+const bodyIsText = computed(
+  () => Boolean(contentType.value) && !bodyIsJson.value && !bodyIsForm.value,
+);
+
+const bodyJsonError = computed(() => {
+  if (!bodyIsJson.value || !bodyText.value.trim()) return "";
+  try {
+    JSON.parse(bodyText.value);
+    return "";
+  } catch (error: any) {
+    return error?.message ?? "Invalid JSON";
+  }
+});
+
+const missingPathParams = computed(() =>
+  groupedParams.value.path
+    .filter(
+      (parameter) =>
+        parameter.required && !paramValues.path[parameter.name]?.trim(),
+    )
+    .map((parameter) => parameter.name),
+);
+
+const canSend = computed(
+  () =>
+    Boolean(selected.value) &&
+    !sending.value &&
+    !missingPathParams.value.length &&
+    !bodyJsonError.value,
+);
+
+const statusTone = computed(() => {
+  const status = response.value?.status;
+  if (!status) return "error";
+  if (status < 300) return "success";
+  if (status < 400) return "info";
+  if (status < 500) return "warning";
+  return "error";
+});
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function highlightJson(value: string): string {
+  return escapeHtml(value).replace(
+    /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)/g,
+    (match) => {
+      let tone = "json-number";
+      if (match.startsWith('"')) {
+        tone = /:\s*$/.test(match) ? "json-key" : "json-string";
+      } else if (/^(true|false)$/.test(match)) {
+        tone = "json-boolean";
+      } else if (match === "null") {
+        tone = "json-null";
+      }
+      return `<span class="${tone}">${match}</span>`;
+    },
+  );
+}
+
+const highlightedBody = computed(() =>
+  response.value?.body ? highlightJson(response.value.body) : "",
+);
+
+function paramEnum(parameter: any): any[] | null {
+  const schema = parameterSchema(spec.value, parameter);
+  return Array.isArray(schema.enum) ? schema.enum : null;
+}
+
+function paramPlaceholder(parameter: any): string {
+  const schema = parameterSchema(spec.value, parameter);
+  if (parameter.in === "path") return parameter.name;
+  if (schema.example !== undefined) return String(schema.example);
+  if (schema.type === "integer" || schema.type === "number") return "0";
+  if (schema.type === "boolean") return "true / false";
+  return "value";
+}
+
+function clearForm() {
+  for (const key of Object.keys(formValues)) {
+    delete formValues[key];
+  }
+}
+
+function initialiseParams(operation: Operation) {
+  for (const group of PARAM_GROUPS) {
+    paramValues[group] = {};
+  }
+  for (const parameter of operation.parameters) {
+    const group = PARAM_GROUPS.includes(parameter.in) ? parameter.in : "query";
+    paramValues[group][parameter.name] = "";
+  }
+}
+
+function initialiseForm(schema: any) {
+  clearForm();
+  const properties = objectProperties(spec.value, schema);
+  const entries = Object.entries(properties).slice(0, 24);
+  for (const [name, property] of entries) {
+    const resolved = mergeSchema(spec.value, property);
+    formValues[name] =
+      resolved.example !== undefined ? String(resolved.example) : "";
+  }
+}
+
+function initialiseBody(operation: Operation) {
+  clearForm();
+  bodyText.value = "";
+  const content = operation.requestBody?.content ?? {};
+  const types = Object.keys(content);
+  contentType.value = types.includes("application/json")
+    ? "application/json"
+    : (types[0] ?? "");
+
+  if (!contentType.value) return;
+
+  if (isJsonContentType(contentType.value)) {
+    bodyText.value = exampleBody(spec.value, content[contentType.value]);
+  } else if (isFormContentType(contentType.value)) {
+    initialiseForm(content[contentType.value]?.schema);
+  }
+}
+
+function selectOperation(
+  operation: Operation,
+  options: { updateUrl?: boolean; tag?: string } = {},
+) {
+  selected.value = operation;
+  activeTag.value = options.tag ?? operation.tags[0] ?? "";
+  initialiseParams(operation);
+  initialiseBody(operation);
+  response.value = null;
+  responseTab.value = "body";
+
+  if (options.updateUrl !== false && typeof window !== "undefined") {
+    const url = new URL(window.location.href);
+    url.searchParams.set("op", operation.id);
+    url.searchParams.set("tag", activeTag.value);
+    window.history.replaceState({}, "", url);
+  }
+
+  ensureSelectedVisible();
+  scrollActiveIntoView();
+}
+
+function ensureSelectedVisible() {
+  const operation = selected.value;
+  if (!operation) return;
+  const index = filteredOperations.value.findIndex(
+    (entry) => entry.id === operation.id,
+  );
+  if (index >= visibleCount.value) {
+    visibleCount.value = index + 20;
+  }
+}
+
+function scrollActiveIntoView() {
+  nextTick(() => {
+    const rail = railRef.value;
+    if (!rail) return;
+    const active = rail.querySelector<HTMLElement>(".endpoint.active");
+    if (!active) return;
+
+    // Scroll the rail itself; scrollIntoView would also pull the page down on
+    // first load, which is exactly where the reader does not want to start.
+    const railRect = rail.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    if (activeRect.top < railRect.top) {
+      rail.scrollTop -= railRect.top - activeRect.top + 8;
+    } else if (activeRect.bottom > railRect.bottom) {
+      rail.scrollTop += activeRect.bottom - railRect.bottom + 8;
+    }
+  });
+}
+
+function selectTag(tag: string) {
+  activeTag.value = tag;
+  query.value = "";
+  visibleCount.value = 120;
+  const first = operations.value.find((operation) =>
+    operation.tags.includes(tag),
+  );
+  if (first) {
+    selectOperation(first, { tag });
+  }
+}
+
+function resetRequest() {
+  if (!selected.value) return;
+  initialiseParams(selected.value);
+  initialiseBody(selected.value);
+  response.value = null;
+}
+
+function resetBody() {
+  if (!selected.value) return;
+  initialiseBody(selected.value);
+}
+
+function onContentTypeChange() {
+  if (!contentType.value) return;
+  if (isJsonContentType(contentType.value)) {
+    bodyText.value = exampleBody(
+      spec.value,
+      bodyContent.value[contentType.value],
+    );
+  } else if (isFormContentType(contentType.value)) {
+    initialiseForm(bodyContent.value[contentType.value]?.schema);
+  } else {
+    bodyText.value = "";
+  }
+}
+
+function buildUrl(): string {
+  if (!selected.value) return "";
+  let url = (server.value || servers.value[0]?.url || "").replace(/\/+$/, "");
+  let path = selected.value.path;
+
+  for (const parameter of groupedParams.value.path) {
+    const value = paramValues.path[parameter.name] ?? "";
+    path = path.split(`{${parameter.name}}`).join(encodeURIComponent(value));
+  }
+
+  url += path;
+
+  const search = new URLSearchParams();
+  for (const parameter of groupedParams.value.query) {
+    const value = paramValues.query[parameter.name];
+    if (value !== undefined && value !== "") {
+      search.append(parameter.name, value);
+    }
+  }
+  const queryString = search.toString();
+  if (queryString) {
+    url += (url.includes("?") ? "&" : "?") + queryString;
+  }
+  return url;
+}
+
+function requestHeaders(): Record<string, string> {
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (token.value.trim()) {
+    headers.Authorization = `Bearer ${token.value.trim()}`;
+  }
+  for (const parameter of groupedParams.value.header) {
+    const value = paramValues.header[parameter.name];
+    if (value) headers[parameter.name] = value;
+  }
+  const cookies = groupedParams.value.cookie
+    .filter((parameter) => paramValues.cookie[parameter.name])
+    .map(
+      (parameter) =>
+        `${parameter.name}=${encodeURIComponent(paramValues.cookie[parameter.name])}`,
+    );
+  if (cookies.length) headers.Cookie = cookies.join("; ");
+  return headers;
+}
+
+function requestBody(): BodyInit | undefined {
+  if (!selected.value) return undefined;
+  if (["GET", "HEAD"].includes(selected.value.method)) return undefined;
+  if (!contentType.value) return undefined;
+
+  if (bodyIsJson.value) {
+    return bodyText.value || undefined;
+  }
+
+  if (bodyIsForm.value) {
+    if (contentType.value.includes("multipart")) {
+      const form = new FormData();
+      for (const [name, value] of Object.entries(formValues)) {
+        if (value) form.append(name, value);
+      }
+      return form;
+    }
+    const search = new URLSearchParams();
+    for (const [name, value] of Object.entries(formValues)) {
+      if (value) search.append(name, value);
+    }
+    return search;
+  }
+
+  return bodyText.value || undefined;
+}
+
+async function send() {
+  if (!selected.value || !canSend.value) return;
+
+  controller?.abort();
+  controller = new AbortController();
+  sending.value = true;
+  response.value = null;
+  const started = performance.now();
+  const requestUrl = buildUrl();
+
+  try {
+    const headers = requestHeaders();
+    const body = requestBody();
+    if (body && contentType.value) {
+      headers["Content-Type"] = contentType.value;
+    }
+
+    const result = await fetch(requestUrl, {
+      method: selected.value.method,
+      headers,
+      body,
+      signal: controller.signal,
+    });
+
+    const text = await result.text();
+    let pretty = text;
+    try {
+      pretty = JSON.stringify(JSON.parse(text), null, 2);
+    } catch {
+      // A non-JSON body is already readable as text.
+    }
+
+    const responseHeaders: Record<string, string> = {};
+    result.headers.forEach((value, key) => {
+      responseHeaders[key] = value;
+    });
+
+    response.value = {
+      status: result.status,
+      statusText: result.statusText,
+      ok: result.ok,
+      duration: Math.round(performance.now() - started),
+      headers: responseHeaders,
+      body: pretty,
+      url: requestUrl,
+      size: text.length,
+    };
+  } catch (error: any) {
+    if (error?.name === "AbortError") return;
+    response.value = {
+      duration: Math.round(performance.now() - started),
+      error: error?.message ?? "Request failed",
+      url: requestUrl,
+    };
+  } finally {
+    sending.value = false;
+  }
+}
+
+async function copyResponse() {
+  if (!response.value?.body) return;
+  try {
+    await navigator.clipboard.writeText(response.value.body);
+    copied.value = true;
+    window.setTimeout(() => {
+      copied.value = false;
+    }, 1500);
+  } catch {
+    // Clipboard permission is optional.
+  }
+}
+
+function initialise() {
+  const list = operations.value;
+  if (!list.length) return;
+
+  const preferred =
+    list.find(
+      (operation) =>
+        operation.method === "GET" &&
+        operation.path === "/stargate/auth/providers",
+    ) ??
+    list.find(
+      (operation) =>
+        operation.method === "GET" &&
+        operation.path === "/stargate/accounts/me",
+    ) ??
+    list.find((operation) => operation.tags.includes("Stargate")) ??
+    list[0];
+
+  if (typeof window === "undefined") {
+    selectOperation(preferred, { updateUrl: false });
+    return;
+  }
+
+  const url = new URL(window.location.href);
+  const operationId = url.searchParams.get("op");
+  const tagParam = url.searchParams.get("tag");
+  const fromUrl = operationId
+    ? list.find((operation) => operation.id === operationId)
+    : null;
+  const target = fromUrl ?? preferred;
+  const tag =
+    fromUrl && tagParam && target.tags.includes(tagParam)
+      ? tagParam
+      : target.tags[0];
+
+  selectOperation(target, { updateUrl: false, tag });
+  server.value = servers.value[0]?.url ?? "";
+}
+
+async function loadSpec() {
+  loading.value = true;
+  loadError.value = "";
+  try {
+    const result = await fetch(withBase("/openapi.json"), {
+      headers: { Accept: "application/json" },
+    });
+    if (!result.ok) {
+      throw new Error(`${result.status} ${result.statusText}`);
+    }
+    spec.value = await result.json();
+    initialise();
+  } catch (error: any) {
+    loadError.value = error?.message ?? "Unknown error";
+  } finally {
+    loading.value = false;
+    scrollActiveIntoView();
+  }
+}
+
+watch(query, () => {
+  visibleCount.value = 120;
+  nextTick(() => {
+    ensureSelectedVisible();
+    scrollActiveIntoView();
+  });
+});
+
+watch(token, (value) => {
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem("suki.apiToken", value);
+  }
+});
+
+onMounted(() => {
+  if (typeof window !== "undefined") {
+    token.value = window.localStorage.getItem("suki.apiToken") ?? "";
+  }
+  loadSpec();
+});
+
+onBeforeUnmount(() => {
+  controller?.abort();
+});
+</script>
+
+<template>
+  <div class="api">
+    <header class="api-head">
+      <div class="api-head-copy">
+        <p class="api-kicker">
+          {{ copy.kicker }}
+        </p>
+        <h1 class="api-title">
+          {{ copy.title }}
+        </h1>
+        <p class="api-lede">
+          {{ copy.lede }}
+        </p>
+      </div>
+      <div class="api-meta">
+        <span v-if="spec" class="api-version">v{{ spec.info?.version }}</span>
+        <a class="api-download" :href="withBase('/openapi.json')" download>
+          {{ copy.download }}
+        </a>
+      </div>
+    </header>
+
+    <div v-if="loading" class="api-loading" aria-live="polite">
+      <div class="skeleton skeleton-head" />
+      <div class="skeleton skeleton-row" />
+      <div class="skeleton skeleton-row" />
+      <div class="skeleton skeleton-row short" />
+      <p>{{ copy.loading }}</p>
+    </div>
+
+    <div v-else-if="loadError" class="api-error">
+      <strong>{{ copy.loadErrorTitle }}</strong>
+      {{ loadError }}
+      <a :href="withBase('/openapi.json')">{{ copy.downloadInstead }}</a>.
+    </div>
+
+    <div v-else class="api-workspace">
+      <aside class="api-rail">
+        <div class="rail-search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle
+              cx="11"
+              cy="11"
+              r="6.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+            <path
+              d="m16 16 4 4"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+          <input
+            v-model="query"
+            type="search"
+            :placeholder="copy.searchPlaceholder"
+            :aria-label="copy.searchLabel"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="tag-rail" role="tablist" :aria-label="copy.servicesLabel">
+          <button
+            v-for="tag in tags"
+            :key="tag"
+            type="button"
+            class="tag-chip"
+            :class="{ active: tag === activeTag && !query }"
+            role="tab"
+            :aria-selected="tag === activeTag && !query"
+            @click="selectTag(tag)"
+          >
+            {{ tag }}
+            <span class="tag-count">{{ tagCounts[tag] }}</span>
+          </button>
+        </div>
+
+        <div class="rail-summary">
+          <span>{{ filteredOperations.length }} {{ copy.endpoints }}</span>
+          <span v-if="query">{{ copy.matching }} “{{ query }}”</span>
+        </div>
+
+        <div ref="railRef" class="endpoint-scroll">
+          <ul class="endpoint-list">
+            <li v-for="operation in visibleOperations" :key="operation.id">
+              <button
+                type="button"
+                class="endpoint"
+                :class="{ active: selected?.id === operation.id }"
+                :aria-current="
+                  selected?.id === operation.id ? 'true' : undefined
+                "
+                @click="selectOperation(operation)"
+              >
+                <span
+                  class="method"
+                  :class="`method-${operation.method.toLowerCase()}`"
+                >
+                  {{ operation.method }}
+                </span>
+                <span class="endpoint-body">
+                  <span class="endpoint-path">{{ operation.path }}</span>
+                  <span class="endpoint-summary">{{ operation.summary }}</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+
+          <button
+            v-if="hasMore"
+            type="button"
+            class="show-more"
+            @click="visibleCount += 80"
+          >
+            {{ copy.showMore }}
+          </button>
+
+          <p v-if="!filteredOperations.length" class="rail-empty">
+            {{ copy.railEmpty }}
+          </p>
+        </div>
+      </aside>
+
+      <div class="api-main">
+        <article v-if="selected" class="operation">
+          <header class="operation-head">
+            <div class="operation-line">
+              <span
+                class="method lg"
+                :class="`method-${selected.method.toLowerCase()}`"
+              >
+                {{ selected.method }}
+              </span>
+              <code class="operation-path">{{ selected.path }}</code>
+            </div>
+            <h2 class="operation-summary">
+              {{ selected.summary }}
+            </h2>
+            <p v-if="selected.description" class="operation-desc">
+              {{ selected.description }}
+            </p>
+            <div class="operation-meta">
+              <span class="operation-id">{{ selected.id }}</span>
+              <span v-if="selected.deprecated" class="chip-deprecated">{{
+                copy.deprecated
+              }}</span>
+            </div>
+          </header>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>{{ copy.tryIt }}</h3>
+              <button type="button" class="quiet" @click="resetRequest">
+                {{ copy.reset }}
+              </button>
+            </div>
+            <div class="request-grid">
+              <label class="field">
+                <span class="field-label">{{ copy.server }}</span>
+                <select
+                  v-if="servers.length > 1"
+                  v-model="server"
+                  class="input"
+                >
+                  <option
+                    v-for="entry in servers"
+                    :key="entry.url"
+                    :value="entry.url"
+                  >
+                    {{ entry.url }}
+                  </option>
+                </select>
+                <code v-else class="server-value">{{
+                  server || servers[0]?.url || copy.noServer
+                }}</code>
+              </label>
+              <label class="field grow">
+                <span class="field-label">{{ copy.bearerToken }}</span>
+                <span class="token-box">
+                  <input
+                    v-model="token"
+                    :type="showToken ? 'text' : 'password'"
+                    class="input"
+                    :placeholder="copy.tokenPlaceholder"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button
+                    type="button"
+                    class="token-toggle"
+                    @click="showToken = !showToken"
+                  >
+                    {{ showToken ? copy.hide : copy.show }}
+                  </button>
+                </span>
+                <span class="field-hint">{{ copy.tokenHint }}</span>
+              </label>
+            </div>
+          </section>
+
+          <section v-if="hasParameters" class="panel">
+            <h3>{{ copy.parameters }}</h3>
+            <div v-for="group in PARAM_GROUPS" :key="group">
+              <template v-if="groupedParams[group].length">
+                <h4 class="param-group-title">
+                  {{ group }}
+                </h4>
+                <div class="param-grid">
+                  <label
+                    v-for="parameter in groupedParams[group]"
+                    :key="`${group}-${parameter.name}`"
+                    class="field"
+                  >
+                    <span class="field-label">
+                      {{ parameter.name }}
+                      <span v-if="parameter.required" class="required">{{
+                        copy.required
+                      }}</span>
+                    </span>
+                    <select
+                      v-if="paramEnum(parameter)"
+                      v-model="paramValues[group][parameter.name]"
+                      class="input"
+                    >
+                      <option value="">—</option>
+                      <option
+                        v-for="value in paramEnum(parameter)"
+                        :key="String(value)"
+                        :value="String(value)"
+                      >
+                        {{ value }}
+                      </option>
+                    </select>
+                    <input
+                      v-else
+                      v-model="paramValues[group][parameter.name]"
+                      class="input"
+                      :placeholder="paramPlaceholder(parameter)"
+                      spellcheck="false"
+                    />
+                    <span v-if="parameter.description" class="field-hint">
+                      {{ parameter.description }}
+                    </span>
+                  </label>
+                </div>
+              </template>
+            </div>
+          </section>
+
+          <section v-if="selected.requestBody" class="panel">
+            <h3>{{ copy.requestBody }}</h3>
+            <div v-if="bodyTypes.length > 1" class="field body-type-field">
+              <span class="field-label">{{ copy.contentType }}</span>
+              <select
+                v-model="contentType"
+                class="input"
+                @change="onContentTypeChange"
+              >
+                <option v-for="type in bodyTypes" :key="type" :value="type">
+                  {{ type }}
+                </option>
+              </select>
+            </div>
+
+            <div v-if="bodyIsJson || bodyIsText" class="body-editor">
+              <textarea
+                v-model="bodyText"
+                class="textarea"
+                rows="10"
+                spellcheck="false"
+                :placeholder="bodyIsJson ? '{}' : 'Request body'"
+              ></textarea>
+              <div class="body-actions">
+                <span v-if="bodyJsonError" class="hint error">{{
+                  bodyJsonError
+                }}</span>
+                <span v-else class="hint">{{
+                  bodyIsJson ? "JSON" : contentType
+                }}</span>
+                <button type="button" class="quiet" @click="resetBody">
+                  {{ copy.resetExample }}
+                </button>
+              </div>
+            </div>
+
+            <div v-else-if="bodyIsForm" class="form-grid">
+              <label
+                v-for="(value, name) in formValues"
+                :key="name"
+                class="field"
+              >
+                <span class="field-label">{{ name }}</span>
+                <input
+                  v-model="formValues[name]"
+                  class="input"
+                  :placeholder="String(name)"
+                  spellcheck="false"
+                />
+              </label>
+            </div>
+
+            <details v-if="bodySchema" class="schema-details">
+              <summary>{{ copy.schema }}</summary>
+              <SchemaTree :spec="spec" :schema="bodySchema" />
+            </details>
+          </section>
+
+          <div class="send-bar">
+            <button
+              type="button"
+              class="send"
+              :disabled="!canSend"
+              @click="send"
+            >
+              {{ sending ? copy.sending : copy.sendRequest }}
+            </button>
+            <span v-if="missingPathParams.length" class="hint warning">
+              {{ copy.fillPath }} {{ missingPathParams.join(", ") }}.
+            </span>
+            <span v-else-if="bodyJsonError" class="hint warning">
+              {{ copy.fixJson }}
+            </span>
+            <span v-else class="hint">{{ copy.requestHint }}</span>
+          </div>
+
+          <section class="response-panel">
+            <div v-if="!response" class="response-empty">
+              <p>{{ copy.emptyResponse }}</p>
+            </div>
+            <template v-else>
+              <div class="response-head">
+                <div class="response-status" :class="`tone-${statusTone}`">
+                  <span class="status-code">{{
+                    response.status ?? "ERR"
+                  }}</span>
+                  <span class="status-text">{{
+                    response.statusText || response.error
+                  }}</span>
+                </div>
+                <span class="response-duration"
+                  >{{ response.duration }} ms</span
+                >
+                <button type="button" class="quiet" @click="copyResponse">
+                  {{ copied ? copy.copied : copy.copyBody }}
+                </button>
+              </div>
+
+              <p class="response-url">
+                <code>{{ response.url }}</code>
+              </p>
+
+              <div v-if="response.error" class="response-error">
+                {{ response.error }}
+                <span class="response-error-hint">
+                  {{ copy.corsHint }}
+                </span>
+              </div>
+
+              <template v-else>
+                <div class="response-tabs">
+                  <button
+                    type="button"
+                    :class="{ active: responseTab === 'body' }"
+                    @click="responseTab = 'body'"
+                  >
+                    {{ copy.body }}
+                  </button>
+                  <button
+                    type="button"
+                    :class="{ active: responseTab === 'headers' }"
+                    @click="responseTab = 'headers'"
+                  >
+                    {{ copy.headers }} ({{
+                      Object.keys(response.headers || {}).length
+                    }})
+                  </button>
+                </div>
+                <pre
+                  v-if="responseTab === 'body'"
+                  class="response-body"
+                ><code v-html="highlightedBody || escapeHtml(copy.emptyBody)"></code></pre>
+                <div v-else class="response-headers">
+                  <div
+                    v-for="(value, key) in response.headers"
+                    :key="key"
+                    class="header-row"
+                  >
+                    <span class="header-key">{{ key }}</span>
+                    <span class="header-value">{{ value }}</span>
+                  </div>
+                </div>
+              </template>
+            </template>
+          </section>
+        </article>
+
+        <div v-else class="operation-empty">
+          <h2>{{ copy.chooseEndpoint }}</h2>
+          <p>
+            {{ copy.chooseEndpointDesc }}
+            <span v-if="spec"
+              >{{ copy.documentDescribes }} {{ operations.length }}
+              {{ copy.documentOperations }}</span
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.api {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+}
+
+.api-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-line-soft);
+  margin-bottom: 1.5rem;
+}
+
+.api-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.api-title {
+  margin: 0;
+  color: var(--color-base-content);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.api-lede {
+  margin: 0.75rem 0 0;
+  max-width: 42rem;
+  color: var(--color-dim);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.api-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.api-version {
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+.api-download {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--color-line-soft);
+  border-radius: 9999px;
+  color: var(--color-dim);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.api-download:hover {
+  color: var(--color-primary);
+  border-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
+}
+
+.api-workspace {
+  display: grid;
+  grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.api-rail {
+  position: sticky;
+  top: calc(var(--vp-nav-height) + 1rem);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--vp-nav-height) - 2rem);
+}
+
+.endpoint-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+  scrollbar-width: thin;
+}
+
+.rail-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.rail-search svg {
+  position: absolute;
+  left: 10px;
+  width: 15px;
+  height: 15px;
+  color: var(--color-faint);
+  pointer-events: none;
+}
+
+.rail-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 0.7rem 0 2rem;
+  border: 1px solid var(--color-line-soft);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--color-base-200) 60%, transparent);
+  color: var(--color-base-content);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  outline: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.rail-search input:focus {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.rail-search input::placeholder {
+  color: var(--color-faint);
+}
+
+.tag-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.75rem 0;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 26px;
+  padding: 0 0.55rem;
+  border: 0;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-base-200) 65%, transparent);
+  color: var(--color-faint);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.tag-chip:hover {
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+}
+
+.tag-chip.active {
+  background: color-mix(in oklab, var(--color-primary) 13%, transparent);
+  color: var(--color-primary);
+}
+
+.tag-count {
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  opacity: 0.7;
+}
+
+.rail-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  color: var(--color-faint);
+  font-size: 0.6875rem;
+}
+
+.endpoint-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line-soft);
+  list-style: none;
+}
+
+.endpoint {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  width: 100%;
+  padding: 0.5rem 0.4rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-line-soft);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.endpoint:hover {
+  background: color-mix(in oklab, var(--color-base-200) 55%, transparent);
+}
+
+.endpoint.active {
+  background: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  box-shadow: inset 2px 0 0 var(--color-primary);
+}
+
+.method {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 20px;
+  padding: 0 0.3rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.method.lg {
+  min-width: 48px;
+  height: 24px;
+  font-size: 0.625rem;
+}
+
+.method-get {
+  background: color-mix(in oklab, var(--color-info) 14%, transparent);
+  color: var(--color-info);
+}
+
+.method-post {
+  background: color-mix(in oklab, var(--color-success) 14%, transparent);
+  color: var(--color-success);
+}
+
+.method-put,
+.method-patch {
+  background: color-mix(in oklab, var(--color-warning) 16%, transparent);
+  color: var(--color-warning);
+}
+
+.method-delete {
+  background: color-mix(in oklab, var(--color-error) 14%, transparent);
+  color: var(--color-error);
+}
+
+.method-head,
+.method-options {
+  background: color-mix(in oklab, var(--color-base-300) 70%, transparent);
+  color: var(--color-faint);
+}
+
+.endpoint-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.endpoint-path {
+  color: var(--color-base-content);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.endpoint-summary {
+  overflow: hidden;
+  color: var(--color-faint);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.show-more {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.4rem;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--color-base-200) 65%, transparent);
+  color: var(--color-dim);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.show-more:hover {
+  background: var(--color-base-200);
+}
+
+.rail-empty {
+  margin: 0.75rem 0 0;
+  color: var(--color-faint);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.api-main {
+  min-width: 0;
+}
+
+.operation-head {
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--color-line-soft);
+  margin-bottom: 1.25rem;
+}
+
+.operation-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.operation-path {
+  color: var(--color-dim);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  word-break: break-all;
+}
+
+.operation-summary {
+  margin: 0.7rem 0 0.3rem;
+  color: var(--color-base-content);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+}
+
+.operation-desc {
+  margin: 0;
+  max-width: 46rem;
+  color: var(--color-dim);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.operation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.operation-id {
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  word-break: break-all;
+}
+
+.chip-deprecated {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 0.45rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-error) 12%, transparent);
+  color: var(--color-error);
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.panel {
+  margin-top: 1.1rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: var(--radius-input);
+  background: color-mix(in oklab, var(--color-base-200) 58%, transparent);
+}
+
+.panel h3 {
+  margin: 0 0 0.75rem;
+  color: var(--color-base-content);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.panel-head h3 {
+  margin: 0;
+}
+
+.request-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 0.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.field-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  color: var(--color-faint);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.required {
+  color: var(--color-primary);
+  font-size: 0.5625rem;
+  font-weight: 700;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-line-soft);
+  border-radius: 12px;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  outline: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.input {
+  height: 38px;
+  padding: 0 0.7rem;
+}
+
+.textarea {
+  min-height: 10rem;
+  padding: 0.65rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: color-mix(in oklab, var(--color-faint) 75%, transparent);
+}
+
+.field-hint {
+  color: var(--color-faint);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+
+.server-value {
+  display: block;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-line-soft);
+  border-radius: 12px;
+  background: var(--color-base-100);
+  color: var(--color-dim);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  word-break: break-all;
+}
+
+.token-box {
+  position: relative;
+  display: block;
+}
+
+.token-box .input {
+  padding-right: 3.6rem;
+}
+
+.token-toggle {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.2rem 0.35rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.token-toggle:hover {
+  background: color-mix(in oklab, var(--color-primary) 10%, transparent);
+}
+
+.param-group-title {
+  margin: 0.75rem 0 0.4rem;
+  color: var(--color-faint);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.param-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.body-type-field {
+  max-width: 24rem;
+  margin-bottom: 0.75rem;
+}
+
+.body-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.body-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hint {
+  color: var(--color-faint);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+
+.hint.error {
+  color: var(--color-error);
+}
+
+.hint.warning {
+  color: var(--color-warning);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.schema-details {
+  margin-top: 0.85rem;
+}
+
+.schema-details summary {
+  color: var(--color-dim);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.schema-details summary:hover {
+  color: var(--color-primary);
+}
+
+.schema-details[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+.send-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 1.05rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  color: var(--color-primary-content);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.send:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.send:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.quiet {
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-dim);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.quiet:hover {
+  background: color-mix(in oklab, var(--color-base-300) 70%, transparent);
+  color: var(--color-base-content);
+}
+
+.response-panel {
+  margin-top: 1.1rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: var(--radius-input);
+  background: color-mix(in oklab, var(--color-base-200) 58%, transparent);
+}
+
+.response-empty {
+  color: var(--color-faint);
+  font-size: 0.8125rem;
+}
+
+.response-empty p {
+  margin: 0;
+  color: inherit;
+}
+
+.response-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.response-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.tone-success {
+  background: color-mix(in oklab, var(--color-success) 13%, transparent);
+  color: var(--color-success);
+}
+
+.tone-info {
+  background: color-mix(in oklab, var(--color-info) 13%, transparent);
+  color: var(--color-info);
+}
+
+.tone-warning {
+  background: color-mix(in oklab, var(--color-warning) 15%, transparent);
+  color: var(--color-warning);
+}
+
+.tone-error {
+  background: color-mix(in oklab, var(--color-error) 13%, transparent);
+  color: var(--color-error);
+}
+
+.status-text {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.response-duration {
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+.response-head .quiet {
+  margin-left: auto;
+}
+
+.response-url {
+  margin: 0.55rem 0 0.75rem;
+  color: var(--color-faint);
+  font-size: 0.6875rem;
+}
+
+.response-url code {
+  color: inherit;
+  font-family: var(--font-mono);
+  word-break: break-all;
+}
+
+.response-error {
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--color-error) 10%, transparent);
+  color: var(--color-error);
+  font-size: 0.8125rem;
+}
+
+.response-error-hint {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.response-tabs {
+  display: flex;
+  gap: 0.2rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-line-soft);
+}
+
+.response-tabs button {
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-faint);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.response-tabs button:hover {
+  color: var(--color-dim);
+}
+
+.response-tabs button.active {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.response-body {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--color-base-100);
+  color: var(--color-dim);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+:deep(.json-key) {
+  color: var(--color-primary);
+}
+
+:deep(.json-string) {
+  color: var(--color-success);
+}
+
+:deep(.json-number) {
+  color: var(--color-info);
+}
+
+:deep(.json-boolean) {
+  color: var(--color-warning);
+}
+
+:deep(.json-null) {
+  color: var(--color-faint);
+}
+
+.response-headers {
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  background: var(--color-base-100);
+}
+
+.header-row {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--color-line-soft);
+  font-size: 0.6875rem;
+}
+
+.header-row:last-child {
+  border-bottom: 0;
+}
+
+.header-key {
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+}
+
+.header-value {
+  color: var(--color-dim);
+  font-family: var(--font-mono);
+  word-break: break-all;
+}
+
+.operation-empty {
+  padding: 2rem;
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-base-200) 55%, transparent);
+}
+
+.operation-empty h2 {
+  margin: 0 0 0.35rem;
+  color: var(--color-base-content);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.operation-empty p {
+  margin: 0;
+  color: var(--color-dim);
+  font-size: 0.875rem;
+}
+
+.api-loading {
+  max-width: 48rem;
+  padding: 1.25rem 0;
+}
+
+.api-loading p {
+  margin: 1rem 0 0;
+  color: var(--color-faint);
+  font-size: 0.8125rem;
+}
+
+.skeleton {
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--color-base-300) 70%, transparent);
+  animation: api-sweep 1.4s ease-in-out infinite;
+}
+
+.skeleton-head {
+  width: 45%;
+  height: 28px;
+  margin-bottom: 1rem;
+}
+
+.skeleton-row {
+  width: 100%;
+  height: 14px;
+  margin-bottom: 0.65rem;
+}
+
+.skeleton-row.short {
+  width: 65%;
+}
+
+@keyframes api-sweep {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.api-error {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-input);
+  background: color-mix(in oklab, var(--color-error) 10%, transparent);
+  color: var(--color-error);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.api-error a {
+  color: inherit;
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  .api-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .api-rail {
+    position: static;
+    max-height: 480px;
+    border-bottom: 1px solid var(--color-line-soft);
+    padding-bottom: 0.75rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .api-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .api-meta {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  .request-grid,
+  .param-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .response-head {
+    align-items: flex-start;
+  }
+
+  .response-head .quiet {
+    margin-left: 0;
+  }
+
+  .header-row {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+</style>

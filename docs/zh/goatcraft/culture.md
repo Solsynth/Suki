@@ -3,6 +3,8 @@ title: GoatCraft 人文
 description: 各个国家的介绍
 ---
 
+# GoatCraft 人文
+
 在GoatCraft中，玩家们通过Towny插件创建了许多国家，本章将为您介绍GoatCraft中各地的人文。
 
 ## 中华羊国

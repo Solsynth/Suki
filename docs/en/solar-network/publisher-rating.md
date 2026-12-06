@@ -3,6 +3,8 @@ title: Publisher Rating
 description: Understand how publisher reputation affects visibility
 ---
 
+# Publisher Rating
+
 Publisher Rating is a reputation score assigned to each publisher. It affects how your content is ranked and discovered on Solar Network.
 
 ## How Rating Works

@@ -3,6 +3,8 @@ title: GoatCraft Auth
 description: How to use GoatCraft Auth to log in to the server
 ---
 
+# GoatCraft Auth
+
 GoatCraft Auth (short for GCA) is an external authentication tool that allows players to log in to the GoatCraft server without using an official Minecraft account. 
 This is particularly useful for players who do not own an official account but still wish to experience GoatCraft.
 
@@ -15,10 +17,10 @@ Below are some Minecraft launchers that support this feature:
 
 Additionally, you will need a Solarpass account to authorize GoatCraft Auth for login.
 
-!!! note
-
-      GoatCraft Auth is a deployment instance of the open-source project Drasl. Thanks to the development team for their contributions.
-      If you want an external authentication service but dislike the PHP and bloated features of Blessing, you can check out the [Drasl](https://github.com/unmojang/drasl) project.
+::: info
+  GoatCraft Auth is a deployment instance of the open-source project Drasl. Thanks to the development team for their contributions.
+  If you want an external authentication service but dislike the PHP and bloated features of Blessing, you can check out the [Drasl](https://github.com/unmojang/drasl) project.
+:::
 
 ## Direct Usage of GCA
 

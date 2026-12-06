@@ -1,6 +1,9 @@
 ---
 title: 快速开始
+description: "Solar Network 是 Solsynth 的开源社交网络项目。秉持着开放、包容、友善的原则运营。自 2023 年立项，2024 年上线至今已经过去近 2 个年头了。"
 ---
+
+# 快速开始
 
 Solar Network 是 Solsynth 的开源社交网络项目。
 秉持着开放、包容、友善的原则运营。自 2023 年立项，2024 年上线至今已经过去近 2 个年头了。
@@ -30,11 +33,11 @@ Solar Network 指的是 Solsynth 官方运营的社交媒体平台，由开源�
 
 虽然 Solar Network 和 Solian 的缩写都是 SN，但一般来讲，SN 指代 Solar Network 的情况比较多。还请正确使用对应的名称。
 
-!!! warning
-
-    Solar Network 和 Solian 是 Solsynth 的产品名称，不应该在任何和 SN 无关的三方场景使用。
-    比如你自行使用 LightHouse 架设的实例不能被称为 Solar Network，第三方客户端或者经过非官方修改的 Solian
-    也不能称为 Solian。同时也不能使用官方的图标和素材等。详见 Solian 仓库 README 中的许可说明。
+::: warning 警告
+Solar Network 和 Solian 是 Solsynth 的产品名称，不应该在任何和 SN 无关的三方场景使用。
+比如你自行使用 LightHouse 架设的实例不能被称为 Solar Network，第三方客户端或者经过非官方修改的 Solian
+也不能称为 Solian。同时也不能使用官方的图标和素材等。详见 Solian 仓库 README 中的许可说明。
+:::
 
 ### 开始使用
 

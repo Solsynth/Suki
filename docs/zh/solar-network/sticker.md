@@ -3,6 +3,8 @@ title: 贴图与贴图包
 description: 了解 Solar Network 上的贴图系统
 ---
 
+# 贴图与贴图包
+
 贴图（Stickers）是 Solar Network 上的表情自定表情符号。
 你可以上传图片来创建表情符号，
 其可以在几乎所有支持 Markdown 富文本的地方使用。

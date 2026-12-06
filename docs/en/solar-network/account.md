@@ -1,17 +1,20 @@
 ---
 title: Solarpass
+description: "Accounts on Solar Network are also known as Solarpass, which can be used across all Solsynth products."
 ---
+
+# Solarpass
 
 Accounts on Solar Network are also known as Solarpass, which can be used across all Solsynth products.
 
-!!! warning
+::: warning
+According to Article 3.5 of the Solar Network User Agreement, you are not allowed to create a second account on Solar Network. Creating "alt accounts" (smurf accounts) is a violation of the User Agreement.
+This includes creating new accounts to evade bans after being penalized. **However, creating a new account after deleting your previous account data is not included in this restriction.**
 
-    According to Article 3.5 of the Solar Network User Agreement, you are not allowed to create a second account on Solar Network. Creating "alt accounts" (smurf accounts) is a violation of the User Agreement.
-    This includes creating new accounts to evade bans after being penalized. **However, creating a new account after deleting your previous account data is not included in this restriction.**
+> A natural person can only register and own one Solarpass account. We reserve the right to delete data from any sub-accounts belonging to the same user.
 
-    > A natural person can only register and own one Solarpass account. We reserve the right to delete data from any sub-accounts belonging to the same user.
-
-    Fact Check: [Solsynth ToS](https://solsynth.dev/en/legal/user-agreement/)
+Fact Check: [Solsynth ToS](https://solsynth.dev/en/legal/user-agreement/)
+:::
 
 ## Creating an Account
 
@@ -38,9 +41,9 @@ See the [Multi-Factor Login](./multi-factor-login.md) guide for a detailed expla
 
 The Account Recovery Code is an important security backup for your account. When you cannot log in via other methods (such as email verification codes or authenticator app codes), the recovery code can help you regain access to your account.
 
-!!! warning
-
-    **Please keep your recovery code safe!** The recovery code is displayed only once and cannot be retrieved if lost.
+::: warning
+**Please keep your recovery code safe!** The recovery code is displayed only once and cannot be retrieved if lost.
+:::
 
 #### Why You Need a Recovery Code
 
@@ -104,9 +107,9 @@ You may want to delete your Solarpass account because you no longer need it. Thi
 2. You will no longer be able to log in to your account.
 3. Data deletion will be processed with a delay, up to a maximum of 48 hours.
 
-!!! warning
-
-    Deleting a Solarpass will only automatically clear your data on Solar Network. For accounts and data on other affiliated services such as SolarWatt and Solsynth Git, please delete/clear them before deregistering your Solarpass account; otherwise, you will lose access rights to them.
+::: warning
+Deleting a Solarpass will only automatically clear your data on Solar Network. For accounts and data on other affiliated services such as SolarWatt and Solsynth Git, please delete/clear them before deregistering your Solarpass account; otherwise, you will lose access rights to them.
+:::
 
 ### How to Delete an Account
 

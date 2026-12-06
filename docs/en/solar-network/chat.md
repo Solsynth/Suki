@@ -3,6 +3,8 @@ title: Chat Features
 description: Organize chat rooms, pin messages, and use reactions
 ---
 
+# Chat Features
+
 ## Chat Groups
 
 Chat Groups let you organize your chat rooms into custom folders or categories for easier navigation.

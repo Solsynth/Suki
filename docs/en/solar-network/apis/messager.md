@@ -1,9 +1,10 @@
 ---
 title: Messager API
 description: Chat rooms, messages, reactions, voice clips and realtime calls
-hide:
-  - toc
+outline: false
 ---
+
+# Messager API
 
 **Messager** handles chat: rooms, direct messages, groups, messages, reactions, pins, invites, voice clips and LiveKit-backed calls. It was split out of Sphere and is now a standalone LightHouse service.
 

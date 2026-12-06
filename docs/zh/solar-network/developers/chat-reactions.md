@@ -1,6 +1,9 @@
 ---
 title: 聊天表情反应 API
+description: "- chatreactions 表：单个用户反应的真实来源 - chatmessages.reactionscount：消息行上的 JSONB 摘要缓存（如 {\"heart\": 3, \"thumbup\": 1}） - 添加/移除操作在同一写流程中更新两者"
 ---
+
+# 聊天表情反应 API
 
 ## 数据模型
 

@@ -3,6 +3,8 @@ title: Network and Connection Settings
 description: Relays, IP overrides and connection diagnostics in Solian
 ---
 
+# Network and Connection Settings
+
 Solian ships several network tools under **Settings → Connection**. They are client-side features: they change how the app reaches Solar Network, not what the server does.
 
 ## Relay Route

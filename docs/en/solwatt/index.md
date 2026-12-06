@@ -3,6 +3,8 @@ title: SolWatt
 description: The Solar Network workspaces app
 ---
 
+# SolWatt
+
 **SolWatt** is the workspace app for Solar Network. It is built for desktop but runs on mobile and the web, and it groups the tools a team needs — mail, boards, files and encrypted saves — under one workspace.
 
 ## Signing in
@@ -42,9 +44,9 @@ The **Mail** tab is powered by Postal (ElecPostal) and is a full mailbox client:
 
 The **Boards** tab is powered by Ideask. Boards contain groups (lanes) and an **Ungrouped** lane; tasks have descriptions, priority, deadline, completion, assignees, tags and attachments, and comments live on the task.
 
-!!! note "Backend in transition"
-
-    Ideask was rebuilt around folders, pages and collections, and the GitHub App sync was retired server-side. The board UI in SolWatt still targets the older board API and is being migrated to the new model. See [Ideask](ideask.md) for the current API.
+::: info Backend in transition
+Ideask was rebuilt around folders, pages and collections, and the GitHub App sync was retired server-side. The board UI in SolWatt still targets the older board API and is being migrated to the new model. See [Ideask](ideask.md) for the current API.
+:::
 
 ## Files
 
@@ -102,4 +104,3 @@ Express is reached directly at its distribution host (`https://dx.solsynth.dev/a
 - [Postal](postal.md) — mail service (ElecPostal)
 - [Persona](persona.md) — agent runtime and AI API
 - [Express](express.md) — app distribution and marketplace
-

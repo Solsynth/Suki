@@ -1,5 +1,6 @@
 ---
 title: ActivityPub
+description: "自 DysonNetwork 时代起，Solar Network 的服务端软件就开始提供 ActivityPub 支持。当前的 LightHouse 后端保留了联邦能力，在客户端中标记为 Beta。"
 ---
 
 # ActivityPub

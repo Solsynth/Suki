@@ -11,9 +11,9 @@ Learn about the various authentication methods provided by Solar Network to keep
 
 Authentication methods (also known as "Two-Factor Authentication" or "2FA") add an extra layer of security to your account. Even if someone obtains your password, they cannot log in without your second verification step.
 
-!!! warning
-
-    **Important**: Before adding any other authentication method, you **must first set up a Recovery Code**. This is your ultimate account recovery option.
+::: warning
+**Important**: Before adding any other authentication method, you **must first set up a Recovery Code**. This is your ultimate account recovery option.
+:::
 
 ## Available Authentication Methods
 
@@ -41,9 +41,9 @@ A 6-digit numeric PIN. **Note: PIN codes cannot be used for login**, but the sys
 
 A backup code for account recovery. If you lose access to your other verification methods (e.g., changing phones or losing email access), your Recovery Code can help you regain access to your account.
 
-!!! warning
-
-    Your Recovery Code is displayed only once—please store it securely! We recommend using a password manager.
+::: warning
+Your Recovery Code is displayed only once—please store it securely! We recommend using a password manager.
+:::
 
 ### Physical Security Key
 

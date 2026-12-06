@@ -1,9 +1,10 @@
 ---
 title: Sphere API
 description: 帖子、发布者、时间线、问卷、贴图、直播与 ActivityPub
-hide:
-  - toc
+outline: false
 ---
+
+# Sphere API
 
 **Sphere** 是社群服务：帖子、发布者、时间线、标签、合集、问卷、贴图、直播以及 ActivityPub 联邦。
 

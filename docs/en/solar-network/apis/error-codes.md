@@ -3,9 +3,11 @@ title: Error Codes
 description: Error codes returned by the Solar Network API
 ---
 
+# Error Codes
+
 Every service returns errors as `{"code": "...", "error": "..."}`. The `Error` schema in the [playground](playground.md) references this shape. Category names keep the historical registry names; the mapping to the current fleet is: Passport and Padlock → Stargate identity/auth, Chat → Messager, Ring → Metoer, Develop → Blade/Express, Wallet → Stargate wallet, Sphere → Sphere.
 
-This page is generated from the registry; the machine-readable list is in [openapi.json](openapi.json) under `x-error-codes`.
+This page is generated from the registry; the machine-readable list is in [openapi.json](/openapi.json) under `x-error-codes`.
 
 ## Generic
 

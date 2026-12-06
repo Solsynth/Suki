@@ -21,9 +21,9 @@ Similar to Obsidian, use the `==Text==` syntax.
 #### Spoiler / Hidden Text
 Use the `=!Text!=` syntax. Click to reveal.
 
-!!! warning
-
-    If you use this syntax in a post, please include some introductory text at the beginning (around 80 characters). Otherwise, push notifications might accidentally "spoil" the hidden content!
+::: warning
+If you use this syntax in a post, please include some introductory text at the beginning (around 80 characters). Otherwise, push notifications might accidentally "spoil" the hidden content!
+:::
 
 #### Stickers
 You can use stickers in your posts as well—simply type the placeholder, for example: `:prefix+slug:`.

@@ -3,6 +3,8 @@ title: Apple Wallet 通行证
 description: 将你的 Solar Network 会员卡添加到 Apple Wallet
 ---
 
+# Apple Wallet 通行证
+
 Solar Network 支持 Apple Wallet 集成，允许你将会员卡添加到 iPhone 的钱包应用中。
 
 ## 下载通行证

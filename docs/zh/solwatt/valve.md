@@ -1,9 +1,10 @@
 ---
 title: Valve
 description: 工作区、成员、角色与配额
-hide:
-  - toc
+outline: false
 ---
+
+# Valve
 
 **Valve** 是 SolWatt 背后的工作区权限服务，负责工作区、成员关系、角色与按用户权限、套餐、配额目录与存储核算。
 

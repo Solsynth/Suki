@@ -3,6 +3,8 @@ title: Sponsored Posts
 description: Promote your posts with the ad bidding system
 ---
 
+# Sponsored Posts
+
 Sponsored posts allow you to boost visibility of your public posts using **Golden Points (Golds)**.
 
 ## How It Works

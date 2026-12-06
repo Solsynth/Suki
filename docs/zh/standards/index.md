@@ -3,6 +3,8 @@ title: 关于标准
 description: 了解 Solsynth Works 标准的重要性及其在生态系统中的作用。
 ---
 
+# 关于标准
+
 Solsynth Works 是 Solsynth 在设计和开发产品时遵循的一套原则。
 用于标准化协作，以提高效率。
 

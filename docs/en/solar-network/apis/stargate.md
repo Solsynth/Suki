@@ -1,9 +1,10 @@
 ---
 title: Stargate API
 description: Accounts, authentication, wallet, realms, check-in, progression and identity services
-hide:
-  - toc
+outline: false
 ---
+
+# Stargate API
 
 **Stargate** is the identity and account service. It consolidates what used to be split across Passport, Padlock and Wallet on the old DysonNetwork stack.
 

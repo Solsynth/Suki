@@ -3,6 +3,8 @@ title: Source Points Wallet
 description: Learn about the Solar Network's Source Points Wallet.
 ---
 
+# Source Points Wallet
+
 Source Points (NSP) are the virtual currency on Solar Network, which can be used to cover various expenses within the ecosystem.
 
 ## Wallet
@@ -54,9 +56,9 @@ There are many scenarios on Solar Network that require Source Points. Below are 
 
 Golden Points are a relatively rare currency on Solar Network. Currently, the only way to obtain them is by <del>giving money to the LittleSheep</del> purchasing a Stellar Plan.
 
-!!! note
-
-    Stellar Plans redeemed within the app using Source Points will not grant Golden Point rewards.
+::: info
+Stellar Plans redeemed within the app using Source Points will not grant Golden Point rewards.
+:::
 
 The amount of Golden Points you receive varies depending on the tier of the Stellar Plan subscription. Currently, the primary use of Golden Points is to provide Boosts to Realms, unlocking more features.
 We are working hard to expand the capabilities of Golden Points. Stay tuned!

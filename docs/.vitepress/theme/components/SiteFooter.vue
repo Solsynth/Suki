@@ -1,0 +1,367 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import { useData, withBase } from "vitepress";
+
+const { page, lang } = useData();
+const year = new Date().getFullYear();
+
+const locale = computed(() => (lang.value.startsWith("zh") ? "zh" : "en"));
+const isZh = computed(() => locale.value === "zh");
+
+const copy = computed(() =>
+  isZh.value
+    ? {
+        tagline: "Solsynth 的产品指南、开发者文档与 API 参考。",
+        products: "产品",
+        reference: "参考",
+        solsynth: "Solsynth",
+        home: "首页",
+        solarNetwork: "Solar Network",
+        solwatt: "SolWatt",
+        groovybox: "GroovyBox",
+        termian: "Termian",
+        maidkit: "MaidKit",
+        goatcraft: "GoatCraft",
+        api: "API 调试台",
+        errors: "错误码",
+        routing: "路由与网关",
+        permissions: "权限系统",
+        site: "solsynth.dev",
+        github: "GitHub",
+        agreement: "开发者协议",
+        rights: "Solsynth 知识库",
+        language: "语言",
+      }
+    : {
+        tagline:
+          "Product guides, developer documentation and the API reference for Solsynth.",
+        products: "Products",
+        reference: "Reference",
+        solsynth: "Solsynth",
+        home: "Home",
+        solarNetwork: "Solar Network",
+        solwatt: "SolWatt",
+        groovybox: "GroovyBox",
+        termian: "Termian",
+        maidkit: "MaidKit",
+        goatcraft: "GoatCraft",
+        api: "API playground",
+        errors: "Error codes",
+        routing: "Routing and gateway",
+        permissions: "Permission system",
+        site: "solsynth.dev",
+        github: "GitHub",
+        agreement: "Developer agreement",
+        rights: "the Solsynth knowledge base",
+        language: "Language",
+      },
+);
+
+function localePath(target: string): string {
+  return withBase(`/${target}/`);
+}
+
+const productLinks = computed(() => [
+  {
+    label: copy.value.solarNetwork,
+    href: localePath(`${locale.value}/solar-network`),
+  },
+  { label: copy.value.solwatt, href: localePath(`${locale.value}/solwatt`) },
+  {
+    label: copy.value.groovybox,
+    href: localePath(`${locale.value}/groovybox`),
+  },
+  { label: copy.value.termian, href: localePath(`${locale.value}/termian`) },
+  { label: copy.value.maidkit, href: localePath(`${locale.value}/maidkit`) },
+  {
+    label: copy.value.goatcraft,
+    href: localePath(`${locale.value}/goatcraft`),
+  },
+]);
+
+const referenceLinks = computed(() => [
+  {
+    label: copy.value.api,
+    href: localePath(`${locale.value}/solar-network/apis/playground`),
+  },
+  {
+    label: copy.value.errors,
+    href: localePath(`${locale.value}/solar-network/apis/error-codes`),
+  },
+  {
+    label: copy.value.routing,
+    href: localePath(`${locale.value}/solar-network/developers/routing`),
+  },
+  {
+    label: copy.value.permissions,
+    href: localePath(`${locale.value}/solar-network/developers/permissions`),
+  },
+]);
+
+const otherLocale = computed(() => (isZh.value ? "en" : "zh"));
+
+function localeLinkFor(target: string): string {
+  const relative = page.value.relativePath
+    .replace(/^[^/]+\//, "")
+    .replace(/(^|\/)index\.md$/, "$1")
+    .replace(/\.md$/, "");
+  return withBase(`/${target}/${relative}`);
+}
+
+const currentLocaleLink = computed(() => localeLinkFor(locale.value));
+const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
+</script>
+
+<template>
+  <footer class="site-footer">
+    <div class="footer-shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a :href="localePath(locale)" class="footer-mark" aria-label="Suki">
+            <svg viewBox="0 0 640 640" fill="none" aria-hidden="true">
+              <path
+                d="M183.98 320.33A214 214 0 1 1 312 458.67A137.5 137.5 0 0 0 183.98 320.33Z"
+                fill="currentColor"
+              />
+              <path
+                d="M312 458.67A137.5 137.5 0 1 1 183.98 320.33A214 214 0 0 0 312 458.67Z"
+                fill="var(--color-primary)"
+              />
+            </svg>
+            <span>Suki</span>
+          </a>
+          <p class="footer-tagline">
+            {{ copy.tagline }}
+          </p>
+        </div>
+
+        <nav class="footer-group" :aria-label="copy.products">
+          <h2 class="footer-heading">
+            {{ copy.products }}
+          </h2>
+          <a
+            v-for="link in productLinks"
+            :key="link.href"
+            :href="link.href"
+            class="footer-link"
+          >
+            {{ link.label }}
+          </a>
+        </nav>
+
+        <nav class="footer-group" :aria-label="copy.reference">
+          <h2 class="footer-heading">
+            {{ copy.reference }}
+          </h2>
+          <a
+            v-for="link in referenceLinks"
+            :key="link.href"
+            :href="link.href"
+            class="footer-link"
+          >
+            {{ link.label }}
+          </a>
+        </nav>
+
+        <nav class="footer-group" :aria-label="copy.solsynth">
+          <h2 class="footer-heading">
+            {{ copy.solsynth }}
+          </h2>
+          <a
+            href="https://solsynth.dev"
+            target="_blank"
+            rel="noopener"
+            class="footer-link"
+          >
+            {{ copy.site }}
+          </a>
+          <a
+            href="https://github.com/Solsynth"
+            target="_blank"
+            rel="noopener"
+            class="footer-link"
+          >
+            {{ copy.github }}
+          </a>
+          <a
+            href="https://solsynth.dev/en/legal/solar-network-dev"
+            target="_blank"
+            rel="noopener"
+            class="footer-link"
+          >
+            {{ copy.agreement }}
+          </a>
+        </nav>
+      </div>
+
+      <div class="footer-base">
+        <p class="footer-copy">© {{ year }} Solsynth · {{ copy.rights }}</p>
+        <div class="footer-locale" role="group" :aria-label="copy.language">
+          <a
+            :href="locale === 'en' ? currentLocaleLink : otherLocaleLink"
+            class="locale-link"
+            :class="{ 'is-current': locale === 'en' }"
+            :aria-current="locale === 'en' ? 'page' : undefined"
+          >
+            English
+          </a>
+          <a
+            :href="locale === 'zh' ? currentLocaleLink : otherLocaleLink"
+            class="locale-link"
+            :class="{ 'is-current': locale === 'zh' }"
+            :aria-current="locale === 'zh' ? 'page' : undefined"
+          >
+            简体中文
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--color-line-soft);
+  background: color-mix(in oklab, var(--color-base-200) 45%, transparent);
+}
+
+.footer-shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 3rem clamp(1.25rem, 4vw, 2.25rem) 1.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.footer-brand {
+  min-width: 0;
+}
+
+.footer-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-base-content);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.footer-mark svg {
+  width: 24px;
+  height: 24px;
+}
+
+.footer-mark:hover {
+  opacity: 0.85;
+}
+
+.footer-tagline {
+  margin: 0.65rem 0 0;
+  max-width: 20rem;
+  color: var(--color-dim);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.footer-heading {
+  margin: 0 0 0.65rem;
+  color: var(--color-faint);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.footer-link {
+  display: block;
+  padding: 0.18rem 0;
+  color: var(--color-dim);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.footer-link:hover {
+  color: var(--color-primary);
+}
+
+.footer-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--color-line-soft);
+}
+
+.footer-copy {
+  margin: 0;
+  color: var(--color-faint);
+  font-size: 0.75rem;
+}
+
+.footer-locale {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.locale-link {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 0.55rem;
+  border: 1px solid var(--color-line-soft);
+  border-radius: 9999px;
+  color: var(--color-faint);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.locale-link:hover {
+  color: var(--color-base-content);
+  border-color: var(--color-line);
+}
+
+.locale-link.is-current {
+  border-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  color: var(--color-primary);
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-base {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>

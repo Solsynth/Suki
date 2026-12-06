@@ -1,15 +1,16 @@
 ---
 title: API Reference
 description: Service-by-service HTTP API reference for the Solar Network backend
-hide:
-  - toc
+outline: false
 ---
+
+# API Reference
 
 The content below is intended for developers and requires some technical background to understand.
 
-!!! warning
-
-    Before starting development with Solar Network, please ensure you have fully understood and agreed to the [Solar Network Developer Agreement](https://solsynth.dev/en/legal/solar-network-dev)
+::: warning
+Before starting development with Solar Network, please ensure you have fully understood and agreed to the [Solar Network Developer Agreement](https://solsynth.dev/en/legal/solar-network-dev)
+:::
 
 ## How this section is organized
 
@@ -51,7 +52,7 @@ Some contracts are published as manifests instead of prose, and can be fetched d
 The full spec is generated from the LightHouse route registrations and embedded in the [API Playground](playground.md). It includes request and response schemas resolved from the Go types, the shared error schema and the error-code registry.
 
 - [API Playground](playground.md) — try requests from the browser
-- [OpenAPI JSON](openapi.json) — download the machine-readable document
+- [OpenAPI JSON](/openapi.json) — download the machine-readable document
 - [Error codes](error-codes.md) — every registered code by category
 
 Runtime Swagger at `/swagger/<service>/…` is still retired. The playground is a static OpenAPI document served by this site and produced by `scripts/openapi-gen` in the Suki repository; rerun it when routes or models change.

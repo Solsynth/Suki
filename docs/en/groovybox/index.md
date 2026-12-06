@@ -3,6 +3,8 @@ title: GroovyBox
 description: A cross-platform music player for your servers, streaming services and local library
 ---
 
+# GroovyBox
+
 **GroovyBox** is the Solar Network music player. It unifies OpenSubsonic servers, Jellyfin, Apple Music, NetEase Cloud Music, YouTube Music and local files into one on-device library, and connects that library to Solink (Pulsar).
 
 ## Library sources

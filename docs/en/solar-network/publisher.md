@@ -13,10 +13,10 @@ Before you can publish any content on Solar Network, you need a Publisher identi
 
 You can create a Publisher by clicking the empty Publisher avatar on the post creation page (available only if you haven't created one yet), or by navigating to the **Creator Center** through your **Account** page. On desktop, you can access the **Creator Center** directly from the sidebar.
 
-!!! note
-
-      If you see a `Permission required` message when trying to create a Publisher, it means you're missing certain permissions.
-      Typically, users must confirm their registration via email. Accounts that haven't completed email verification cannot create Publishers.
+::: info
+  If you see a `Permission required` message when trying to create a Publisher, it means you're missing certain permissions.
+  Typically, users must confirm their registration via email. Accounts that haven't completed email verification cannot create Publishers.
+:::
 
 A user can own multiple Publishers and can also join different Publishers for collaborative management.
 
@@ -73,9 +73,9 @@ Whether Domain posts appear on the homepage depends on whether the user has join
 - If the Domain has **Public Mode** enabled, Domain posts will be visible to users who haven't joined the Domain
 - If Public Mode is disabled, Domain posts will only appear in the homepage feeds of users who have joined the Domain
 
-!!! warning
-
-      Domain posts still respect their original visibility settings. Domain settings only affect whether posts appear in recommendations (and general unsorted post listing APIs)—they don't affect the actual post visibility. Users can still access complete Domain post information when querying with the appropriate Domain parameters, including viewing Domain posts on the Publisher's page.
+::: warning
+  Domain posts still respect their original visibility settings. Domain settings only affect whether posts appear in recommendations (and general unsorted post listing APIs)—they don't affect the actual post visibility. Users can still access complete Domain post information when querying with the appropriate Domain parameters, including viewing Domain posts on the Publisher's page.
+:::
 
 ### Gated Publishers
 
@@ -89,9 +89,9 @@ Additionally, for **Follow Approval Required** Publishers, you can manually add 
 - Users who have previously unfollowed cannot be added again manually
 - Manually added followers don't automatically receive notifications
 
-!!! warning
-
-      A post's individual visibility setting overrides **Follow Approval Required**. If your post is marked as Friends Only, friends who haven't followed you can still see it.
+::: warning
+  A post's individual visibility setting overrides **Follow Approval Required**. If your post is marked as Friends Only, friends who haven't followed you can still see it.
+:::
 
 ## Subscribing to Publishers
 

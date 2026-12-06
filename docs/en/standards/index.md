@@ -3,6 +3,8 @@ title: About standards
 description: Understand the importance of Solsynth Works standards and their role in the ecosystem.
 ---
 
+# About standards
+
 Solsynth Works is a set of principles that Solsynth follows when designing and developing products. It is used to standardize collaboration and improve efficiency.
 
 These standards cover all aspects from product design to coding and team collaboration, helping us build high-quality, user-friendly products. All Solsynth projects follow these standards to ensure consistency and maintainability.

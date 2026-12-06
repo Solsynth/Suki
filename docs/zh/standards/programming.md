@@ -3,6 +3,8 @@ title: 编程标准
 description: 了解 Solsynth Works 在编程方面的标准和最佳实践。
 ---
 
+# 编程标准
+
 Solsynth 是做软件出家的，因此 Solsynth Works 的编程标准尤为重要。
 我们制定了一套编程标准，以确保代码的质量、一致性和可维护性。
 

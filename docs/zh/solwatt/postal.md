@@ -1,9 +1,10 @@
 ---
 title: Postal
 description: Solar Network 邮件（ElecPostal）
-hide:
-  - toc
+outline: false
 ---
+
+# Postal
 
 **Postal** 是 Solar Network 的邮件产品，后端为 **ElecPostal**：一个完整的邮件服务，提供邮箱、JMAP/IMAP/POP3/SMTP、垃圾邮件与发件人认证、自定义域名与配额。它支撑 SolWatt 的邮件标签页、`termian mail` 以及网页邮箱控制台。
 

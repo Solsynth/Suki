@@ -3,6 +3,8 @@ title: Encrypted Chats
 description: End-to-end encrypted messaging with MLS
 ---
 
+# Encrypted Chats
+
 Solian supports **end-to-end encrypted** chats using MLS (Messaging Layer Security). When a room is encrypted, message content is encrypted on the sender's device and can only be decrypted by members' devices — the server only stores ciphertext.
 
 ## Enabling encryption

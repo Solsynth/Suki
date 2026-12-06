@@ -1,17 +1,18 @@
 ---
 title: Ideask
 description: 工作区的文件夹、页面、集合与任务
-hide:
-  - toc
+outline: false
 ---
+
+# Ideask
 
 **Ideask** 是工作区的知识与任务服务。当前后端围绕**文件夹、页面与集合**（类似 Notion）组织，同时提供任务、负责人、评论与提醒。
 
 网关前缀：`https://api.solian.app/ideask`
 
-!!! warning "近期重构"
-
-    Ideask 已围绕文件夹、页面与集合重建。旧的以看板为中心的 API 与 GitHub App issue 同步在当前后端中已停用；部分客户端仍显示旧的看板界面，正在跟进。历史权限键仍保留 `boards.*` 名称。
+::: warning 近期重构
+Ideask 已围绕文件夹、页面与集合重建。旧的以看板为中心的 API 与 GitHub App issue 同步在当前后端中已停用；部分客户端仍显示旧的看板界面，正在跟进。历史权限键仍保留 `boards.*` 名称。
+:::
 
 ## 文件夹与页面
 

@@ -3,6 +3,8 @@ title: Typography
 description: Learn about Solsynth Works' typography standards and best practices.
 ---
 
+# Typography
+
 Typography encompasses not only physical print publications but also the presentation of digital content.
 Good typography enhances the readability and user experience of content. 
 Solsynth Works has established a set of typography standards to ensure that all products and documentation achieve a consistently high level of visual and functional quality.

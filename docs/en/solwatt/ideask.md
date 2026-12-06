@@ -1,17 +1,18 @@
 ---
 title: Ideask
 description: Folders, pages, collections and tasks for workspaces
-hide:
-  - toc
+outline: false
 ---
+
+# Ideask
 
 **Ideask** is the workspace knowledge and task service. The current backend is organized around **folders, pages and collections** (Notion-style), with tasks, assignees, comments and reminders alongside.
 
 Gateway prefix: `https://api.solian.app/ideask`
 
-!!! warning "Recent rebuild"
-
-    Ideask was rebuilt around folders, pages and collections. The older board-centric API and the GitHub App issue sync are retired in the current backend; some clients still show the older board UI and are catching up. Historical permission keys keep the `boards.*` names.
+::: warning Recent rebuild
+Ideask was rebuilt around folders, pages and collections. The older board-centric API and the GitHub App issue sync are retired in the current backend; some clients still show the older board UI and are catching up. Historical permission keys keep the `boards.*` names.
+:::
 
 ## Folders and pages
 

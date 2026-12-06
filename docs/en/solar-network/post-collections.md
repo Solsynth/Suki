@@ -3,6 +3,8 @@ title: Post Collections
 description: Curate ordered lists of posts for your readers
 ---
 
+# Post Collections
+
 Post Collections allow publishers to create curated, ordered lists of posts with built-in navigation.
 
 ## Overview

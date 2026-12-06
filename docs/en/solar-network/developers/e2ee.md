@@ -3,6 +3,8 @@ title: End-to-End Encryption (MLS)
 description: How encrypted chat works on Solar Network
 ---
 
+# End-to-End Encryption (MLS)
+
 Solar Network encrypts chat with **MLS** (Messaging Layer Security), using OpenMLS on the client. The server never sees plaintext: it stores encrypted payloads and routes MLS envelopes between devices.
 
 ## Pieces

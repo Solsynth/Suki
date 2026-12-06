@@ -1,9 +1,10 @@
 ---
 title: Persona
 description: The agent runtime behind Thoughts and AI features
-hide:
-  - toc
+outline: false
 ---
+
+# Persona
 
 **Persona** is Solar Network's agent runtime. It serves the **Thoughts** assistant in Solian, mail summaries in SolWatt, and any other service that needs a model call. Agents are defined in TOML on the server; clients pick an agent and converse with it.
 

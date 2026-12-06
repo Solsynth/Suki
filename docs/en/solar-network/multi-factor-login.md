@@ -3,6 +3,8 @@ title: Multi-Factor Login
 description: How Solar Network's multi-factor authentication system works
 ---
 
+# Multi-Factor Login
+
 Solar Network uses a self-developed **Multi-Factor Authentication (MFA)** system. Unlike traditional 2FA that requires exactly two steps, our system is flexible — you can configure multiple verification factors and use any of them to log in.
 
 ## How Login Works

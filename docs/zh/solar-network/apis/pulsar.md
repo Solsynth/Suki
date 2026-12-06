@@ -1,9 +1,10 @@
 ---
 title: Pulsar API
 description: 播放记录、Scrobble、歌词、媒体目录与 Bangumi 同步
-hide:
-  - toc
+outline: false
 ---
+
+# Pulsar API
 
 **Pulsar** 支撑 Solian 中名为 **Solink** 的媒体追踪功能：正在播放状态、Scrobble、评价、歌词、收藏、年度回顾，以及 Bangumi/Steam 集成。
 

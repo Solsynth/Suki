@@ -1,6 +1,9 @@
 ---
 title: 聊天同步与消息
+description: "聊天消息由 Messager 服务处理。通过网关访问时，将 /api 替换为 /messager/chat。"
 ---
+
+# 聊天同步与消息
 
 聊天消息由 **Messager** 服务处理。通过网关访问时，将 `/api` 替换为 `/messager/chat`。
 

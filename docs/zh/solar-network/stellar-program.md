@@ -3,6 +3,8 @@ title: 恒星计划
 description: Solar Network 的营生项目
 ---
 
+# 恒星计划
+
 > *だって僕は星だから Stellar Stellar —— [Stellar Stellar](https://youtu.be/a51VH9BYzZA?si=yuFvOGtfkuU80hwb)*
 
 Stellar Program 又名恒星计划是 Solar Network 的会员系统，
@@ -39,9 +41,9 @@ Stellar Program 订阅分为三级，分别是 Stellar, Nova 和 Supernova。
 
 用户有三种方式获得 Stellar Program，**在应用内通过源点购买**、**通过赞助支持 Solar Network 的开发时的赠品**，或者**通过兑换其他用户的礼物订阅**。
 
-!!! warning
-
-    现在不再可以用过应用内**源点**购买的方式获得 Stellar Program Supernova，包括赠礼与自用。
+::: warning 警告
+现在不再可以用过应用内**源点**购买的方式获得 Stellar Program Supernova，包括赠礼与自用。
+:::
 
 ### 应用内购买
 
@@ -88,9 +90,9 @@ Stellar Program 订阅分为三级，分别是 Stellar, Nova 和 Supernova。
 2. 输入礼物码
 3. 如果礼物有效且适用于你的账户，订阅将被激活
 
-!!! note
-
-    礼物码只能兑换一次。如果接收者已有活跃的订阅，礼物订阅将会**排队**，在当前订阅到期后自动激活。
+::: info 说明
+礼物码只能兑换一次。如果接收者已有活跃的订阅，礼物订阅将会**排队**，在当前订阅到期后自动激活。
+:::
 
 ### 注意事项
 

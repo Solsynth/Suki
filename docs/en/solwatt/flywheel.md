@@ -1,9 +1,10 @@
 ---
 title: Flywheel
 description: Encrypted cloud saves for workspace apps
-hide:
-  - toc
+outline: false
 ---
+
+# Flywheel
 
 **Flywheel** stores opaque, client-side-encrypted blobs for workspace apps (for example MaidKit). It never sees plaintext: it keeps bytes, size, SHA-256, immutable revisions, retention policy and metadata-only audit entries.
 

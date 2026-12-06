@@ -3,6 +3,8 @@ title: What is GoatCraft?
 description: Can you eat it?
 ---
 
+# What is GoatCraft?
+
 GoatCraft is a Minecraft server hosted by Solsynth,
 aiming to provide players with a fun and creative gaming environment. Whether you are a master builder,
 an adventurer, or a redstone engineer, GoatCraft welcomes you to join!

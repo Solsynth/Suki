@@ -20,10 +20,11 @@ helpers the extractor cannot follow fall back to a generic object.
 cd scripts/openapi-gen
 go run . \
   --lighthouse ../../../LightHouse \
-  --out ../../docs/en/solar-network/apis/openapi.json
-cp ../../docs/en/solar-network/apis/openapi.json \
-   ../../docs/zh/solar-network/apis/openapi.json
+  --out ../../docs/public/openapi.json
 ```
+
+The playground and the download link both read the single file at
+`docs/public/openapi.json`; there is no per-locale copy to keep in sync.
 
 Options:
 

@@ -1,0 +1,25 @@
+{
+  "name": "suki",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Suki — the Solsynth knowledge base",
+  "scripts": {
+    "predev": "node scripts/gen-stats.mjs",
+    "dev": "vitepress dev docs",
+    "prebuild": "node scripts/gen-stats.mjs",
+    "build": "vitepress build docs",
+    "postbuild": "node scripts/postbuild.mjs",
+    "preview": "vitepress preview docs",
+    "check": "bun run build",
+    "stats": "node scripts/gen-stats.mjs",
+    "format": "prettier --write \"docs/**/*.{md,ts,vue,css}\"",
+    "migrate": "node scripts/migrate-mkdocs.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.22"
+  },
+  "packageManager": "bun@1.4.3"
+}

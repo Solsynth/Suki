@@ -33,9 +33,9 @@ echo $BASE_URL/$SERVICE_ID$PATH
 | `drive` | DysonFS | File uploads, storage, quota, WebDAV, WOPI, S3 |
 | `blade` | Blade | Gateway, websocket, discovery (no account API) |
 
-!!! note "Old service names"
-
-    The service IDs above are the LightHouse names. Legacy DysonNetwork names such as `passport`, `padlock` and `develop` are **not** routable. Some deployments keep a `ring` alias for Metoer so older clients keep working — prefer `stargate` for anything identity-related.
+::: info Old service names
+The service IDs above are the LightHouse names. Legacy DysonNetwork names such as `passport`, `padlock` and `develop` are **not** routable. Some deployments keep a `ring` alias for Metoer so older clients keep working — prefer `stargate` for anything identity-related.
+:::
 
 ## Special routes
 

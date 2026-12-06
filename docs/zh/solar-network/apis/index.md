@@ -1,15 +1,16 @@
 ---
 title: API 参考
 description: Solar Network 后端各服务的 HTTP API 参考
-hide:
-  - toc
+outline: false
 ---
+
+# API 参考
 
 本条目下列内容是提供给开发者阅读的，需要有一些技术基础才能理解。
 
-!!! warning
-
-    在开始使用 Solar Network 开发之前，请确保您已充分理解并同意 [Solar Network 开发者协议](https://solsynth.dev/zh/legal/solar-network-dev)
+::: warning 警告
+在开始使用 Solar Network 开发之前，请确保您已充分理解并同意 [Solar Network 开发者协议](https://solsynth.dev/zh/legal/solar-network-dev)
+:::
 
 ## 本节的组织方式
 
@@ -51,7 +52,7 @@ https://api.solian.app/<服务名>/<路径>
 完整文档由 LightHouse 的路由注册生成，并嵌入 [API 调试台](playground.md)。其中包含根据 Go 类型解析的请求/响应 schema、共享的错误 schema 以及错误码注册表。
 
 - [API 调试台](playground.md) —— 在浏览器中直接发起请求
-- [OpenAPI JSON](openapi.json) —— 下载机器可读文档
+- [OpenAPI JSON](/openapi.json) —— 下载机器可读文档
 - [错误码](error-codes.md) —— 按分类列出全部注册错误码
 
 `/swagger/<服务>/…` 的运行时 Swagger 仍然处于停用状态。调试台是由本站托管的静态 OpenAPI 文档，由 Suki 仓库中的 `scripts/openapi-gen` 生成；路由或模型变化后请重新运行。

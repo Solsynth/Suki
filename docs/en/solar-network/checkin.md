@@ -31,9 +31,9 @@ When you check in, you will randomly receive a fortune result:
 | Good (上签) | 20% |
 | Very Good (上上签) | 10% |
 
-!!! note
-
-    If you check in on your birthday, you will receive the special "Special" fortune (特别签)!
+::: info
+If you check in on your birthday, you will receive the special "Special" fortune (特别签)!
+:::
 
 ## Fortune Report (Version 2)
 

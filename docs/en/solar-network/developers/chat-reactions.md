@@ -1,6 +1,9 @@
 ---
 title: Chat Reactions API
+description: "- chatreactions table: source of truth for individual user reactions - chatmessages.reactionscount: JSONB summary cache on the message row - Add/remove oper…"
 ---
+
+# Chat Reactions API
 
 ## Data Model
 

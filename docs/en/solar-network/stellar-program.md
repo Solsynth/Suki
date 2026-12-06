@@ -3,6 +3,8 @@ title: Stellar Program
 description: The Patronage Plan for Solar Network
 ---
 
+# Stellar Program
+
 > *Because I am a star, Stellar Stellar —— [Stellar Stellar](https://youtu.be/a51VH9BYzZA?si=yuFvOGtfkuU80hwb)*
 
 The Stellar Program is the membership system for Solar Network. Subscribers gain access to special perks and privileges, including early access to new features.
@@ -40,9 +42,9 @@ Each higher tier includes all the features of the previous tier.
 
 Users can obtain the Stellar Program via three methods: **In-app purchase using Source Points**, **as a gift when sponsoring the development of Solar Network**, or **by redeeming a gift subscription** from another user.
 
-!!! warning
-
-    It is currently **not possible** to purchase the **Supernova** tier via in-app **Source Points**, either for gifting or self-use.
+::: warning
+It is currently **not possible** to purchase the **Supernova** tier via in-app **Source Points**, either for gifting or self-use.
+:::
 
 ### In-app Purchase
 
@@ -88,9 +90,9 @@ To redeem a gift:
 2. Enter the gift code
 3. If the gift is valid and applicable to your account, the subscription will be activated
 
-!!! note
-
-    Gift codes can only be redeemed once. If the recipient already has an active subscription, the gifted subscription will be **queued** and automatically activated when the current one expires.
+::: info
+Gift codes can only be redeemed once. If the recipient already has an active subscription, the gifted subscription will be **queued** and automatically activated when the current one expires.
+:::
 
 ### Things to Know
 

@@ -3,6 +3,8 @@ title: Block & Mute
 description: Manage your interactions with other users
 ---
 
+# Block & Mute
+
 Solar Network provides two mechanisms to control your interactions with other users: **Block** and **Mute**.
 
 ## Block

@@ -3,6 +3,8 @@ title: Solar Network Push
 description: Solar Network's native push notification system
 ---
 
+# Solar Network Push
+
 Solar Network Push (also called **SOP**, Solar Open Push, and served by the **Metoer** service) is the platform's native notification delivery system. Unlike third-party push services (APNs, FCM), Solar Network Push doesn't require external push tokens — it works directly with your authenticated session.
 
 ## Endpoints

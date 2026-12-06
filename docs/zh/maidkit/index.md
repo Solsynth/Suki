@@ -3,6 +3,8 @@ title: MaidKit
 description: SSH 服务器管理与运维工作区
 ---
 
+# MaidKit
+
 **MaidKit** 是一款安静、跨平台的 SSH 服务器管理与运维工作区。日常管理**完全基于 SSH**：服务器上不需要安装任何东西。当你需要全舰队指标、告警与推送通知时，可选的 [MaidCafe](maidcafe.md) 云层会添加一个轻量、仅主动向外连接的守护进程。
 
 ## 平台

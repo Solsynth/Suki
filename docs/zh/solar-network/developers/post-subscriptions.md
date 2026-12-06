@@ -1,6 +1,9 @@
 ---
 title: 帖子订阅 API
+description: "存在两种订阅模型："
 ---
+
+# 帖子订阅 API
 
 ## 概述
 

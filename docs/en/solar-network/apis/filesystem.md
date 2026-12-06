@@ -1,9 +1,10 @@
 ---
 title: DysonFS API
 description: File uploads, storage pools, quota, WebDAV, WOPI and S3 gateway
-hide:
-  - toc
+outline: false
 ---
+
+# DysonFS API
 
 **DysonFS** (service name `drive`) is the file system service: uploads, media processing, previews, storage pools, quota, WebDAV, WOPI and an S3-compatible gateway.
 

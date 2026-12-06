@@ -1,9 +1,10 @@
 ---
 title: Metoer API
 description: 通知、推送投递与通知偏好
-hide:
-  - toc
+outline: false
 ---
+
+# Metoer API
 
 **Metoer** 是通知服务（DysonNetwork.Ring 的后继者），负责存储通知、投递推送消息并提供按主题划分的偏好设置。
 

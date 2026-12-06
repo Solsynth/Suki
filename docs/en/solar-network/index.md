@@ -1,6 +1,9 @@
 ---
 title: Quick Start
+description: "Solar Network is an open-source social networking project by Solsynth. Operated under the principles of openness, inclusivity, and friendliness, the project…"
 ---
+
+# Quick Start
 
 Solar Network is an open-source social networking project by Solsynth.
 Operated under the principles of openness, inclusivity, and friendliness, the project was initiated in 2023 and has been online since 2024, marking nearly 2 years of development.
@@ -30,11 +33,11 @@ Solar Network is the social platform operated by Solsynth. It is powered by the 
 
 Although both Solar Network and Solian abbreviate to SN, SN usually refers to Solar Network. Please use the correct names.
 
-!!! warning
-
-    Solar Network and Solian are Solsynth product names and should not be used in third-party contexts unrelated to SN.
-    For example, a self-hosted LightHouse instance may not be called Solar Network, and a third-party client or modified build of Solian
-    may not be called Solian. Official icons and assets may not be used either. See the licensing section of the Solian repository README.
+::: warning
+Solar Network and Solian are Solsynth product names and should not be used in third-party contexts unrelated to SN.
+For example, a self-hosted LightHouse instance may not be called Solar Network, and a third-party client or modified build of Solian
+may not be called Solian. Official icons and assets may not be used either. See the licensing section of the Solian repository README.
+:::
 
 ### Getting Started
 

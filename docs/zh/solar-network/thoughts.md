@@ -3,6 +3,8 @@ title: 寻思（Thoughts）
 description: 与你的 AI 伙伴对话并管理它的技能
 ---
 
+# 寻思（Thoughts）
+
 **寻思**（Thoughts）是 Solar Network 的 AI 伙伴。它是一个对话助手，可以读取你的 Solar Network 数据并在你允许的技能范围内替你操作——发送消息、安排日程、发帖、签到等。
 
 ## 打开寻思

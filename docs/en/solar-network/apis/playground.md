@@ -1,21 +1,23 @@
 ---
 title: API Playground
-description: Interactive Swagger UI for the Solar Network API
-hide:
-  - toc
+description: Interactive OpenAPI playground for the Solar Network API
+outline: false
+sidebar: false
+aside: false
+pageClass: api-page
 ---
 
-This playground is generated from the LightHouse route registrations. It covers every route the extractor can resolve, with request and response schemas derived from the Go types.
-
-<swagger-ui src="openapi.json"/>
+<ApiPlayground />
 
 ## Using it
 
-1. Click **Authorize** and paste a bearer access token.
-2. Pick a service tag, choose an operation and press **Try it out**.
-3. The request is sent to `https://api.solian.app` from your browser. CORS is enabled for this documentation site.
+1. Pick a service tag or search for a path.
+2. Paste a bearer access token into the token field. Public endpoints work without one.
+3. Fill in path and query parameters, edit the generated JSON body if the route takes one, then press **Send request**.
 
-You can get a token through the [OAuth device flow](../developers/oauth.md) or from the Solian/SolWatt session. Public endpoints work without a token.
+The response panel shows the status, timing, headers and body. Requests are sent from your browser to `https://api.solian.app`; CORS is enabled for this documentation site.
+
+You can get a token through the [OAuth device flow](../developers/oauth.md) or from the Solian/SolWatt session.
 
 ## What is described
 
@@ -31,7 +33,7 @@ Some handlers build maps by hand or bind through custom helpers; those operation
 
 ## Downloads
 
-- [OpenAPI JSON](openapi.json) — the same document as machine-readable JSON
+- [OpenAPI JSON](/openapi.json) — the same document as machine-readable JSON
 - [Error codes](error-codes.md) — all registered error codes by category
 
 ## Regenerating
@@ -41,7 +43,7 @@ The spec is produced by `scripts/openapi-gen` in the Suki repository:
 ```bash
 cd scripts/openapi-gen
 go run . --lighthouse ../../../LightHouse \
-  --out ../../docs/en/solar-network/apis/openapi.json
+  --out ../../docs/public/openapi.json
 ```
 
-Rerun it after route or model changes, then copy the file to the other language directory.
+Rerun it after route or model changes. The playground and the download link both read the same `docs/public/openapi.json`.

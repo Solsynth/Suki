@@ -1,9 +1,10 @@
 ---
 title: Valve
 description: Workspaces, members, roles and quotas
-hide:
-  - toc
+outline: false
 ---
+
+# Valve
 
 **Valve** is the workspace authority behind SolWatt. It owns workspaces, memberships, roles and per-user permissions, plans, the quota catalog and storage accounting.
 
