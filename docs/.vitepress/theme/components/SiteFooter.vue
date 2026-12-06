@@ -118,14 +118,15 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
       <div class="footer-grid">
         <div class="footer-brand">
           <a :href="localePath(locale)" class="footer-mark" aria-label="Suki">
-            <svg viewBox="0 0 640 640" fill="none" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#f98900" />
               <path
-                d="M183.98 320.33A214 214 0 1 1 312 458.67A137.5 137.5 0 0 0 183.98 320.33Z"
-                fill="currentColor"
+                d="M13 20.2c7.2-2.3 13.2-1.7 18 1.7v25.4c-4.8-3.4-10.8-4-18-1.7V20.2Z"
+                fill="#171618"
               />
               <path
-                d="M312 458.67A137.5 137.5 0 1 1 183.98 320.33A214 214 0 0 0 312 458.67Z"
-                fill="var(--color-primary)"
+                d="M51 20.2c-7.2-2.3-13.2-1.7-18 1.7v25.4c4.8-3.4 10.8-4 18-1.7V20.2Z"
+                fill="#171618"
               />
             </svg>
             <span>Suki</span>

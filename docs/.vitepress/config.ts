@@ -49,10 +49,7 @@ const searchTranslations = {
 } as const;
 
 const sharedTheme = {
-  logo: {
-    light: "/brand/mark-light.svg",
-    dark: "/brand/mark-dark.svg",
-  },
+  logo: "/brand/mark.svg",
   siteTitle: TITLE,
   externalLinkIcon: true,
   socialLinks: [
