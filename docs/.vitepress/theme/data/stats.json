@@ -2,12 +2,12 @@
   "operations": 1052,
   "services": 7,
   "paths": 861,
-  "pages": 162,
+  "pages": 166,
   "version": "0.2.0",
   "sections": {
     "solar-network": 62,
     "solwatt": 7,
-    "groovybox": 1,
+    "groovybox": 3,
     "maidkit": 2,
     "goatcraft": 4,
     "standards": 4

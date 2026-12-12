@@ -7,6 +7,8 @@ description: A cross-platform music player for your servers, streaming services 
 
 **GroovyBox** is the Solar Network music player. It unifies OpenSubsonic servers, Jellyfin, Apple Music, NetEase Cloud Music, YouTube Music and local files into one on-device library, and connects that library to Solink (Pulsar).
 
+[How GroovyBox works](./architecture.md) covers the internals, and [Writing plugins](./plugins.md) covers JavaScript library providers.
+
 ## Library sources
 
 Open **Connect a library** and pick a provider:
@@ -73,6 +75,8 @@ Self-hosters can change the **Server URL** and **OAuth Client ID** under **Serve
 ## Plugins
 
 GroovyBox can load JavaScript library providers. A plugin is a folder with `manifest.json` and `main.js`; each installed provider becomes a connectable library. Plugins run sandboxed with host-mediated HTTP, MD5 and logging. Example providers (Kugou, Kuwo, Bilibili) live in the repository and are not bundled with the app.
+
+See [Writing plugins](./plugins.md) for the manifest, sandbox contract, sign-in and packaging.
 
 ## Settings and data
 

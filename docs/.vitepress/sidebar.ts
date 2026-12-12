@@ -234,7 +234,7 @@ const PRODUCT_ORDER: Record<string, string[]> = {
   goatcraft: ["index", "getting-started", "auth", "culture"],
   maidkit: ["index", "maidcafe"],
   standards: ["index", "programming", "typography", "media-production"],
-  groovybox: ["index"],
+  groovybox: ["index", "architecture", "plugins"],
 };
 
 function titleFromFile(locale: Locale, relativePath: string): string {

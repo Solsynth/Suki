@@ -7,6 +7,8 @@ description: 面向自建服务器、流媒体服务与本地曲库的跨平台�
 
 **GroovyBox** 是 Solar Network 的音乐播放器。它把 OpenSubsonic 服务器、Jellyfin、Apple Music、网易云音乐、YouTube Music 与本地文件统一到一个设备内曲库中，并与 Solink（Pulsar）相连。
 
+[GroovyBox 的工作原理](./architecture.md)介绍内部实现，[编写插件](./plugins.md)介绍 JavaScript 曲库提供方。
+
 ## 曲库来源
 
 打开 **连接曲库** 并选择提供方：
@@ -73,6 +75,8 @@ Apple Music 通过系统 MusicKit 播放；MusicKit 接管播放时，应用自�
 ## 插件
 
 GroovyBox 可以加载 JavaScript 曲库提供方。插件是包含 `manifest.json` 与 `main.js` 的文件夹，每个已安装的提供方都会成为可连接的曲库。插件在沙箱中运行，HTTP、MD5 与日志由宿主代理。示例提供方（酷狗、酷我、哔哩哔哩）位于仓库中，不会随应用打包。
+
+清单、沙箱契约、登录与打包流程见[编写插件](./plugins.md)。
 
 ## 设置与数据
 
