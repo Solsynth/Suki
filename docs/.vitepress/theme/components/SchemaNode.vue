@@ -84,18 +84,18 @@ const requiredChildren = computed(() => {
 
 <style scoped>
 .schema-node {
-  padding: 0.4rem 0;
-  border-bottom: 1px solid var(--color-line-soft);
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
 }
 
-.schema-node:last-child {
-  border-bottom: 0;
+.schema-node + .schema-node {
+  margin-top: 2px;
 }
 
 .schema-node.nested {
   margin-left: 0.85rem;
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--color-line-soft);
+  padding: 0.35rem 0.55rem 0.35rem 0.75rem;
+  background: var(--surface-well-soft);
 }
 
 .schema-row {

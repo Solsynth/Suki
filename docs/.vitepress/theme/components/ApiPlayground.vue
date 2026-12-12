@@ -824,7 +824,6 @@ onBeforeUnmount(() => {
           </svg>
           <span>{{ copy.home }}</span>
         </a>
-        <span class="api-divider" aria-hidden="true" />
         <div class="api-heading">
           <h1 class="api-title">{{ copy.kicker }}</h1>
           <span v-if="spec" class="api-version">v{{ spec.info?.version }}</span>
@@ -1294,7 +1293,7 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background: var(--color-base-100);
+  background: var(--surface-ground);
 }
 
 .api-topbar {
@@ -1304,8 +1303,8 @@ onBeforeUnmount(() => {
   gap: 1rem;
   height: 54px;
   padding: 0 1rem;
-  border-bottom: 1px solid var(--color-line-soft);
-  background: color-mix(in oklab, var(--color-base-100) 90%, transparent);
+  border: 0;
+  background: transparent;
   flex-shrink: 0;
 }
 
@@ -1323,23 +1322,21 @@ onBeforeUnmount(() => {
   gap: 0.4rem;
   height: 32px;
   padding: 0 0.7rem 0 0.45rem;
-  border: 1px solid var(--color-line-soft);
+  border: 0;
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--color-base-200) 65%, transparent);
+  background: var(--field-fill);
   color: var(--color-base-content);
   font-size: 0.8125rem;
   font-weight: 700;
   text-decoration: none;
   flex-shrink: 0;
   transition:
-    border-color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
 }
 
 .api-home:hover {
-  border-color: var(--color-line);
-  background: var(--color-base-200);
+  background: var(--field-fill-hover);
   color: var(--color-primary);
 }
 
@@ -1372,13 +1369,6 @@ onBeforeUnmount(() => {
   transform: scale(1.08) rotate(-4deg);
 }
 
-.api-divider {
-  width: 1px;
-  height: 18px;
-  background: var(--color-line-soft);
-  flex-shrink: 0;
-}
-
 .api-heading {
   display: flex;
   align-items: center;
@@ -1400,7 +1390,7 @@ onBeforeUnmount(() => {
 .api-version {
   padding: 0.1rem 0.4rem;
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--color-base-200) 80%, transparent);
+  background: var(--field-fill);
   color: var(--color-faint);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -1425,7 +1415,7 @@ onBeforeUnmount(() => {
 
 .api-top-link:hover {
   color: var(--color-base-content);
-  background: color-mix(in oklab, var(--color-base-200) 75%, transparent);
+  background: var(--field-fill);
 }
 
 .api-download,
@@ -1435,9 +1425,9 @@ onBeforeUnmount(() => {
   justify-content: center;
   height: 30px;
   padding: 0 0.65rem;
-  border: 1px solid var(--color-line-soft);
+  border: 0;
   border-radius: 9999px;
-  background: transparent;
+  background: var(--field-fill);
   color: var(--color-dim);
   font-family: var(--font-sans);
   font-size: 0.6875rem;
@@ -1447,15 +1437,13 @@ onBeforeUnmount(() => {
   cursor: pointer;
   transition:
     color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out);
 }
 
 .api-download:hover,
 .api-top-btn:hover {
   color: var(--color-primary);
-  border-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
-  background: color-mix(in oklab, var(--color-primary) 6%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 12%, var(--field-fill));
 }
 
 .api-download:active,
@@ -1492,6 +1480,8 @@ onBeforeUnmount(() => {
   min-height: 0;
   display: grid;
   grid-template-columns: 310px minmax(0, 1fr);
+  gap: 12px;
+  padding: 0 12px 12px;
   overflow: hidden;
 }
 
@@ -1499,8 +1489,8 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  border-right: 1px solid var(--color-line-soft);
-  background: color-mix(in oklab, var(--color-base-200) 32%, transparent);
+  border: 0;
+  background: transparent;
 }
 
 .rail-controls {
@@ -1535,21 +1525,25 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 40px;
   padding: 0 0.7rem 0 2rem;
-  border: 1px solid var(--color-line-soft);
-  border-radius: 12px;
-  background: color-mix(in oklab, var(--color-base-200) 60%, transparent);
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: var(--field-fill);
   color: var(--color-base-content);
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   outline: none;
   transition:
-    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out);
 }
 
+.rail-search input:hover {
+  background: var(--field-fill-hover);
+}
+
 .rail-search input:focus {
-  border-color: var(--color-primary);
-  box-shadow: inset 0 0 0 1px var(--color-primary);
+  background: var(--field-fill-hover);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
 }
 
 .rail-search input::placeholder {
@@ -1571,7 +1565,7 @@ onBeforeUnmount(() => {
   padding: 0 0.55rem;
   border: 0;
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--color-base-200) 65%, transparent);
+  background: var(--field-fill);
   color: var(--color-faint);
   font-family: var(--font-sans);
   font-size: 0.6875rem;
@@ -1584,7 +1578,7 @@ onBeforeUnmount(() => {
 }
 
 .tag-chip:hover {
-  background: var(--color-base-200);
+  background: var(--field-fill-hover);
   color: var(--color-base-content);
 }
 
@@ -1615,9 +1609,12 @@ onBeforeUnmount(() => {
 }
 
 .endpoint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--color-line-soft);
+  border: 0;
   list-style: none;
 }
 
@@ -1627,9 +1624,9 @@ onBeforeUnmount(() => {
   gap: 0.55rem;
   align-items: start;
   width: 100%;
-  padding: 0.5rem 0.4rem;
+  padding: 0.5rem 0.6rem;
   border: 0;
-  border-bottom: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-chip);
   background: transparent;
   text-align: left;
   cursor: pointer;
@@ -1639,16 +1636,15 @@ onBeforeUnmount(() => {
 }
 
 .endpoint:hover {
-  background: color-mix(in oklab, var(--color-base-200) 55%, transparent);
-}
-
-.endpoint:hover .endpoint-body {
-  transform: translateX(2px);
+  background: color-mix(in oklab, var(--surface-sheet) 75%, transparent);
 }
 
 .endpoint.active {
-  background: color-mix(in oklab, var(--color-primary) 10%, transparent);
-  box-shadow: inset 2px 0 0 var(--color-primary);
+  background: color-mix(
+    in oklab,
+    var(--color-primary) 14%,
+    var(--surface-raised)
+  );
 }
 
 .method {
@@ -1728,8 +1724,8 @@ onBeforeUnmount(() => {
   margin-top: 0.5rem;
   padding: 0.4rem;
   border: 0;
-  border-radius: 8px;
-  background: color-mix(in oklab, var(--color-base-200) 65%, transparent);
+  border-radius: var(--radius-chip);
+  background: var(--field-fill);
   color: var(--color-dim);
   font-family: var(--font-sans);
   font-size: 0.75rem;
@@ -1738,7 +1734,7 @@ onBeforeUnmount(() => {
 }
 
 .show-more:hover {
-  background: var(--color-base-200);
+  background: var(--field-fill-hover);
 }
 
 .rail-empty {
@@ -1754,6 +1750,8 @@ onBeforeUnmount(() => {
   min-width: 0;
   min-height: 0;
   height: 100%;
+  border-radius: var(--radius-card);
+  background: var(--surface-sheet);
   overflow: hidden;
 }
 
@@ -1782,8 +1780,8 @@ onBeforeUnmount(() => {
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  border-left: 1px solid var(--color-line-soft);
-  background: color-mix(in oklab, var(--color-base-200) 28%, transparent);
+  border: 0;
+  background: var(--surface-well-soft);
   overflow: hidden;
 }
 
@@ -1794,7 +1792,7 @@ onBeforeUnmount(() => {
   gap: 0.65rem;
   min-height: 48px;
   padding: 0.65rem 1.25rem;
-  border-bottom: 1px solid var(--color-line-soft);
+  border: 0;
   flex-shrink: 0;
 }
 
@@ -1827,8 +1825,8 @@ onBeforeUnmount(() => {
 }
 
 .operation-head {
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid var(--color-line-soft);
+  padding-bottom: 0;
+  border: 0;
   margin-bottom: 1.25rem;
 }
 
@@ -1894,7 +1892,7 @@ onBeforeUnmount(() => {
   margin-top: 1.1rem;
   padding: 1.1rem 1.15rem;
   border-radius: var(--radius-input);
-  background: color-mix(in oklab, var(--color-base-200) 58%, transparent);
+  background: var(--surface-raised);
 }
 
 .panel h3 {
@@ -1949,17 +1947,22 @@ onBeforeUnmount(() => {
 .textarea {
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--color-line-soft);
-  border-radius: 12px;
-  background: var(--color-base-100);
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: var(--field-fill);
   color: var(--color-base-content);
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   line-height: 1.4;
   outline: none;
   transition:
-    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.input:hover,
+.textarea:hover {
+  background: var(--field-fill-hover);
 }
 
 .input {
@@ -1978,8 +1981,8 @@ onBeforeUnmount(() => {
 
 .input:focus,
 .textarea:focus {
-  border-color: var(--color-primary);
-  box-shadow: inset 0 0 0 1px var(--color-primary);
+  background: var(--field-fill-hover);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
 }
 
 .input::placeholder,
@@ -1996,9 +1999,9 @@ onBeforeUnmount(() => {
 .server-value {
   display: block;
   padding: 0.55rem 0.7rem;
-  border: 1px solid var(--color-line-soft);
-  border-radius: 12px;
-  background: var(--color-base-100);
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: var(--field-fill);
   color: var(--color-dim);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -2261,21 +2264,28 @@ onBeforeUnmount(() => {
 
 .response-tabs {
   display: flex;
-  gap: 0.2rem;
-  margin-bottom: 0.5rem;
-  border-bottom: 1px solid var(--color-line-soft);
+  gap: 2px;
+  width: fit-content;
+  margin-bottom: 0.6rem;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: var(--surface-sheet);
 }
 
 .response-tabs button {
-  padding: 0.4rem 0.6rem;
+  padding: 0.4rem 0.7rem;
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-radius: 9px;
   background: transparent;
   color: var(--color-faint);
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .response-tabs button:hover {
@@ -2283,7 +2293,7 @@ onBeforeUnmount(() => {
 }
 
 .response-tabs button.active {
-  border-bottom-color: var(--color-primary);
+  background: var(--field-fill);
   color: var(--color-primary);
 }
 
@@ -2292,9 +2302,9 @@ onBeforeUnmount(() => {
   min-height: 0;
   margin: 0;
   padding: 0.9rem 1rem;
-  border: 1px solid var(--color-line-soft);
-  border-radius: 12px;
-  background: var(--color-base-100);
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--surface-sheet);
   color: var(--color-dim);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -2327,24 +2337,25 @@ onBeforeUnmount(() => {
 .response-headers {
   flex: 1;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   overflow-y: auto;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--color-line-soft);
-  border-radius: 12px;
-  background: var(--color-base-100);
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--surface-sheet);
 }
 
 .header-row {
   display: grid;
   grid-template-columns: 12rem minmax(0, 1fr);
   gap: 0.75rem;
-  padding: 0.35rem 0;
-  border-bottom: 1px solid var(--color-line-soft);
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-well-soft);
   font-size: 0.6875rem;
-}
-
-.header-row:last-child {
-  border-bottom: 0;
 }
 
 .header-key {
@@ -2361,7 +2372,7 @@ onBeforeUnmount(() => {
 .operation-empty {
   padding: 2rem;
   border-radius: var(--radius-card);
-  background: color-mix(in oklab, var(--color-base-200) 55%, transparent);
+  background: var(--surface-well-soft);
 }
 
 .operation-empty h2 {
@@ -2446,8 +2457,9 @@ onBeforeUnmount(() => {
   }
 
   .api-response-pane {
-    border-left: 0;
-    border-top: 1px solid var(--color-line-soft);
+    margin-top: 1rem;
+    border: 0;
+    border-radius: var(--radius-card);
     overflow: visible;
   }
 
@@ -2474,8 +2486,7 @@ onBeforeUnmount(() => {
 
   .api-rail {
     max-height: 440px;
-    border-right: 0;
-    border-bottom: 1px solid var(--color-line-soft);
+    border: 0;
   }
 
   .api-stage {

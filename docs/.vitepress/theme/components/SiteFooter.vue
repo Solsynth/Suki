@@ -222,20 +222,23 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
 <style scoped>
 .site-footer {
   margin-top: auto;
-  border-top: 1px solid var(--color-line-soft);
-  background: color-mix(in oklab, var(--color-base-200) 45%, transparent);
+  padding: 2rem var(--spacing-page) 0;
+  border: 0;
+  background: transparent;
 }
 
 @media (min-width: 960px) {
   .site-footer.has-sidebar {
-    padding-left: var(--vp-sidebar-width);
+    padding-right: var(--spacing-page);
+    padding-left: calc(var(--vp-sidebar-width) + var(--spacing-page));
   }
 }
 
 @media (min-width: 1440px) {
   .site-footer.has-sidebar {
     padding-left: calc(
-      (100% - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width)
+      (100% - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width) +
+        var(--spacing-page)
     );
   }
 }
@@ -244,7 +247,10 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
   width: 100%;
   max-width: 76rem;
   margin-inline: auto;
-  padding: 3rem clamp(1.25rem, 4vw, 2.25rem) 1.5rem;
+  margin-bottom: 1.25rem;
+  padding: 2.75rem clamp(1.25rem, 4vw, 2.25rem) 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--surface-sheet);
 }
 
 .footer-grid {
@@ -320,9 +326,10 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 2.5rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--color-line-soft);
+  margin-top: 2.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-chip);
+  background: var(--surface-well-soft);
 }
 
 .footer-copy {
@@ -341,23 +348,23 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
   display: inline-flex;
   align-items: center;
   height: 26px;
-  padding: 0 0.55rem;
-  border: 1px solid var(--color-line-soft);
+  padding: 0 0.6rem;
+  border: 0;
   border-radius: 9999px;
+  background: var(--field-fill);
   color: var(--color-faint);
   font-size: 0.6875rem;
   font-weight: 600;
   text-decoration: none;
   transition:
     color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
     transform var(--duration-fast) var(--ease-out);
 }
 
 .locale-link:hover {
+  background: var(--field-fill-hover);
   color: var(--color-base-content);
-  border-color: var(--color-line);
 }
 
 .locale-link:active {
@@ -365,8 +372,7 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
 }
 
 .locale-link.is-current {
-  border-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
-  background: color-mix(in oklab, var(--color-primary) 10%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 14%, transparent);
   color: var(--color-primary);
 }
 

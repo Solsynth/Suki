@@ -149,12 +149,24 @@ for `en` and `zh`; update both.
 
 ### Design constraints
 
-The palette is Solsynth amber (`#f98900` dark, `#b85f00` light) as the single
+The palette is Solsynth amber (`#f98900` dark, `#a85400` light) as the single
 signal colour on a near-neutral lavender-gray ramp; state colours appear only
 for state. Body text is Nunito, IBM Plex Mono is only for machine-checkable
-strings and code, Noto Sans SC covers Chinese. Surfaces are tonal plates rather
-than outlined cards. Radii follow `--radius-chip: 12px`,
-`--radius-input: 16px`, `--radius-card: 20px`, `--radius-sheet: 28px`.
+strings and code, Noto Sans SC covers Chinese.
+
+Surfaces are islands, not outlined boxes: depth is made with tone alone. The
+desk is the page ground, the sheet is the reading surface (the doc column, the
+footer, the playground stage), and a well is a recess inside a sheet (code
+blocks, table rows, fields, the outline, the pager). No dividers, hairlines or
+table rules: lists are bars with a 3px gutter, callouts and tables are tonal
+blocks, and a selected row is a tinted block. VitePress's `--vp-c-divider` and
+`--vp-c-border` resolve to `transparent` so stock chrome cannot draw edges;
+new components should use `--surface-ground`, `--surface-sheet`,
+`--surface-well`, `--surface-well-soft`, `--surface-raised`, `--surface-tint`
+and `--field-fill*` rather than the raw `--color-base-*` steps.
+
+Radii follow `--radius-chip: 12px`, `--radius-input: 16px`,
+`--radius-card: 20px`, `--radius-sheet: 28px`.
 Prose keeps a 46rem reading measure; the API playground is the one wide,
 tool-like surface. Theme values are tokens in `styles/tokens.css` (`:root` for
 light, `.dark` for dark), consumed by `base.css` and `chrome.css`.

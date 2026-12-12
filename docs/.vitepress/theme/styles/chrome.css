@@ -1,7 +1,6 @@
 /* ── Navigation ──────────────────────────────────────────────────────────
-   The bar is one floating pill: the same frosted sheet the Solsynth site
-   uses, so the knowledge base reads as part of the family rather than a
-   stock docs theme. */
+   The bar is one floating island: a sheet tone on the desk, cornered and
+   lifted by shadow alone. No outline, no divider under it. */
 #app .VPNav {
   pointer-events: none;
 }
@@ -22,18 +21,17 @@
   height: 56px;
   margin: 8px auto 0;
   padding: 0 0.5rem 0 1rem;
-  border: 1px solid color-mix(in oklab, var(--color-line-soft) 70%, transparent);
+  border: 0;
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--color-base-100) 78%, transparent);
-  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.35);
+  background: color-mix(in oklab, var(--surface-sheet) 82%, transparent);
+  box-shadow: 0 18px 40px -26px rgb(0 0 0 / 0.45);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   pointer-events: auto;
 }
 
 .dark #app .VPNavBar .container {
-  background: color-mix(in oklab, var(--color-base-200) 82%, transparent);
-  border-color: color-mix(in oklab, var(--color-line) 55%, transparent);
+  background: color-mix(in oklab, var(--surface-sheet) 88%, transparent);
 }
 
 #app .VPNavBar .divider {
@@ -66,8 +64,11 @@
 }
 
 @media (min-width: 960px) {
+  /* The bar is the top of the shell, so on a page with a rail it spans the
+     rail and the sheet together rather than floating in the middle. */
   #app .VPNavBar.has-sidebar .container {
-    max-width: 76rem;
+    max-width: none;
+    margin-inline: 0;
     padding: 0 0.5rem 0 1rem;
   }
 
@@ -86,6 +87,14 @@
 
   #app .VPNavBar:not(.home.top) .content-body {
     background: transparent;
+  }
+}
+
+@media (min-width: 1440px) {
+  #app .VPNavBar.has-sidebar .wrapper {
+    padding-inline: calc(
+      (100vw - var(--vp-layout-max-width)) / 2 + var(--spacing-page)
+    );
   }
 }
 
@@ -178,10 +187,10 @@
 #app .VPNavBarMenuGroup .VPMenu,
 #app .VPNavBarExtra .VPMenu {
   padding: 0.4rem;
-  border: 1px solid color-mix(in oklab, var(--color-line-soft) 70%, transparent);
+  border: 0;
   border-radius: var(--radius-card);
-  background: color-mix(in oklab, var(--color-base-200) 96%, transparent);
-  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.35);
+  background: color-mix(in oklab, var(--surface-raised) 96%, transparent);
+  box-shadow: 0 22px 48px -20px rgb(0 0 0 / 0.45);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   transform-origin: top center;
@@ -201,7 +210,7 @@
 
 #app .VPNavBarMenuGroup .VPMenu .VPMenuLink .link:hover,
 #app .VPNavBarExtra .VPMenu .VPMenuLink .link:hover {
-  transform: translateX(3px);
+  background: var(--field-fill);
 }
 
 #app .VPNavBarSearch {
@@ -219,20 +228,18 @@
   height: 34px;
   margin: 0;
   padding: 0 10px 0 11px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--color-base-200) 65%, transparent);
+  background: var(--field-fill);
   color: var(--color-faint);
   transition:
     background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out),
     transform var(--duration-fast) var(--ease-out);
 }
 
 #app .DocSearch-Button:hover {
-  border-color: var(--color-line-soft);
-  background: var(--color-base-200);
+  background: var(--field-fill-hover);
   color: var(--color-dim);
 }
 
@@ -317,10 +324,10 @@
   left: 12px;
   height: auto;
   padding: 0;
-  border: 1px solid color-mix(in oklab, var(--color-line-soft) 70%, transparent);
+  border: 0;
   border-radius: var(--radius-card);
-  background: color-mix(in oklab, var(--color-base-100) 94%, transparent);
-  box-shadow: 0 20px 45px -12px rgb(0 0 0 / 0.4);
+  background: var(--surface-sheet);
+  box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.5);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   overflow-y: auto;
@@ -361,8 +368,8 @@
 #app .VPSidebar {
   padding-top: calc(var(--vp-nav-height) + 4px);
   padding-bottom: 5rem;
-  border-right: 1px solid var(--color-line-soft);
-  background: var(--color-base-100);
+  border: 0;
+  background: var(--surface-ground);
   box-shadow: none;
 }
 
@@ -370,8 +377,16 @@
   display: none;
 }
 
+/* The rail itself is desk-toned, so below 960 the drawer needs only a shadow
+   to sit above the page it covers. */
+@media (max-width: 959px) {
+  #app .VPSidebar {
+    box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.45);
+  }
+}
+
 #app .VPSidebar .nav {
-  padding-inline: 1.25rem;
+  padding-inline: 1.15rem;
 }
 
 #app .VPSidebarItem.level-0 {
@@ -410,22 +425,15 @@
 }
 
 #app .VPSidebarItem .link {
-  margin-inline: -8px;
-  padding-inline: 8px;
-  border-radius: 10px;
-  width: calc(100% + 16px);
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+  margin-inline: -10px;
+  padding: 0.1rem 10px;
+  border-radius: var(--radius-chip);
+  width: calc(100% + 20px);
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 #app .VPSidebarItem .link:hover {
-  background: color-mix(in oklab, var(--color-base-200) 70%, transparent);
-  transform: translateX(2px);
-}
-
-#app .VPSidebarItem .link:active {
-  transform: scale(0.985);
+  background: color-mix(in oklab, var(--surface-sheet) 82%, transparent);
 }
 
 #app .VPSidebarItem .link .text {
@@ -437,7 +445,7 @@
 }
 
 #app .VPSidebarItem.is-active > .item > .link {
-  background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 14%, transparent);
 }
 
 #app .VPSidebarItem.is-active > .item > .link .text {
@@ -467,9 +475,12 @@
 
 /* ── Outline ───────────────────────────────────────────────────────────── */
 
+/* The outline is a well inside the sheet, not a ruled column. */
 #app .VPDocAsideOutline .content {
-  border-left: 1px solid var(--color-line-soft);
-  padding-left: 1rem;
+  border: 0;
+  border-radius: var(--radius-input);
+  padding: 0.9rem 0.85rem 0.9rem 1.1rem;
+  background: var(--surface-well-soft);
 }
 
 #app .VPDocAsideOutline .outline-title {
@@ -503,8 +514,10 @@
 }
 
 #app .VPDocAsideOutline .outline-marker {
+  left: 4px;
   height: 16px;
   margin-top: -1px;
+  border-radius: 2px;
   background: var(--color-primary);
   transition:
     top 220ms var(--ease-out),
@@ -515,10 +528,22 @@
   padding-left: 12px;
 }
 
-/* ── Content measure ───────────────────────────────────────────────────── */
+/* ── Content measure ─────────────────────────────────────────────────────
+   The page is a sheet laid on the desk: rounded, tonal, inset by a gutter.
+   Nothing is drawn around it. */
 
 #app .VPDoc {
-  padding-top: calc(var(--vp-nav-height) + 8px);
+  width: auto;
+  margin: 0 var(--spacing-page) 1.25rem;
+  padding-top: 1.5rem;
+  border-radius: var(--radius-card);
+  background: var(--surface-sheet);
+}
+
+@media (min-width: 960px) {
+  #app .VPDoc {
+    padding-top: 2.75rem;
+  }
 }
 
 #app .VPDoc.has-aside .content-container {
@@ -529,12 +554,14 @@
   max-width: 52rem;
 }
 
-#app .VPDoc .content {
+/* Scoped to the reading column: the outline has its own `.content`, and a
+   broad descendant selector here would repaint its padding. */
+#app .VPDoc > .container > .content {
   padding-bottom: 7rem;
 }
 
 @media (min-width: 1280px) {
-  #app .VPDoc .content {
+  #app .VPDoc > .container > .content {
     padding-inline: 2.5rem;
   }
 }
@@ -547,7 +574,6 @@
 
 #app .VPDocFooter .edit-info {
   padding-bottom: 1rem;
-  border-top: 1px solid var(--color-line-soft);
 }
 
 #app .VPDocFooter .last-updated {
@@ -563,26 +589,26 @@
 }
 
 #app .VPDocFooter .pager-link {
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-card);
-  background: var(--color-base-200);
+  background: var(--surface-well-soft);
   padding: 1rem 1.15rem;
   transition:
     background-color var(--duration-base) var(--ease-out),
-    border-color var(--duration-base) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out);
+    box-shadow var(--duration-base) var(--ease-out);
 }
 
 #app .VPDocFooter .pager-link:hover {
-  border-color: color-mix(in oklab, var(--color-primary) 24%, transparent);
-  background: var(--color-base-300);
-  box-shadow: 0 12px 26px -20px rgb(0 0 0 / 0.35);
-  transform: translateY(-2px);
+  background: color-mix(
+    in oklab,
+    var(--color-primary) 10%,
+    var(--surface-well)
+  );
+  box-shadow: 0 14px 30px -24px rgb(0 0 0 / 0.4);
 }
 
 #app .VPDocFooter .pager-link:active {
-  transform: translateY(0) scale(0.988);
+  transform: scale(0.99);
 }
 
 #app .VPDocFooter .prev-next:has(.pager-link.next):not(:has(.pager-link.prev)) {
@@ -631,8 +657,8 @@
 /* ── Local nav (mobile) ────────────────────────────────────────────────── */
 
 #app .VPLocalNav {
-  border-bottom: 1px solid var(--color-line-soft);
-  background: color-mix(in oklab, var(--color-base-100) 90%, transparent);
+  border: 0;
+  background: color-mix(in oklab, var(--surface-ground) 92%, transparent);
   backdrop-filter: blur(14px);
 }
 
@@ -680,25 +706,26 @@ body .VPLocalSearchBox .backdrop {
 }
 
 body .VPLocalSearchBox .shell {
-  border: 1px solid var(--color-line-soft);
+  border: 0;
   border-radius: var(--radius-card);
-  background: var(--color-base-100);
-  box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.65);
+  background: var(--surface-sheet);
+  box-shadow: 0 34px 90px -44px rgb(0 0 0 / 0.7);
   animation: modal-pop 200ms var(--ease-out) both;
 }
 
 body .VPLocalSearchBox .search-bar {
-  border: 1px solid var(--color-line);
+  border: 0;
   border-radius: var(--radius-input);
   background: var(--field-fill);
+  box-shadow: inset 0 0 0 1px transparent;
   transition:
-    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out);
 }
 
 body .VPLocalSearchBox .search-bar:focus-within {
-  border-color: var(--color-primary);
-  box-shadow: inset 0 0 0 1px var(--color-primary);
+  background: var(--field-fill-hover);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
 }
 
 body .VPLocalSearchBox .search-input {
@@ -708,35 +735,69 @@ body .VPLocalSearchBox .search-input {
 
 body .VPLocalSearchBox .result {
   border: 0;
-  border-radius: 10px;
-  background: color-mix(in oklab, var(--color-base-200) 55%, transparent);
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+  border-radius: var(--radius-chip);
+  background: var(--surface-well-soft);
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 body .VPLocalSearchBox .result.selected {
   border: 0;
-  background: color-mix(in oklab, var(--color-primary) 12%, transparent);
-  transform: translateX(3px);
+  background: color-mix(
+    in oklab,
+    var(--color-primary) 13%,
+    var(--surface-well)
+  );
 }
 
 /* ── Not found ─────────────────────────────────────────────────────────── */
 
-#app .VPNotFound .title {
-  color: var(--color-primary);
-  font-family: var(--font-sans);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+/* The 404 is a page of its own (it never goes through VPDoc), so it gets the
+   sheet directly. */
+#app .VPContent > .NotFound {
+  margin: 0 var(--spacing-page) 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--surface-sheet);
 }
 
-#app .VPNotFound .quote {
-  color: var(--color-dim);
+#app .NotFound .divider {
+  display: none;
 }
 
-#app .VPNotFound .link {
+#app .NotFound .link {
+  border: 0;
+  border-radius: 9999px;
+  padding: 0.55rem 1.1rem;
+  background: color-mix(in oklab, var(--color-primary) 14%, transparent);
   color: var(--color-primary);
   font-weight: 700;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+#app .NotFound .link:hover {
+  background: color-mix(in oklab, var(--color-primary) 22%, transparent);
+  color: var(--color-primary);
+}
+
+#app .NotFound .code {
+  color: var(--color-primary);
+  font-size: 4.5rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+#app .NotFound .title {
+  color: var(--color-base-content);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+#app .NotFound .quote {
+  color: var(--color-dim);
 }
 
 /* ── API playground page ───────────────────────────────────────────────── */
@@ -809,7 +870,7 @@ body .VPLocalSearchBox .result.selected {
   }
 
   #app .VPDoc {
-    padding-top: calc(var(--vp-nav-height) + 4px);
+    padding-top: 1.25rem;
   }
 
   #app .VPSidebar {

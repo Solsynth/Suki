@@ -489,8 +489,7 @@ const secondaryLink = computed(() =>
     opacity 420ms var(--ease-out) var(--stagger, 0ms),
     transform 420ms var(--ease-out) var(--stagger, 0ms),
     background-color var(--duration-base) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out),
-    border-color var(--duration-base) var(--ease-out);
+    box-shadow var(--duration-base) var(--ease-out);
 }
 
 .button {
@@ -548,41 +547,28 @@ const secondaryLink = computed(() =>
 }
 
 .hero-index {
-  border-top: 1px solid var(--color-line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .index-row {
-  position: relative;
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr) auto;
   gap: 0.8rem;
   align-items: center;
-  padding: 0.85rem 0.5rem;
-  border-bottom: 1px solid var(--color-line-soft);
+  padding: 0.75rem 0.75rem;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--surface-raised) 80%, transparent);
   color: inherit;
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-out);
-}
-
-.index-row::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 2px;
-  height: 0;
-  border-radius: 2px;
-  background: var(--color-primary);
-  transform: translateY(-50%);
-  transition: height var(--duration-base) var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
 }
 
 .index-row:hover {
-  background: color-mix(in oklab, var(--color-base-200) 60%, transparent);
-}
-
-.index-row:hover::before {
-  height: 62%;
+  background: var(--surface-raised-hover);
 }
 
 .index-row:active {
@@ -595,7 +581,7 @@ const secondaryLink = computed(() =>
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: var(--color-base-200);
+  background: var(--field-fill);
   color: var(--color-primary);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -655,7 +641,6 @@ const secondaryLink = computed(() =>
 
 .home-section {
   padding-top: clamp(2rem, 5vw, 3.5rem);
-  border-top: 1px solid var(--color-line-soft);
 }
 
 .section-head {
@@ -703,23 +688,21 @@ const secondaryLink = computed(() =>
   gap: 0.4rem;
   min-height: 11.5rem;
   padding: 1.25rem;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-card);
-  background: color-mix(in oklab, var(--color-base-200) 65%, transparent);
+  background: var(--surface-raised);
   color: inherit;
   text-decoration: none;
   transition:
     background-color var(--duration-base) var(--ease-out),
-    border-color var(--duration-base) var(--ease-out),
     box-shadow var(--duration-base) var(--ease-out),
     transform var(--duration-base) var(--ease-out);
 }
 
 .path-card:hover {
-  border-color: color-mix(in oklab, var(--color-primary) 22%, transparent);
-  background: var(--color-base-200);
-  box-shadow: 0 14px 30px -22px rgb(0 0 0 / 0.35);
-  transform: translateY(-4px);
+  background: var(--surface-raised-hover);
+  box-shadow: 0 16px 32px -26px rgb(0 0 0 / 0.45);
+  transform: translateY(-2px);
 }
 
 .path-card:active {
@@ -779,6 +762,7 @@ const secondaryLink = computed(() =>
 .reference-links {
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
 .reference-link {
@@ -786,20 +770,16 @@ const secondaryLink = computed(() =>
   grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
   gap: 1rem;
   align-items: baseline;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid
-    color-mix(in oklab, var(--color-line) 55%, transparent);
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-chip);
+  background: color-mix(in oklab, var(--surface-sheet) 58%, transparent);
   color: inherit;
   text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
-.reference-link:first-child {
-  padding-top: 0;
-}
-
-.reference-link:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
+.reference-link:hover {
+  background: var(--surface-sheet);
 }
 
 .reference-title {
