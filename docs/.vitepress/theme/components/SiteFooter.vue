@@ -236,7 +236,7 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
   .site-footer.has-sidebar .footer-shell {
     max-width: none;
     margin-inline: 0;
-    border-radius: var(--radius-card) 0 0 var(--radius-card);
+    border-radius: var(--radius-card) 0 0 0;
   }
 }
 
@@ -253,9 +253,8 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
   width: 100%;
   max-width: 76rem;
   margin-inline: auto;
-  margin-bottom: 1.25rem;
   padding: 2.75rem clamp(1.25rem, 4vw, 2.25rem) 1.25rem;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
   background: var(--surface-sheet);
 }
 

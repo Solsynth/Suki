@@ -37,6 +37,50 @@
   background: var(--surface-ground);
 }
 
+/* Once the bar is fixed it overlaps the sheet, so it stops being an opaque
+   band: a blurred, ground-toned film fades out below it and the reading
+   surface dissolves into the bar instead of being cut by a hard seam. */
+@media (min-width: 960px) {
+  #app .VPNavBar {
+    background: transparent;
+  }
+
+  #app .VPNavBar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -30px;
+    background: linear-gradient(
+      to bottom,
+      var(--surface-ground) 0%,
+      color-mix(in oklab, var(--surface-ground) 84%, transparent) 58%,
+      transparent 100%
+    );
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 56%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  /* At the top of the page nothing is under the bar, so the film only
+     appears once the sheet starts sliding beneath it. */
+  #app .VPNavBar:not(.top)::before {
+    opacity: 1;
+  }
+
+  #app .VPNavBar .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 #app .VPNavBar .title {
   position: static;
   display: flex;
