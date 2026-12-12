@@ -233,7 +233,13 @@ const PRODUCT_ORDER: Record<string, string[]> = {
   ],
   goatcraft: ["index", "getting-started", "auth", "culture"],
   maidkit: ["index", "maidcafe"],
-  standards: ["index", "programming", "typography", "media-production"],
+  standards: [
+    "index",
+    "island-ui",
+    "programming",
+    "typography",
+    "media-production",
+  ],
   groovybox: ["index", "architecture", "plugins"],
 };
 
