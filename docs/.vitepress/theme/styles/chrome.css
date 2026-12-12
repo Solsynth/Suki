@@ -1,13 +1,15 @@
 /* ── Navigation ──────────────────────────────────────────────────────────
-   The bar is one floating island: a sheet tone on the desk, cornered and
-   lifted by shadow alone. No outline, no divider under it. */
+   The bar is not a card. It lies on the same desk as the rail, so the top
+   of the shell is one uninterrupted surface and only the reading sheet
+   floats. */
 #app .VPNav {
   pointer-events: none;
 }
 
 #app .VPNavBar {
   height: var(--vp-nav-height);
-  background: transparent;
+  border: 0;
+  background: var(--surface-ground);
 }
 
 #app .VPNavBar .wrapper {
@@ -22,25 +24,17 @@
   margin: 8px auto 0;
   padding: 0 0.5rem 0 1rem;
   border: 0;
-  border-radius: 9999px;
-  background: color-mix(in oklab, var(--surface-sheet) 82%, transparent);
-  box-shadow: 0 18px 40px -26px rgb(0 0 0 / 0.45);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 0;
+  background: transparent;
   pointer-events: auto;
-}
-
-.dark #app .VPNavBar .container {
-  background: color-mix(in oklab, var(--surface-sheet) 88%, transparent);
 }
 
 #app .VPNavBar .divider {
   display: none;
 }
 
-#app .VPNavBar:not(.home),
 #app .VPNavBar.screen-open {
-  background: transparent;
+  background: var(--surface-ground);
 }
 
 #app .VPNavBar .title {
@@ -64,12 +58,18 @@
 }
 
 @media (min-width: 960px) {
-  /* The bar is the top of the shell, so on a page with a rail it spans the
-     rail and the sheet together rather than floating in the middle. */
+  /* The lockup lines up with the rail's first word, so the desk reads as one
+     surface across the bar and the sidebar. */
+  #app .VPNavBar.has-sidebar .wrapper {
+    padding-left: calc(
+      max(32px, (100vw - (var(--vp-layout-max-width) - 64px)) / 2) + 1.15rem
+    );
+  }
+
   #app .VPNavBar.has-sidebar .container {
     max-width: none;
     margin-inline: 0;
-    padding: 0 0.5rem 0 1rem;
+    padding: 0 0.5rem 0 0;
   }
 
   #app .VPNavBar.has-sidebar .title {
@@ -87,14 +87,6 @@
 
   #app .VPNavBar:not(.home.top) .content-body {
     background: transparent;
-  }
-}
-
-@media (min-width: 1440px) {
-  #app .VPNavBar.has-sidebar .wrapper {
-    padding-inline: calc(
-      (100vw - var(--vp-layout-max-width)) / 2 + var(--spacing-page)
-    );
   }
 }
 
@@ -542,7 +534,9 @@
 
 @media (min-width: 960px) {
   #app .VPDoc {
+    margin-right: 0;
     padding-top: 2.75rem;
+    border-radius: var(--radius-card) 0 0 var(--radius-card);
   }
 }
 
@@ -812,6 +806,14 @@ body .VPLocalSearchBox .result.selected {
   padding-top: 0;
   padding-left: 0;
   padding-right: 0;
+}
+
+/* The rail is on the left only, so the right side of the sheet runs to the
+   edge of the screen instead of stopping at a matching gutter. */
+@media (min-width: 960px) {
+  #app .VPContent.has-sidebar {
+    padding-right: 0;
+  }
 }
 
 @media (min-width: 768px) {

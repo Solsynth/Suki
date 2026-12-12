@@ -155,9 +155,12 @@ for state. Body text is Nunito, IBM Plex Mono is only for machine-checkable
 strings and code, Noto Sans SC covers Chinese.
 
 Surfaces are islands, not outlined boxes: depth is made with tone alone. The
-desk is the page ground, the sheet is the reading surface (the doc column, the
+desk is the page ground, the app bar and the sidebar sit directly on it (the
+bar is not a card), the sheet is the reading surface (the doc column, the
 footer, the playground stage), and a well is a recess inside a sheet (code
-blocks, table rows, fields, the outline, the pager). No dividers, hairlines or
+blocks, table rows, fields, the outline, the pager). On pages with a rail the
+sheet and the footer bleed to the right edge of the screen and square off
+that side; only the rail gutter and the left corners show the desk. No dividers, hairlines or
 table rules: lists are bars with a 3px gutter, callouts and tables are tonal
 blocks, and a selected row is a tinted block. VitePress's `--vp-c-divider` and
 `--vp-c-border` resolve to `transparent` so stock chrome cannot draw edges;

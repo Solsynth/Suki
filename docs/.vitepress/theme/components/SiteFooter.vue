@@ -229,8 +229,14 @@ const otherLocaleLink = computed(() => localeLinkFor(otherLocale.value));
 
 @media (min-width: 960px) {
   .site-footer.has-sidebar {
-    padding-right: var(--spacing-page);
+    padding-right: 0;
     padding-left: calc(var(--vp-sidebar-width) + var(--spacing-page));
+  }
+
+  .site-footer.has-sidebar .footer-shell {
+    max-width: none;
+    margin-inline: 0;
+    border-radius: var(--radius-card) 0 0 var(--radius-card);
   }
 }
 
