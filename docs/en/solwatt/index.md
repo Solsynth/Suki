@@ -104,3 +104,5 @@ Express is reached directly at its distribution host (`https://dx.solsynth.dev/a
 - [Postal](postal.md) — mail service (ElecPostal)
 - [Persona](persona.md) — agent runtime and AI API
 - [Express](express.md) — app distribution and marketplace
+
+The endpoints from all six services are also indexed in the [API Playground](../solar-network/apis/playground.md) with generated request and response schemas.

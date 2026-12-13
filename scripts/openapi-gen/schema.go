@@ -104,6 +104,19 @@ func (b *schemaBuilder) responseSchemaBody(pkg *packages.Package, body *ast.Bloc
 			return
 		}
 		name := sel.Sel.Name
+		if name == "List" && len(call.Args) >= 2 {
+			if best > 200 {
+				for _, arg := range call.Args[1:] {
+					t := pkg.TypesInfo.TypeOf(arg)
+					if t == nil || isContextType(t) || !isListType(t) {
+						continue
+					}
+					best, bestType = 200, t
+					return
+				}
+			}
+			return
+		}
 		if (name == "OK" || name == "Created") && len(call.Args) >= 2 {
 			if best > 200 {
 				if t := pkg.TypesInfo.TypeOf(call.Args[1]); t != nil {
@@ -231,6 +244,14 @@ func statusCode(pkg *packages.Package, e ast.Expr) int {
 func isContextType(t types.Type) bool {
 	s := t.String()
 	return strings.Contains(s, "gin.Context") || s == "context.Context"
+}
+
+func isListType(t types.Type) bool {
+	switch t.Underlying().(type) {
+	case *types.Slice, *types.Array:
+		return true
+	}
+	return false
 }
 
 func (b *schemaBuilder) refFor(t types.Type) string {

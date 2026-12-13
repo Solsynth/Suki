@@ -34,6 +34,21 @@ The service then receives the request as `/api/<path>`. See [Routing and Gateway
 | **DysonFS** | File uploads, storage pools, quota, WebDAV, WOPI, S3 gateway | [DysonFS API](filesystem.md) |
 | **Blade** | Gateway, service discovery, websocket gateway, L4 relays | [Blade API](blade.md) |
 
+## LightBeam services
+
+The same playground also indexes **LightBeam**, the backend fleet behind SolWatt and the distribution and mail products. Those services register with Blade under their own prefixes:
+
+| Service | What it handles | Gateway prefix |
+|---------|-----------------|----------------|
+| **Valve** | Workspaces, members, roles, plans and quotas | `/valve` |
+| **Ideask** | Folders, pages, collections, tasks and comments | `/ideask` |
+| **Flywheel** | End-to-end encrypted blob revisions and audit | `/flywheel` |
+| **Persona** | Agent definitions, conversations, runs and AI billing | `/persona` |
+| **Express** | Marketplace products, releases, artifacts and developer portal | `/express` |
+| **ElecPostal** | Mailboxes, messages, JMAP and mail settings | `/postal` |
+
+See [SolWatt](../../solwatt/index.md) for the product-level guides to these services.
+
 ## Machine-readable manifests
 
 Some contracts are published as manifests instead of prose, and can be fetched directly:
@@ -49,7 +64,7 @@ Some contracts are published as manifests instead of prose, and can be fetched d
 
 ## Interactive playground
 
-The full spec is generated from the LightHouse route registrations and embedded in the [API Playground](playground.md). It includes request and response schemas resolved from the Go types, the shared error schema and the error-code registry.
+The full spec is generated from the LightHouse and LightBeam route registrations and embedded in the [API Playground](playground.md). It includes request and response schemas resolved from the Go types, the shared error schema and the error-code registry.
 
 - [API Playground](playground.md) — try requests from the browser
 - [OpenAPI JSON](/openapi.json) — download the machine-readable document

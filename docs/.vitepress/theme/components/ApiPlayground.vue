@@ -208,6 +208,12 @@ const serviceLabels = computed<Record<string, string>>(() =>
         Metoer: "通知",
         DysonFS: "文件服务",
         Blade: "网关",
+        Valve: "工作区",
+        Ideask: "看板",
+        Flywheel: "云同步",
+        Persona: "AI 智能体",
+        Express: "分发",
+        ElecPostal: "邮件",
       }
     : {
         Stargate: "Accounts",
@@ -217,8 +223,30 @@ const serviceLabels = computed<Record<string, string>>(() =>
         Metoer: "Notifications",
         DysonFS: "File Service",
         Blade: "Gateway",
+        Valve: "Workspaces",
+        Ideask: "Boards",
+        Flywheel: "Cloud Sync",
+        Persona: "AI",
+        Express: "Distribution",
+        ElecPostal: "Mail",
       },
 );
+
+const SERVICE_ORDER = [
+  "Stargate",
+  "Sphere",
+  "Messager",
+  "Pulsar",
+  "Metoer",
+  "DysonFS",
+  "Blade",
+  "Valve",
+  "Ideask",
+  "Flywheel",
+  "Persona",
+  "Express",
+  "ElecPostal",
+];
 
 function serviceLabel(tag: string): string {
   return serviceLabels.value[tag] ?? tag;
@@ -300,7 +328,11 @@ const tags = computed(() => {
   const present = [
     ...new Set(operations.value.flatMap((operation) => operation.tags)),
   ];
+  const rank = new Map(SERVICE_ORDER.map((name, index) => [name, index]));
   return present.sort((a, b) => {
+    const rankA = rank.get(a) ?? Number.MAX_SAFE_INTEGER;
+    const rankB = rank.get(b) ?? Number.MAX_SAFE_INTEGER;
+    if (rankA !== rankB) return rankA - rankB;
     const indexA = declared.indexOf(a);
     const indexB = declared.indexOf(b);
     if (indexA !== -1 || indexB !== -1) {

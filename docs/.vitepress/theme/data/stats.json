@@ -1,9 +1,9 @@
 {
-  "operations": 1052,
-  "services": 7,
-  "paths": 861,
+  "operations": 1455,
+  "services": 13,
+  "paths": 1163,
   "pages": 168,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "sections": {
     "solar-network": 62,
     "solwatt": 7,

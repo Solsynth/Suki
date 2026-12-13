@@ -1,7 +1,7 @@
 ---
 layout: page
 title: API Playground
-description: Interactive OpenAPI playground for the Solar Network API
+description: Interactive OpenAPI playground for the Solar Network and LightBeam APIs
 navbar: false
 sidebar: false
 footer: false

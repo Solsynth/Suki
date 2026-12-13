@@ -34,6 +34,21 @@ https://api.solian.app/<服务名>/<路径>
 | **DysonFS** | 文件上传、存储池、配额、WebDAV、WOPI、S3 网关 | [DysonFS API](filesystem.md) |
 | **Blade** | 网关、服务发现、WebSocket 网关、L4 中继 | [Blade API](blade.md) |
 
+## LightBeam 服务
+
+同一个调试台也索引 **LightBeam**——SolWatt 以及分发与邮件产品背后的后端服务组。这些服务通过 Blade 以各自的前缀注册：
+
+| 服务 | 负责内容 | 网关前缀 |
+|------|----------|----------|
+| **Valve** | 工作区、成员、角色、套餐与配额 | `/valve` |
+| **Ideask** | 文件夹、页面、合集、任务与评论 | `/ideask` |
+| **Flywheel** | 端到端加密的 Blob 修订与审计 | `/flywheel` |
+| **Persona** | 智能体定义、会话、运行与 AI 计费 | `/persona` |
+| **Express** | 市场产品、发布、制品与开发者门户 | `/express` |
+| **ElecPostal** | 邮箱、邮件、JMAP 与邮件设置 | `/postal` |
+
+这些服务的产品级指南见 [SolWatt](../../solwatt/index.md)。
+
 ## 机器可读清单
 
 部分契约以清单形式发布，可以直接获取：
@@ -49,7 +64,7 @@ https://api.solian.app/<服务名>/<路径>
 
 ## 交互式调试台
 
-完整文档由 LightHouse 的路由注册生成，并嵌入 [API 调试台](playground.md)。其中包含根据 Go 类型解析的请求/响应 schema、共享的错误 schema 以及错误码注册表。
+完整文档由 LightHouse 与 LightBeam 的路由注册生成，并嵌入 [API 调试台](playground.md)。其中包含根据 Go 类型解析的请求/响应 schema、共享的错误 schema 以及错误码注册表。
 
 - [API 调试台](playground.md) —— 在浏览器中直接发起请求
 - [OpenAPI JSON](/openapi.json) —— 下载机器可读文档

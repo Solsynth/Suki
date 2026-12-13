@@ -44,6 +44,12 @@ var servicePrefix = map[string]string{
 	"filesystem": "/drive",
 	"metoer":     "/ring",
 	"blade":      "",
+	"valve":      "/valve",
+	"ideask":     "/ideask",
+	"flywheel":   "/flywheel",
+	"persona":    "/persona",
+	"express":    "/express",
+	"elecpostal": "/postal",
 }
 
 var serviceTitle = map[string]string{
@@ -54,6 +60,12 @@ var serviceTitle = map[string]string{
 	"filesystem": "DysonFS",
 	"metoer":     "Metoer",
 	"blade":      "Blade",
+	"valve":      "Valve",
+	"ideask":     "Ideask",
+	"flywheel":   "Flywheel",
+	"persona":    "Persona",
+	"express":    "Express",
+	"elecpostal": "ElecPostal",
 }
 
 var serviceDesc = map[string]string{
@@ -64,6 +76,23 @@ var serviceDesc = map[string]string{
 	"filesystem": "Files, uploads, storage pools, quota, WebDAV and S3",
 	"metoer":     "Notifications and push delivery",
 	"blade":      "Gateway, service discovery and websocket",
+	"valve":      "Workspaces, members, roles, plans and quotas",
+	"ideask":     "Folders, pages, collections, tasks and comments",
+	"flywheel":   "End-to-end encrypted blob revisions, retention and audit",
+	"persona":    "Agent definitions, conversations, runs and AI billing",
+	"express":    "Marketplace products, channels, releases, artifacts and developer portal",
+	"elecpostal": "Mailboxes, messages, JMAP and mail settings",
+}
+
+// lightbeamServices are hosted by the LightBeam monorepo instead of LightHouse.
+// Their gateway prefix is the service name that Blade discovers.
+var lightbeamServices = map[string]bool{
+	"valve":      true,
+	"ideask":     true,
+	"flywheel":   true,
+	"persona":    true,
+	"express":    true,
+	"elecpostal": true,
 }
 
 var httpMethods = map[string]bool{
@@ -72,17 +101,20 @@ var httpMethods = map[string]bool{
 
 func main() {
 	lighthouse := flag.String("lighthouse", "../LightHouse", "path to LightHouse checkout")
+	lightbeam := flag.String("lightbeam", "../LightBeam", "path to LightBeam checkout")
 	out := flag.String("out", "openapi.json", "output spec")
-	servicesFlag := flag.String("services", "stargate,sphere,messager,pulsar,filesystem,metoer,blade", "comma-separated services")
+	servicesFlag := flag.String("services", "stargate,sphere,messager,pulsar,filesystem,metoer,blade", "comma-separated LightHouse services")
+	lightbeamServicesFlag := flag.String("lightbeam-services", "valve,ideask,flywheel,persona,express,elecpostal", "comma-separated LightBeam services")
 	flag.Parse()
 
 	services := strings.Split(*servicesFlag, ",")
+	lightbeamList := strings.Split(*lightbeamServicesFlag, ",")
 	s := &spec{
 		OpenAPI: "3.0.3",
 		Info: map[string]any{
 			"title":   "Solar Network API",
-			"version": "0.2.0",
-			"description": "Generated from the LightHouse route registrations with request/response schemas " +
+			"version": "0.3.0",
+			"description": "Generated from the LightHouse and LightBeam route registrations with request/response schemas " +
 				"resolved from Go types. Paths are public gateway paths: /<service>/<path> is forwarded " +
 				"to the service as /api/<path>. Schemas describe the JSON shape; some endpoints return " +
 				"hand-built maps and fall back to a generic object.",
@@ -106,11 +138,31 @@ func main() {
 			fmt.Fprintf(os.Stderr, "skip %s: %v\n", svc, err)
 			continue
 		}
-		routes, err := loadService(dir, svc, b)
+		routes, err := loadService(dir, svc, svc == "filesystem", b)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "load %s: %v\n", svc, err)
 			continue
 		}
+		fmt.Fprintf(os.Stderr, "%s: %d routes\n", svc, len(routes))
+		allRoutes = append(allRoutes, routes...)
+	}
+	for _, svc := range lightbeamList {
+		svc = strings.TrimSpace(svc)
+		if svc == "" {
+			continue
+		}
+		dir := filepath.Join(*lightbeam, "internal", svc)
+		if st, err := os.Stat(dir); err != nil || !st.IsDir() {
+			fmt.Fprintf(os.Stderr, "skip %s: %v\n", svc, err)
+			continue
+		}
+		child := svc == "express" || svc == "elecpostal"
+		routes, err := loadService(dir, svc, child, b)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "load %s: %v\n", svc, err)
+			continue
+		}
+		routes = filterLightbeamRoutes(routes)
 		fmt.Fprintf(os.Stderr, "%s: %d routes\n", svc, len(routes))
 		allRoutes = append(allRoutes, routes...)
 	}
@@ -145,19 +197,19 @@ func main() {
 	sort.Slice(tags, func(i, j int) bool { return tags[i]["name"] < tags[j]["name"] })
 	s.Tags = tags
 
+	s.Components["schemas"].(map[string]any)["Error"] = map[string]any{
+		"type":     "object",
+		"required": []string{"code", "error"},
+		"properties": map[string]any{
+			"code":  map[string]any{"type": "string", "example": "VALIDATION_ERROR"},
+			"error": map[string]any{"type": "string", "example": "validation failed"},
+			"meta":  map[string]any{"type": "object", "additionalProperties": true},
+		},
+	}
 	codes, err := parseErrorCodes(filepath.Join(*lighthouse, "internal", "stargate", "httpserver", "wellknownctl", "errorcodes.go"))
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "error codes: %v\n", err)
 	} else {
-		s.Components["schemas"].(map[string]any)["Error"] = map[string]any{
-			"type":     "object",
-			"required": []string{"code", "error"},
-			"properties": map[string]any{
-				"code":  map[string]any{"type": "string", "example": "VALIDATION_ERROR"},
-				"error": map[string]any{"type": "string", "example": "validation failed"},
-				"meta":  map[string]any{"type": "object", "additionalProperties": true},
-			},
-		}
 		s.XError = codes
 	}
 
@@ -178,14 +230,14 @@ func main() {
 		*out, len(s.Paths), len(b.usedSchemas()), len(codes))
 }
 
-func loadService(dir, svc string, b *schemaBuilder) ([]route, error) {
+func loadService(dir, svc string, offWorkspace bool, b *schemaBuilder) ([]route, error) {
 	cfg := &packages.Config{
 		Mode: packages.NeedName | packages.NeedFiles | packages.NeedCompiledGoFiles |
 			packages.NeedSyntax | packages.NeedTypes | packages.NeedTypesInfo | packages.NeedDeps | packages.NeedImports,
 		Dir:   dir,
 		Tests: false,
 	}
-	if svc == "filesystem" {
+	if offWorkspace {
 		cfg.Env = append(os.Environ(), "GOWORK=off")
 	}
 	pkgs, err := packages.Load(cfg, "./...")
@@ -325,27 +377,156 @@ func joinPath(base, p string) string {
 
 func handlerOf(pkg *packages.Package, call *ast.CallExpr) (*types.Func, *ast.FuncLit, string) {
 	for i := len(call.Args) - 1; i >= 0; i-- {
-		switch a := call.Args[i].(type) {
-		case *ast.FuncLit:
-			return nil, a, ""
-		case *ast.Ident:
-			if obj, ok := pkg.TypesInfo.Uses[a].(*types.Func); ok {
-				return obj, nil, obj.Name()
+		if handler, flit, name := handlerFromExpr(pkg, call.Args[i], 0); handler != nil || flit != nil {
+			return handler, flit, name
+		}
+	}
+	return nil, nil, ""
+}
+
+func handlerFromExpr(pkg *packages.Package, expr ast.Expr, depth int) (*types.Func, *ast.FuncLit, string) {
+	if depth > 4 {
+		return nil, nil, ""
+	}
+	switch a := expr.(type) {
+	case *ast.FuncLit:
+		return nil, a, ""
+	case *ast.Ident:
+		if obj, ok := pkg.TypesInfo.Uses[a].(*types.Func); ok {
+			if flit := factoryHandler(pkg, obj, 0); flit != nil {
+				return nil, flit, obj.Name()
 			}
-		case *ast.SelectorExpr:
-			if obj, ok := pkg.TypesInfo.Uses[a.Sel].(*types.Func); ok {
-				return obj, nil, obj.Name()
+			return obj, nil, obj.Name()
+		}
+	case *ast.SelectorExpr:
+		if obj, ok := pkg.TypesInfo.Uses[a.Sel].(*types.Func); ok {
+			if flit := factoryHandler(pkg, obj, 0); flit != nil {
+				return nil, flit, obj.Name()
+			}
+			return obj, nil, obj.Name()
+		}
+	case *ast.CallExpr:
+		if fn, ok := calleeFunc(pkg, a.Fun); ok {
+			if flit := factoryHandler(pkg, fn, 0); flit != nil {
+				return nil, flit, fn.Name()
+			}
+		}
+		// A middleware wrapper such as `authed(permission, handler)...` keeps
+		// the real handler in its arguments.
+		for i := len(a.Args) - 1; i >= 0; i-- {
+			if handler, flit, name := handlerFromExpr(pkg, a.Args[i], depth+1); handler != nil || flit != nil {
+				return handler, flit, name
 			}
 		}
 	}
 	return nil, nil, ""
 }
 
+var funcDecls = map[*types.Func]*ast.FuncDecl{}
+
+func funcDecl(pkg *packages.Package, fn *types.Func) *ast.FuncDecl {
+	if decl, ok := funcDecls[fn]; ok {
+		return decl
+	}
+	var found *ast.FuncDecl
+	for _, file := range pkg.Syntax {
+		for _, decl := range file.Decls {
+			fd, ok := decl.(*ast.FuncDecl)
+			if !ok || fd.Name == nil {
+				continue
+			}
+			if pkg.TypesInfo.Defs[fd.Name] == fn {
+				found = fd
+				break
+			}
+		}
+		if found != nil {
+			break
+		}
+	}
+	funcDecls[fn] = found
+	return found
+}
+
+// factoryHandler resolves `listThings(deps)` style route arguments to the
+// gin.HandlerFunc closure the factory returns.
+func factoryHandler(pkg *packages.Package, fn *types.Func, depth int) *ast.FuncLit {
+	if fn == nil || depth > 4 {
+		return nil
+	}
+	decl := funcDecl(pkg, fn)
+	if decl == nil || decl.Body == nil {
+		return nil
+	}
+	var found *ast.FuncLit
+	ast.Inspect(decl.Body, func(n ast.Node) bool {
+		if found != nil {
+			return false
+		}
+		ret, ok := n.(*ast.ReturnStmt)
+		if !ok || len(ret.Results) != 1 {
+			return true
+		}
+		switch result := ret.Results[0].(type) {
+		case *ast.FuncLit:
+			found = result
+		case *ast.CallExpr:
+			if callee, ok := calleeFunc(pkg, result.Fun); ok {
+				found = factoryHandler(pkg, callee, depth+1)
+			}
+		}
+		return found == nil
+	})
+	return found
+}
+
+func calleeFunc(pkg *packages.Package, expr ast.Expr) (*types.Func, bool) {
+	switch e := expr.(type) {
+	case *ast.Ident:
+		fn, ok := pkg.TypesInfo.Uses[e].(*types.Func)
+		return fn, ok
+	case *ast.SelectorExpr:
+		fn, ok := pkg.TypesInfo.Uses[e.Sel].(*types.Func)
+		return fn, ok
+	}
+	return nil, false
+}
+
 var paramRe = regexp.MustCompile(`:([A-Za-z_][A-Za-z0-9_]*)`)
+
+func filterLightbeamRoutes(routes []route) []route {
+	out := routes[:0]
+	for _, r := range routes {
+		if isInfrastructurePath(r.RawPath) {
+			continue
+		}
+		out = append(out, r)
+	}
+	return out
+}
+
+// isInfrastructurePath drops process-level routes that are not part of the
+// public API: health probes, module discovery and static roots.
+func isInfrastructurePath(raw string) bool {
+	switch raw {
+	case "/", "/health", "/healthz", "/alive", "/ready", "/metrics":
+		return true
+	}
+	return raw == "/api/modules" || strings.HasPrefix(raw, "/api/modules/") || strings.HasPrefix(raw, "/swagger")
+}
 
 func publicPath(service, raw string) string {
 	if !strings.HasPrefix(raw, "/") || strings.Contains(raw, "*") {
 		return ""
+	}
+	if lightbeamServices[service] {
+		path := raw
+		if path == "/api" {
+			path = "/"
+		} else if strings.HasPrefix(path, "/api/") {
+			path = strings.TrimPrefix(path, "/api")
+		}
+		return paramRe.ReplaceAllString(servicePrefix[service]+path, `{$1}`)
 	}
 	path := raw
 	if strings.HasPrefix(path, "/api/activitypub") {
@@ -403,7 +584,61 @@ func summary(r route) string {
 	if r.HandlerN != "" {
 		return humanize(r.HandlerN)
 	}
+	if lightbeamServices[r.Service] {
+		return lightbeamSummary(r)
+	}
 	return strings.Title(strings.ToLower(r.Method)) + " " + r.Public
+}
+
+var commandSegments = map[string]bool{
+	"read": true, "unread": true, "read-all": true, "star": true, "unstar": true,
+	"move": true, "resend": true, "trash": true, "spam": true, "not-spam": true,
+	"publish": true, "yank": true, "subscribe": true, "unsubscribe": true,
+	"refresh": true, "rotate": true, "approve": true, "decline": true,
+	"invite": true, "redeliver": true, "retry": true, "settle": true,
+	"check": true, "search": true, "query": true, "compact": true,
+	"connect": true, "logout": true, "login": true, "start": true,
+	"complete": true, "scan": true, "generate": true, "download": true,
+	"upload": true, "import": true, "export": true, "verify": true,
+	"confirm": true, "cancel": true, "archive": true, "restore": true,
+	"duplicate": true, "close": true, "open": true, "enable": true,
+	"disable": true, "assign-bundled": true, "unassign-bundled": true,
+	"reassign-bundled": true, "enroll": true,
+}
+
+// lightbeamSummary builds a readable fallback for the many LightBeam handlers
+// registered as inline closures, which have no named function to humanize.
+func lightbeamSummary(r route) string {
+	segments := strings.Split(strings.Trim(r.Public, "/"), "/")
+	prefix := strings.TrimPrefix(servicePrefix[r.Service], "/")
+	label := prefix
+	for _, seg := range segments {
+		if strings.HasPrefix(seg, "{") || seg == prefix {
+			continue
+		}
+		label = seg
+	}
+	for _, seg := range segments {
+		if commandSegments[seg] {
+			label = seg
+			break
+		}
+	}
+	label = strings.NewReplacer("-", " ", "_", " ").Replace(label)
+	if label == "" {
+		label = r.Public
+	}
+	if commandSegments[strings.ReplaceAll(label, " ", "-")] {
+		return strings.ToUpper(label[:1]) + label[1:]
+	}
+	verb := map[string]string{
+		"GET": "Get", "POST": "Create", "PUT": "Update", "PATCH": "Update",
+		"DELETE": "Delete", "HEAD": "Inspect", "OPTIONS": "Inspect",
+	}[r.Method]
+	if verb == "" {
+		verb = strings.Title(strings.ToLower(r.Method))
+	}
+	return verb + " " + label
 }
 
 func humanize(name string) string {

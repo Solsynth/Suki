@@ -2,9 +2,10 @@
 
 Builds the OpenAPI document used by the API playground in the Suki docs.
 
-The LightHouse Go fleet does not serve runtime Swagger. This tool loads the
-service packages with `go/packages`, walks the gin route registrations, resolves
-the handler functions through the type checker, and extracts:
+Neither the LightHouse nor the LightBeam fleet serves runtime Swagger. This
+tool loads the service packages with `go/packages`, walks the gin route
+registrations, resolves the handler functions through the type checker, and
+extracts:
 
 - every registered route (method + public gateway path)
 - request schemas from `BindJSON` / `ShouldBindJSON` targets
@@ -20,6 +21,7 @@ helpers the extractor cannot follow fall back to a generic object.
 cd scripts/openapi-gen
 go run . \
   --lighthouse ../../../LightHouse \
+  --lightbeam ../../../LightBeam \
   --out ../../docs/public/openapi.json
 ```
 
@@ -31,11 +33,21 @@ Options:
 | Flag | Default | Meaning |
 |------|---------|---------|
 | `--lighthouse` | `../LightHouse` | Path to the LightHouse checkout |
+| `--lightbeam` | `../LightBeam` | Path to the LightBeam checkout |
 | `--out` | `openapi.json` | Output file |
-| `--services` | all services | Comma-separated service list |
+| `--services` | all LightHouse services | Comma-separated LightHouse service list |
+| `--lightbeam-services` | all LightBeam services | Comma-separated LightBeam service list |
 
-DysonFS is loaded with `GOWORK=off` because its module is intentionally outside
-the LightHouse workspace.
+DysonFS and the LightBeam child modules (Express, ElecPostal) are loaded with
+`GOWORK=off` because their modules sit outside the parent workspace.
+
+## LightBeam
+
+Valve, Ideask, Flywheel, Persona, Express and ElecPostal are loaded from
+`<lightbeam>/internal/<service>`. Their public paths use the Blade service name
+as the gateway prefix (`/valve`, `/ideask`, `/flywheel`, `/persona`,
+`/express`, `/postal`). Process-level routes such as `/health`, `/alive` and
+`/api/modules` are filtered out.
 
 ## Caveats
 

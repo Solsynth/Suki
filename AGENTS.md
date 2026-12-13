@@ -112,23 +112,27 @@ for `en` and `zh`; update both.
   (ref/allOf/oneOf resolution, examples), and sends live requests to the spec's
   server (`https://api.solian.app`). The bearer token is stored in
   `localStorage["suki.apiToken"]`.
-- `docs/public/openapi.json` (~1.6 MB, committed) is the single source for the
+- `docs/public/openapi.json` (~2.1 MB, committed) is the single source for the
   playground, the download link, the error-code page, and `gen-stats.mjs`.
   There is no per-locale copy.
-- It is produced by the Go extractor in `scripts/openapi-gen/`, which needs a
-  sibling **LightHouse** checkout (not part of this repo). It loads the service
-  packages with `go/packages`, walks gin route registrations and Go types, and
-  cannot be run from this repo alone:
+- It is produced by the Go extractor in `scripts/openapi-gen/`, which needs
+  sibling **LightHouse** and **LightBeam** checkouts (not part of this repo). It
+  loads the service packages with `go/packages`, walks gin route registrations
+  and Go types, and cannot be run from this repo alone:
 
   ```bash
   cd scripts/openapi-gen
-  go run . --lighthouse ../../../LightHouse --out ../../docs/public/openapi.json
+  go run . --lighthouse ../../../LightHouse --lightbeam ../../../LightBeam --out ../../docs/public/openapi.json
   ```
 
-  Flags: `--lighthouse` (default `../LightHouse`), `--out` (default
-  `openapi.json`), `--services` (default
-  `stargate,sphere,messager,pulsar,filesystem,metoer,blade`). DysonFS is loaded
-  with `GOWORK=off`.
+  Flags: `--lighthouse` (default `../LightHouse`), `--lightbeam` (default
+  `../LightBeam`), `--out` (default `openapi.json`), `--services` (default
+  `stargate,sphere,messager,pulsar,filesystem,metoer,blade`),
+  `--lightbeam-services` (default
+  `valve,ideask,flywheel,persona,express,elecpostal`). DysonFS and the LightBeam
+  child modules (Express, ElecPostal) are loaded with `GOWORK=off`; the
+  LightBeam services use their Blade names as gateway prefixes, with `/postal`
+  for ElecPostal.
 - Treat `openapi.json` as generated output; hand-editing it will be overwritten
   on the next regeneration.
 

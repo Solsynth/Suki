@@ -104,3 +104,5 @@ Express 直接通过其分发主机访问（默认 `https://dx.solsynth.dev/api`
 - [Postal](postal.md) —— 邮件服务（ElecPostal）
 - [Persona](persona.md) —— 智能体运行时与 AI API
 - [Express](express.md) —— 应用分发与市场
+
+这六个服务的接口也已收录到 [API 调试台](../solar-network/apis/playground.md)，并带有生成的请求与响应 schema。
