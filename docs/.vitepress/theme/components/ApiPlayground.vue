@@ -105,7 +105,7 @@ const copy = computed(() =>
         endpoints: "个接口",
         matching: "匹配",
         showMore: "显示更多",
-        railEmpty: "没有匹配的接口。试试服务标签或更短的搜索词。",
+        railEmpty: "没有匹配的接口。试试其他服务或更短的搜索词。",
         tryIt: "连接与鉴权",
         reset: "重置",
         server: "服务器",
@@ -134,7 +134,7 @@ const copy = computed(() =>
         emptyBody: "（空响应体）",
         deprecated: "已弃用",
         chooseEndpoint: "选择一个接口",
-        chooseEndpointDesc: "选择一个服务标签、搜索路径，或从列表打开。",
+        chooseEndpointDesc: "选择一个服务、搜索路径，或从列表打开。",
         documentDescribes: "文档包含",
         documentOperations: "个操作。",
         corsHint: "如果这是 CORS 错误，说明网关没有允许当前来源。",
@@ -158,7 +158,8 @@ const copy = computed(() =>
         endpoints: "endpoints",
         matching: "matching",
         showMore: "Show more",
-        railEmpty: "No endpoint matches. Try a service tag or a shorter query.",
+        railEmpty:
+          "No endpoint matches. Try another service or a shorter query.",
         tryIt: "Connection & Auth",
         reset: "Reset",
         server: "Server",
@@ -189,13 +190,44 @@ const copy = computed(() =>
         deprecated: "Deprecated",
         chooseEndpoint: "Choose an endpoint",
         chooseEndpointDesc:
-          "Pick a service tag, search for a path, or open one from the list.",
+          "Pick a service, search for a path, or open one from the list.",
         documentDescribes: "The document describes",
         documentOperations: "operations.",
         corsHint:
           "If this is a CORS error, the gateway did not allow this origin.",
       },
 );
+
+const serviceLabels = computed<Record<string, string>>(() =>
+  isZh.value
+    ? {
+        Stargate: "账号",
+        Sphere: "社交",
+        Messager: "消息",
+        Pulsar: "媒体",
+        Metoer: "通知",
+        DysonFS: "文件服务",
+        Blade: "网关",
+      }
+    : {
+        Stargate: "Accounts",
+        Sphere: "Social",
+        Messager: "Messaging",
+        Pulsar: "Media",
+        Metoer: "Notifications",
+        DysonFS: "File Service",
+        Blade: "Gateway",
+      },
+);
+
+function serviceLabel(tag: string): string {
+  return serviceLabels.value[tag] ?? tag;
+}
+
+function onServiceChange(event: Event) {
+  const tag = (event.target as HTMLSelectElement).value;
+  if (tag) selectTag(tag);
+}
 
 const spec = ref<any>(null);
 const loading = ref(true);
@@ -924,21 +956,31 @@ onBeforeUnmount(() => {
             />
           </div>
 
-          <div class="tag-rail" role="tablist" :aria-label="copy.servicesLabel">
-            <button
-              v-for="tag in tags"
-              :key="tag"
-              type="button"
-              class="tag-chip"
-              :class="{ active: tag === activeTag && !query }"
-              role="tab"
-              :aria-selected="tag === activeTag && !query"
-              @click="selectTag(tag)"
+          <label class="service-select">
+            <select
+              :value="activeTag"
+              :aria-label="copy.servicesLabel"
+              @change="onServiceChange"
             >
-              {{ tag }}
-              <span class="tag-count">{{ tagCounts[tag] }}</span>
-            </button>
-          </div>
+              <option v-for="tag in tags" :key="tag" :value="tag">
+                {{ serviceLabel(tag) }} · {{ tagCounts[tag] }}
+              </option>
+            </select>
+            <svg
+              class="service-select-chevron"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="m6 8 4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </label>
 
           <div class="rail-summary">
             <span>{{ filteredOperations.length }} {{ copy.endpoints }}</span>
@@ -1550,52 +1592,53 @@ onBeforeUnmount(() => {
   color: var(--color-faint);
 }
 
-.tag-rail {
+.service-select {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
+  align-items: center;
   margin: 0.75rem 0;
 }
 
-.tag-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  height: 26px;
-  padding: 0 0.55rem;
+.service-select select {
+  appearance: none;
+  width: 100%;
+  height: 36px;
+  padding: 0 2rem 0 0.7rem;
   border: 0;
-  border-radius: 9999px;
+  border-radius: var(--radius-chip);
   background: var(--field-fill);
-  color: var(--color-faint);
+  color: var(--color-base-content);
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
+  outline: none;
   cursor: pointer;
   transition:
-    color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
-.tag-chip:hover {
+.service-select select:hover {
   background: var(--field-fill-hover);
+}
+
+.service-select select:focus-visible {
+  background: var(--field-fill-hover);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.service-select select option {
+  background: var(--surface-raised);
   color: var(--color-base-content);
 }
 
-.tag-chip:active {
-  transform: scale(0.95);
-}
-
-.tag-chip.active {
-  background: color-mix(in oklab, var(--color-primary) 13%, transparent);
-  color: var(--color-primary);
-}
-
-.tag-count {
-  color: inherit;
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  opacity: 0.7;
+.service-select-chevron {
+  position: absolute;
+  right: 0.65rem;
+  width: 14px;
+  height: 14px;
+  color: var(--color-faint);
+  pointer-events: none;
 }
 
 .rail-summary {
