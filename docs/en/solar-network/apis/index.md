@@ -1,6 +1,6 @@
 ---
 title: API Reference
-description: Service-by-service HTTP API reference for the Solar Network backend
+description: Service-by-service HTTP API reference for the Solar Network and LightBeam backends
 outline: false
 ---
 
@@ -14,7 +14,7 @@ Before starting development with Solar Network, please ensure you have fully und
 
 ## How this section is organized
 
-Solar Network runs on **LightHouse**, the open-source Go backend. LightHouse is a fleet of small services that share one gateway, so every endpoint lives under a service prefix:
+Solar Network's backend is split across two Go fleets. **LightHouse** serves the social platform. **LightBeam** serves SolWatt, Solsynth Express and the Postal mail product. Both fleets share one gateway, so every endpoint lives under a service prefix:
 
 ```
 https://api.solian.app/<service>/<path>
@@ -36,7 +36,7 @@ The service then receives the request as `/api/<path>`. See [Routing and Gateway
 
 ## LightBeam services
 
-The same playground also indexes **LightBeam**, the backend fleet behind SolWatt and the distribution and mail products. Those services register with Blade under their own prefixes:
+**LightBeam** runs the services behind SolWatt's workspaces, boards, encrypted saves and mail, along with Solsynth Express for app distribution and Persona for AI agents. Each service is a separate process with its own database, and Blade routes requests by the first path segment.
 
 | Service | What it handles | Gateway prefix |
 |---------|-----------------|----------------|
@@ -47,7 +47,9 @@ The same playground also indexes **LightBeam**, the backend fleet behind SolWatt
 | **Solsynth Express** | Marketplace products, releases, artifacts and developer portal | `/express` |
 | **ElecPostal** | Mailboxes, messages, JMAP and mail settings | `/postal` |
 
-See [SolWatt](../../solwatt/index.md) for the product-level guides to these services.
+Most services use their own name as the gateway prefix. ElecPostal is the exception and is reached through `/postal`. Solsynth Express also answers directly at `https://dx.solsynth.dev/api`. Authentication is the same as on LightHouse: send a Stargate bearer token, and public routes work without one.
+
+The [SolWatt pages](../../solwatt/index.md) describe what each service is for, how permissions are resolved and which parts of a workflow belong together. The [playground](playground.md) is the companion for exact requests. Pick a service from the dropdown, open an operation, and the form shows its path parameters, body schema and response shape.
 
 ## Machine-readable manifests
 

@@ -1,6 +1,6 @@
 ---
 title: API 参考
-description: Solar Network 后端各服务的 HTTP API 参考
+description: Solar Network 与 LightBeam 后端各服务的 HTTP API 参考
 outline: false
 ---
 
@@ -14,7 +14,7 @@ outline: false
 
 ## 本节的组织方式
 
-Solar Network 运行在 **LightHouse** 上，这是开源的 Go 后端。LightHouse 由一组共享同一网关的小服务组成，因此所有接口都位于服务前缀之下：
+Solar Network 的后端分为两组 Go 服务。**LightHouse** 负责社交平台，**LightBeam** 负责 SolWatt、Solsynth Express 与 Postal 邮件产品。两组服务共用同一个网关，因此所有接口都位于服务前缀之下：
 
 ```
 https://api.solian.app/<服务名>/<路径>
@@ -36,7 +36,7 @@ https://api.solian.app/<服务名>/<路径>
 
 ## LightBeam 服务
 
-同一个调试台也索引 **LightBeam**——SolWatt 以及分发与邮件产品背后的后端服务组。这些服务通过 Blade 以各自的前缀注册：
+**LightBeam** 运行 SolWatt 的工作区、看板、加密存档与邮件背后的服务，也包括负责应用分发的 Solsynth Express 和负责智能体的 Persona。每个服务都是独立进程，各自使用自己的数据库，Blade 按路径的第一段转发请求。
 
 | 服务 | 负责内容 | 网关前缀 |
 |------|----------|----------|
@@ -47,7 +47,9 @@ https://api.solian.app/<服务名>/<路径>
 | **Solsynth Express** | 市场产品、发布、制品与开发者门户 | `/express` |
 | **ElecPostal** | 邮箱、邮件、JMAP 与邮件设置 | `/postal` |
 
-这些服务的产品级指南见 [SolWatt](../../solwatt/index.md)。
+多数服务直接用自己的名字作为网关前缀。ElecPostal 是例外，通过 `/postal` 访问。Solsynth Express 也可以直接从 `https://dx.solsynth.dev/api` 访问。认证方式与 LightHouse 相同：请求携带 Stargate 的 Bearer 令牌，公开路由不需要令牌。
+
+[SolWatt 页面](../../solwatt/index.md)说明每个服务负责什么、权限如何解析，以及各项功能之间的分工。[调试台](playground.md)用来查具体请求：从下拉框选择服务，打开一个操作，就能看到路径参数、请求体 schema 和响应结构。
 
 ## 机器可读清单
 
