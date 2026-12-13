@@ -126,6 +126,10 @@ const copy = computed(() =>
         fillPath: "请填写",
         fixJson: "请先修正 JSON 请求体。",
         requestHint: "请求将从此浏览器直接发往网关。",
+        restrictedTitle: "受限接口",
+        restrictedHint:
+          "此路由会检查管理员或服务权限。调试台发送的是你本人的 Bearer 令牌，因此即使已登录，请求也可能返回 403。",
+        adminEndpoints: "管理员与内部接口",
         emptyResponse: "发送请求后，响应会显示在这里。",
         copyBody: "复制响应体",
         copied: "已复制",
@@ -181,6 +185,10 @@ const copy = computed(() =>
         fillPath: "Fill",
         fixJson: "Fix the JSON body first.",
         requestHint: "The request goes from this browser to the gateway.",
+        restrictedTitle: "Restricted endpoint",
+        restrictedHint:
+          "This route checks an admin or service permission. The playground sends your own bearer token, so the request may return 403 even when you are signed in.",
+        adminEndpoints: "Admin and internal",
         emptyResponse: "Send a request to see the response here.",
         copyBody: "Copy body",
         copied: "Copied",
@@ -263,6 +271,7 @@ const loadError = ref("");
 const query = ref("");
 const activeTag = ref("");
 const visibleCount = ref(120);
+const adminOpen = ref(false);
 const selected = ref<Operation | null>(null);
 
 const token = ref("");
@@ -366,12 +375,51 @@ const filteredOperations = computed(() => {
   });
 });
 
-const visibleOperations = computed(() =>
-  filteredOperations.value.slice(0, visibleCount.value),
+const RESTRICTED_SEGMENTS = new Set([
+  "admin",
+  "private",
+  "internal",
+  "console",
+  "management",
+  "manage",
+]);
+
+function isRestrictedOperation(operation: Operation): boolean {
+  return operation.path
+    .split("/")
+    .some((segment) => RESTRICTED_SEGMENTS.has(segment));
+}
+
+const restrictedOperations = computed(() =>
+  filteredOperations.value.filter(isRestrictedOperation),
 );
 
-const hasMore = computed(
-  () => filteredOperations.value.length > visibleCount.value,
+const primaryOperations = computed(() =>
+  filteredOperations.value.filter(
+    (operation) => !isRestrictedOperation(operation),
+  ),
+);
+
+const showRestrictedGroup = computed(
+  () => !query.value.trim() && restrictedOperations.value.length > 0,
+);
+
+const visibleOperations = computed(() =>
+  (showRestrictedGroup.value
+    ? primaryOperations.value
+    : filteredOperations.value
+  ).slice(0, visibleCount.value),
+);
+
+const hasMore = computed(() => {
+  const list = showRestrictedGroup.value
+    ? primaryOperations.value
+    : filteredOperations.value;
+  return list.length > visibleCount.value;
+});
+
+const selectedRestricted = computed(() =>
+  selected.value ? isRestrictedOperation(selected.value) : false,
 );
 
 const groupedParams = computed(() => {
@@ -550,6 +598,10 @@ function selectOperation(
     window.history.replaceState({}, "", url);
   }
 
+  if (isRestrictedOperation(operation)) {
+    adminOpen.value = true;
+  }
+
   ensureSelectedVisible();
   scrollActiveIntoView();
 }
@@ -557,6 +609,10 @@ function selectOperation(
 function ensureSelectedVisible() {
   const operation = selected.value;
   if (!operation) return;
+  if (isRestrictedOperation(operation) && !query.value.trim()) {
+    adminOpen.value = true;
+    return;
+  }
   const index = filteredOperations.value.findIndex(
     (entry) => entry.id === operation.id,
   );
@@ -588,6 +644,7 @@ function selectTag(tag: string) {
   activeTag.value = tag;
   query.value = "";
   visibleCount.value = 120;
+  adminOpen.value = false;
   const first = operations.value.find((operation) =>
     operation.tags.includes(tag),
   );
@@ -1055,6 +1112,64 @@ onBeforeUnmount(() => {
             {{ copy.showMore }}
           </button>
 
+          <section v-if="showRestrictedGroup" class="restricted-group">
+            <button
+              type="button"
+              class="restricted-toggle"
+              :aria-expanded="adminOpen"
+              @click="adminOpen = !adminOpen"
+            >
+              <span class="restricted-label">
+                {{ copy.adminEndpoints }}
+                <span class="restricted-count">{{
+                  restrictedOperations.length
+                }}</span>
+              </span>
+              <svg
+                class="restricted-chevron"
+                :class="{ open: adminOpen }"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="m6 8 4 4 4-4"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <ul v-if="adminOpen" class="endpoint-list restricted-list">
+              <li v-for="operation in restrictedOperations" :key="operation.id">
+                <button
+                  type="button"
+                  class="endpoint"
+                  :class="{ active: selected?.id === operation.id }"
+                  :aria-current="
+                    selected?.id === operation.id ? 'true' : undefined
+                  "
+                  @click="selectOperation(operation)"
+                >
+                  <span
+                    class="method"
+                    :class="`method-${operation.method.toLowerCase()}`"
+                  >
+                    {{ operation.method }}
+                  </span>
+                  <span class="endpoint-body">
+                    <span class="endpoint-path">{{ operation.path }}</span>
+                    <span class="endpoint-summary">{{
+                      operation.summary
+                    }}</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </section>
+
           <p v-if="!filteredOperations.length" class="rail-empty">
             {{ copy.railEmpty }}
           </p>
@@ -1079,13 +1194,38 @@ onBeforeUnmount(() => {
             <p v-if="selected.description" class="operation-desc">
               {{ selected.description }}
             </p>
-            <div class="operation-meta">
-              <span class="operation-id">{{ selected.id }}</span>
-              <span v-if="selected.deprecated" class="chip-deprecated">{{
-                copy.deprecated
-              }}</span>
+            <div v-if="selected.deprecated" class="operation-meta">
+              <span class="chip-deprecated">{{ copy.deprecated }}</span>
             </div>
           </header>
+
+          <div v-if="selectedRestricted" class="restricted-banner" role="note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect
+                x="5"
+                y="10"
+                width="14"
+                height="10"
+                rx="3"
+                stroke="currentColor"
+                stroke-width="1.7"
+              />
+              <path
+                d="M8.5 10V7.5a3.5 3.5 0 1 1 7 0V10"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div>
+              <span class="restricted-banner-title">{{
+                copy.restrictedTitle
+              }}</span>
+              <span class="restricted-banner-hint">{{
+                copy.restrictedHint
+              }}</span>
+            </div>
+          </div>
 
           <div class="send-bar">
             <button
@@ -1812,6 +1952,66 @@ onBeforeUnmount(() => {
   background: var(--field-fill-hover);
 }
 
+.restricted-group {
+  margin-top: 0.65rem;
+}
+
+.restricted-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: var(--field-fill);
+  color: var(--color-faint);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.restricted-toggle:hover {
+  background: var(--field-fill-hover);
+  color: var(--color-base-content);
+}
+
+.restricted-toggle[aria-expanded="true"] {
+  color: var(--color-base-content);
+}
+
+.restricted-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.restricted-count {
+  color: var(--color-faint);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+}
+
+.restricted-chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--color-faint);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.restricted-chevron.open {
+  transform: rotate(180deg);
+}
+
+.restricted-list {
+  margin-top: 3px;
+}
+
 .rail-empty {
   margin: 0.75rem 0 0;
   color: var(--color-faint);
@@ -1936,19 +2136,49 @@ onBeforeUnmount(() => {
   line-height: 1.65;
 }
 
+.restricted-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-input);
+  background: color-mix(
+    in oklab,
+    var(--color-warning) 11%,
+    var(--surface-raised)
+  );
+  color: var(--color-dim);
+}
+
+.restricted-banner svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-warning);
+}
+
+.restricted-banner-title {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--color-base-content);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.restricted-banner-hint {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
 .operation-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   margin-top: 0.65rem;
-}
-
-.operation-id {
-  color: var(--color-faint);
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  word-break: break-all;
 }
 
 .chip-deprecated {
