@@ -44,7 +44,7 @@ The same playground also indexes **LightBeam**, the backend fleet behind SolWatt
 | **Ideask** | Folders, pages, collections, tasks and comments | `/ideask` |
 | **Flywheel** | End-to-end encrypted blob revisions and audit | `/flywheel` |
 | **Persona** | Agent definitions, conversations, runs and AI billing | `/persona` |
-| **Express** | Marketplace products, releases, artifacts and developer portal | `/express` |
+| **Solsynth Express** | Marketplace products, releases, artifacts and developer portal | `/express` |
 | **ElecPostal** | Mailboxes, messages, JMAP and mail settings | `/postal` |
 
 See [SolWatt](../../solwatt/index.md) for the product-level guides to these services.

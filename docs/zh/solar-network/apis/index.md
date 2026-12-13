@@ -44,7 +44,7 @@ https://api.solian.app/<服务名>/<路径>
 | **Ideask** | 文件夹、页面、合集、任务与评论 | `/ideask` |
 | **Flywheel** | 端到端加密的 Blob 修订与审计 | `/flywheel` |
 | **Persona** | 智能体定义、会话、运行与 AI 计费 | `/persona` |
-| **Express** | 市场产品、发布、制品与开发者门户 | `/express` |
+| **Solsynth Express** | 市场产品、发布、制品与开发者门户 | `/express` |
 | **ElecPostal** | 邮箱、邮件、JMAP 与邮件设置 | `/postal` |
 
 这些服务的产品级指南见 [SolWatt](../../solwatt/index.md)。

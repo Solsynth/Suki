@@ -212,7 +212,7 @@ const serviceLabels = computed<Record<string, string>>(() =>
         Ideask: "看板",
         Flywheel: "云同步",
         Persona: "AI 智能体",
-        Express: "分发",
+        Express: "Solsynth Express",
         ElecPostal: "邮件",
       }
     : {
@@ -227,7 +227,7 @@ const serviceLabels = computed<Record<string, string>>(() =>
         Ideask: "Boards",
         Flywheel: "Cloud Sync",
         Persona: "AI",
-        Express: "Distribution",
+        Express: "Solsynth Express",
         ElecPostal: "Mail",
       },
 );
