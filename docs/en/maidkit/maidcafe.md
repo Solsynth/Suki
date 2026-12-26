@@ -59,6 +59,8 @@ The daemon is configured with TOML (`--config` or `CONFIG_PATH`). Key groups:
 
 The default listen address is `127.0.0.1:8747`; expose it over a reverse proxy or Tailscale when remote access is needed. The default cloud is `https://mkc.solsynth.dev`; the hosted web console is `https://mkw.solsynth.dev`.
 
+When fronting the daemon with a reverse proxy, gRPC still requires HTTP/2 over cleartext. On Caddy, add `transport http { versions h2c 2 }` to the reverse-proxy route, otherwise the proxy cannot negotiate gRPC. The SSH transport connects to the daemon port directly and uses gRPC when the daemon is up.
+
 ## Daemon API
 
 The daemon serves a small HTTP API:

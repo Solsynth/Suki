@@ -59,6 +59,8 @@ MaidKit 中的 **MaidCafe Cloud** 标签页（以及托管的网页控制台）�
 
 默认监听地址为 `127.0.0.1:8747`；需要远程访问时请通过反向代理或 Tailscale 暴露。默认云地址为 `https://mkc.solsynth.dev`；托管网页控制台为 `https://mkw.solsynth.dev`。
 
+使用反向代理接入守护进程时，gRPC 仍需要明文 HTTP/2。在 Caddy 中必须为反向代理路由添加 `transport http { versions h2c 2 }`，否则代理无法协商 gRPC。SSH 传输会直接连接守护进程端口，并在守护进程运行时使用 gRPC。
+
 ## 守护进程 API
 
 守护进程提供一组小型 HTTP API：
