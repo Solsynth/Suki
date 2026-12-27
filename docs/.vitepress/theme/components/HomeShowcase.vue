@@ -85,6 +85,16 @@ const copy = computed(() =>
       },
 );
 
+const productIcons: Record<string, string> = {
+  "solar-network": "/brand/products/solar-network.png",
+  solwatt: "/brand/products/sol-watt.png",
+  groovybox: "/brand/products/groovy-box.png",
+  maidkit: "/brand/products/maid-kit.png",
+  snya: "/brand/products/snya.png",
+  goatcraft: "/brand/products/goatcraft.png",
+  standards: "/brand/mark.svg",
+};
+
 const products = computed(() => {
   const locale = isZh.value ? "zh" : "en";
   const base = (section: string) => `/${locale}/${section}/`;
@@ -117,6 +127,13 @@ const products = computed(() => {
           desc: "SSH 服务器与运维工作台，以及 MaidCafe。",
           link: base("maidkit"),
           section: "maidkit",
+        },
+        {
+          mark: "SN",
+          name: "Snya",
+          desc: "Solar Network 的 AI 伙伴与智能体客户端。",
+          link: base("snya"),
+          section: "snya",
         },
         {
           mark: "GC",
@@ -163,6 +180,13 @@ const products = computed(() => {
           section: "maidkit",
         },
         {
+          mark: "S",
+          name: "Snya",
+          desc: "The Solar Network AI companion and agent client.",
+          link: base("snya"),
+          section: "snya",
+        },
+        {
           mark: "GC",
           name: "GoatCraft",
           desc: "The Solsynth Minecraft server.",
@@ -181,6 +205,7 @@ const products = computed(() => {
     const count = (stats.sections as Record<string, number>)[row.section] ?? 0;
     return {
       ...row,
+      icon: productIcons[row.section],
       meta: `${count} ${count === 1 ? copy.value.page : copy.value.pages}`,
     };
   });
@@ -323,7 +348,15 @@ const secondaryLink = computed(() =>
           :style="{ '--d': `${80 + idx * 45}ms` }"
           :href="withBase(product.link)"
         >
-          <span class="index-mark">{{ product.mark }}</span>
+          <span class="index-mark">
+            <img
+              :src="withBase(product.icon)"
+              alt=""
+              width="38"
+              height="38"
+              decoding="async"
+            />
+          </span>
           <span class="index-body">
             <span class="index-name">{{ product.name }}</span>
             <span class="index-desc">{{ product.desc }}</span>
@@ -580,21 +613,25 @@ const secondaryLink = computed(() =>
   place-items: center;
   width: 38px;
   height: 38px;
+  overflow: hidden;
   border-radius: 10px;
-  background: var(--field-fill);
-  color: var(--color-primary);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  background: transparent;
   transition:
     transform var(--duration-base) var(--ease-back),
-    background-color var(--duration-fast) var(--ease-out);
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.index-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 .index-row:hover .index-mark {
-  background: color-mix(in oklab, var(--color-primary) 14%, transparent);
   transform: scale(1.06);
+  box-shadow: 0 10px 20px -12px rgb(0 0 0 / 0.4);
 }
 
 .index-body {

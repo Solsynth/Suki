@@ -13,6 +13,7 @@ You can learn more about the Solar Network project via the links below:
 - [Solian](https://github.com/Solsynth/HyperNet.Surface): The official Solar Network client.
 - [LightHouse](https://github.com/Solsynth/LightHouse): The open-source Solar Network backend.
 - [Capital](https://solsynth.dev/products/solar-network): The official website for Solar Network.
+- [Snya](../snya/index.md): The Solar Network companion app for Personality Core agents.
 
 ### Before You Begin
 
@@ -29,7 +30,7 @@ Solar Network is the social platform operated by Solsynth. It is powered by the 
 
 - **LightHouse** is the open-source server software that provides accounts, posts, chat, notifications, files and every other server-side capability.
 - **Solian** is the primary official client for Solar Network. Its internal project codename is Island.
-- **HyperNet** is the Solsynth ecosystem built around Solar Network. Besides Solian it includes SolWatt (workspace), GroovyBox (music player), Termian (terminal client) and MaidKit (developer toolkit), among others.
+- **HyperNet** is the Solsynth ecosystem built around Solar Network. Besides Solian it includes SolWatt (workspace), GroovyBox (music player), Snya (companion), Termian (terminal client) and MaidKit (developer toolkit), among others.
 
 Although both Solar Network and Solian abbreviate to SN, SN usually refers to Solar Network. Please use the correct names.
 

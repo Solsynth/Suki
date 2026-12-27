@@ -80,9 +80,11 @@ read the same file.
 
 ## Design notes
 
-- Palette: Solsynth amber (`#f98900` dark, `#b85f00` light) on the
-  near-neutral lavender-gray ramp from the Solarpass console. One signal colour;
-  state colours appear only for state.
+- Palette: Solsynth amber (`#f98900` dark, `#a85400` light) on the
+  near-neutral lavender-gray ramp from the Solarpass console, with a per-product
+  primary accent on each product's documentation section (defined in
+  `docs/.vitepress/theme/styles/tokens.css` and mapped in
+  `docs/.vitepress/theme/lib/sections.ts`). State colours appear only for state.
 - Type: Nunito for everything, IBM Plex Mono only for machine-checkable strings
   and code, Noto Sans SC for Chinese.
 - Surfaces are tonal plates, not outlined cards. Radii follow the Solsynth

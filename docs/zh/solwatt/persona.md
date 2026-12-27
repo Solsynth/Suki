@@ -6,7 +6,7 @@ outline: false
 
 # Persona
 
-**Persona** 是 Solar Network 的智能体运行时。它为 Solian 中的**寻思**助手、SolWatt 的邮件摘要，以及任何需要调用模型的服务提供支持。智能体在服务端通过 TOML 定义，客户端选择智能体并与之对话。
+**Persona** 是 Solar Network 的智能体运行时。它为 Solian 中的**寻思**助手、[Snya](../snya/index.md) 的伙伴对话、SolWatt 的邮件摘要，以及任何需要调用模型的服务提供支持。智能体在服务端通过 TOML 定义，客户端选择智能体并与之对话。
 
 网关前缀：`https://api.solian.app/persona`
 

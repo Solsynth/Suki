@@ -17,10 +17,10 @@ Open **Connect a library** and pick a provider:
 |--------|---------------|
 | OpenSubsonic (Navidrome, Gonic, Airsonic, Jellyfin) | Server address, username and password (salted token auth) |
 | Jellyfin | Native sign-in |
-| Apple Music | System MusicKit authorization |
-| NetEase Cloud Music | A self-hosted `NeteaseCloudMusicApiEnhanced` bridge URL and QR sign-in |
+| Apple Music | System MusicKit authorization; personal mixes, recently played, radio and stations, plus custom endless stations. Requires an active Apple Music subscription; on Android, install and sign in to Apple Music first |
+| NetEase Cloud Music | A self-hosted `NeteaseCloudMusicApiEnhanced` bridge URL and QR sign-in, with daily mixes and red-heart favourites |
 | YouTube Music | Guest mode or a signed-in cookie/WebView |
-| Local files | Import audio from disk; tags, covers and lyrics are read on import |
+| Local files | Create a Local Files library in a folder you pick (or app storage), then add songs; tags, covers and lyrics are extracted automatically |
 | Plugins | Install a folder with `manifest.json` + `main.js` |
 
 The unified library keeps one canonical track per song and links every source copy to it, so lyrics, favourites and play history survive adding or removing a server. Device playlists, server playlists and Solink playlists are merged into a single list.
@@ -50,9 +50,11 @@ Apple Music plays through the system MusicKit player; the app's own media sessio
 
 ## Explore, search and offline
 
-- **Explore** shelves: Smart shuffle, Made for you, Friends are listening, Recently added and store-curated shelves.
-- **Smart shuffle** builds a mix from favourites, history and libraries, spaced by artist.
+- **Explore** shelves include Smart shuffle, Made for you, Friends are listening, Recently added, provider shelves such as NetEase daily recommendations and charts, and Apple Music discovery with personal mixes, recently played and radio stations. You can reorder or collapse shelves and pin playlists on the dashboard.
+- **Smart shuffle** builds a mix from favourites, history and libraries, grouped by genre and mood and spaced by artist.
+- **Favourites** appear at the top of the library: device favourites across connected sources, plus account-wide **Liked on Solink** albums and playlists. Solink favourites sync across devices and can be imported from connected providers.
 - **Search** has two tabs: **Library** (only what your sources hold) and **Explore** (store catalog).
+- **Listening stats** stay on the device and count plays, time listened, most played tracks and artists, and recently played songs.
 - **Downloads** queue tracks, albums, playlists or whole libraries for offline playback; offline mode swaps Explore for your downloaded collection and queues scrobbles until the network returns.
 
 ## Solink integration
@@ -80,7 +82,7 @@ See [Writing plugins](./plugins.md) for the manifest, sandbox contract, sign-in 
 
 ## Settings and data
 
-- Appearance: theme, dynamic color, Liquid Glass, language.
+- Appearance: theme (system, light or dark), dynamic color and language. Dynamic color takes its seed from the playing cover; when it is off or the track has no usable cover, the app's light-gray brand seed is used.
 - Tone and transitions: seamless playback, crossfade, balance, loudness, equalizer.
 - Library: import files, refresh everything, stored lyrics.
 - Data: export/import a backup, export the SQLite database.

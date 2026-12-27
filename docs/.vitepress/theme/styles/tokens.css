@@ -154,7 +154,11 @@
   );
   --surface-raised: #f6f1f6;
   --surface-raised-hover: #efe8f0;
-  --surface-tint: #f8eee3;
+  --surface-tint: color-mix(
+    in oklab,
+    var(--color-primary) 8%,
+    var(--surface-sheet)
+  );
   --field-fill: #efe9f0;
   --field-fill-hover: #e9e2ea;
   --field-fill-focus: #e4dce6;
@@ -346,7 +350,6 @@
 
   --surface-raised: #201f24;
   --surface-raised-hover: #27252b;
-  --surface-tint: #2b241b;
   --field-fill: #232127;
   --field-fill-hover: #28262c;
   --field-fill-focus: #2d2a31;
@@ -356,6 +359,82 @@
   --vp-c-info-2: color-mix(in oklab, var(--color-info) 80%, white);
   --vp-c-warning-2: color-mix(in oklab, var(--color-warning) 80%, white);
   --vp-c-danger-2: color-mix(in oklab, var(--color-error) 80%, white);
+}
+
+/* Product documentation sections swap the signal colour for the product's
+   hue. The landing page, Standards and unknown routes keep Solsynth amber.
+   Light values are dark enough for links and white button text; dark values
+   are bright enough for links and carry dark button text. */
+html[data-section="solar-network"] {
+  --color-primary: #5158a8;
+  --color-primary-hover: #414790;
+  --color-primary-content: #ffffff;
+}
+
+html.dark[data-section="solar-network"] {
+  --color-primary: #b4b8f5;
+  --color-primary-hover: #c9ccfa;
+  --color-primary-content: #171618;
+}
+
+html[data-section="solwatt"] {
+  --color-primary: #a65800;
+  --color-primary-hover: #8a4800;
+  --color-primary-content: #ffffff;
+}
+
+html.dark[data-section="solwatt"] {
+  --color-primary: #f5a524;
+  --color-primary-hover: #ffb84d;
+  --color-primary-content: #171618;
+}
+
+html[data-section="groovybox"] {
+  --color-primary: #7a4d63;
+  --color-primary-hover: #643c50;
+  --color-primary-content: #ffffff;
+}
+
+html.dark[data-section="groovybox"] {
+  --color-primary: #ddb8c8;
+  --color-primary-hover: #ecc9d8;
+  --color-primary-content: #171618;
+}
+
+html[data-section="maidkit"] {
+  --color-primary: #0f766e;
+  --color-primary-hover: #0b615a;
+  --color-primary-content: #ffffff;
+}
+
+html.dark[data-section="maidkit"] {
+  --color-primary: #5eead4;
+  --color-primary-hover: #8df2e1;
+  --color-primary-content: #171618;
+}
+
+html[data-section="goatcraft"] {
+  --color-primary: #3f7a2e;
+  --color-primary-hover: #326325;
+  --color-primary-content: #ffffff;
+}
+
+html.dark[data-section="goatcraft"] {
+  --color-primary: #9cd68c;
+  --color-primary-hover: #b5e6a7;
+  --color-primary-content: #171618;
+}
+
+html[data-section="snya"] {
+  --color-primary: #b82e62;
+  --color-primary-hover: #9e2451;
+  --color-primary-content: #ffffff;
+}
+
+html.dark[data-section="snya"] {
+  --color-primary: #ff86ae;
+  --color-primary-hover: #ffa3c2;
+  --color-primary-content: #171618;
 }
 
 @media (min-width: 768px) {

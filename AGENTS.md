@@ -96,8 +96,8 @@ new files appear without registration. Ordering and grouping are implicit:
   come from `LABELS`, which must be updated for **both** `en` and `zh`.
 - `solar-network/developers/` and `solar-network/apis/` use `DEVELOPER_ORDER`
   and `API_ORDER`.
-- Product sections (solwatt, goatcraft, groovybox, maidkit, standards) use
-  `PRODUCT_ORDER`; unlisted files fall to the end, sorted by title.
+- Product sections (solwatt, goatcraft, groovybox, maidkit, snya, standards)
+  use `PRODUCT_ORDER`; unlisted files fall to the end, sorted by title.
 - Sidebar titles are read from each file's frontmatter, so a wrong title shows
   up immediately in navigation.
 
@@ -153,10 +153,15 @@ for `en` and `zh`; update both.
 
 ### Design constraints
 
-The palette is Solsynth amber (`#f98900` dark, `#a85400` light) as the single
-signal colour on a near-neutral lavender-gray ramp; state colours appear only
-for state. Body text is Nunito, IBM Plex Mono is only for machine-checkable
-strings and code, Noto Sans SC covers Chinese.
+The base palette is Solsynth amber (`#f98900` dark, `#a85400` light) as the
+single signal colour on a near-neutral lavender-gray ramp; state colours appear
+only for state. Product documentation sections override the primary tokens in
+`styles/tokens.css` via `html[data-section="..."]` (see `theme/lib/sections.ts`):
+Solar Network periwinkle, SolWatt amber, GroovyBox mauve, MaidKit teal, Snya
+blossom pink and GoatCraft green. The landing page, Standards and unknown
+routes keep the base amber. Keep both light and dark values contrast-checked
+when adding or changing a section. Body text is Nunito, IBM Plex Mono is only
+for machine-checkable strings and code, Noto Sans SC covers Chinese.
 
 Surfaces are islands, not outlined boxes: depth is made with tone alone. The
 desk is the page ground, the app bar and the sidebar sit directly on it (the

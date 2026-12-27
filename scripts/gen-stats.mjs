@@ -39,6 +39,7 @@ const sections = [
   "solwatt",
   "groovybox",
   "maidkit",
+  "snya",
   "goatcraft",
   "standards",
 ];

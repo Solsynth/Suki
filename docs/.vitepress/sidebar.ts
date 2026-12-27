@@ -30,6 +30,7 @@ const LABELS = {
     goatcraft: "GoatCraft",
     groovybox: "GroovyBox",
     maidkit: "MaidKit",
+    snya: "Snya",
     standards: "Standards",
     guide: "Guide",
   },
@@ -49,6 +50,7 @@ const LABELS = {
     goatcraft: "GoatCraft",
     groovybox: "GroovyBox",
     maidkit: "MaidKit",
+    snya: "Snya",
     standards: "标准",
     guide: "指南",
   },
@@ -233,6 +235,7 @@ const PRODUCT_ORDER: Record<string, string[]> = {
   ],
   goatcraft: ["index", "getting-started", "auth", "culture"],
   maidkit: ["index", "maidcafe"],
+  snya: ["index", "plugins"],
   standards: [
     "index",
     "island-ui",
@@ -388,6 +391,7 @@ export function createSidebar(locale: Locale): Record<string, SidebarItem[]> {
     [`/${locale}/maidkit/`]: [
       productSidebar(locale, "maidkit", labels.maidkit),
     ],
+    [`/${locale}/snya/`]: [productSidebar(locale, "snya", labels.snya)],
     [`/${locale}/standards/`]: [
       productSidebar(locale, "standards", labels.standards),
     ],

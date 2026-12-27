@@ -10,8 +10,8 @@ outline: false
 
 网关前缀：`https://api.solian.app/ideask`
 
-::: warning 近期重构
-Ideask 已围绕文件夹、页面与集合重建。旧的以看板为中心的 API 与 GitHub App issue 同步在当前后端中已停用；部分客户端仍显示旧的看板界面，正在跟进。历史权限键仍保留 `boards.*` 名称。
+::: info 当前模型
+Ideask 围绕文件夹、页面与集合构建，并配合任务功能。旧的以看板为中心的 API 与 GitHub App issue 同步已停用。SolWatt 现在已经使用这棵树；历史权限键仍保留 `boards.*` 名称。
 :::
 
 ## 文件夹与页面

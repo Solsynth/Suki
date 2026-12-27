@@ -4,6 +4,7 @@ import DefaultTheme from "vitepress/theme-without-fonts";
 import Layout from "./Layout.vue";
 import ApiPlayground from "./components/ApiPlayground.vue";
 import HomeShowcase from "./components/HomeShowcase.vue";
+import { sectionFromPath } from "./lib/sections";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/chrome.css";
@@ -16,6 +17,16 @@ function supportsViewTransitions(): boolean {
   );
 }
 
+function applySectionColor(href: string): void {
+  const path = new URL(href, window.location.origin).pathname;
+  const section = sectionFromPath(path);
+  if (section) {
+    document.documentElement.dataset.section = section;
+  } else {
+    delete document.documentElement.dataset.section;
+  }
+}
+
 export default {
   extends: DefaultTheme,
   Layout,
@@ -25,11 +36,17 @@ export default {
 
     if (typeof window !== "undefined") {
       let currentPath = window.location.pathname;
+      applySectionColor(currentPath);
+
+      router.onAfterRouteChange = (href) => {
+        applySectionColor(href);
+      };
 
       router.onAfterPageLoad = async (href) => {
         const nextPath = new URL(href, window.location.origin).pathname;
         const pathChanged = nextPath !== currentPath;
         currentPath = nextPath;
+        applySectionColor(nextPath);
 
         if (!pathChanged || !supportsViewTransitions()) return;
 

@@ -22,6 +22,7 @@ const copy = computed(() =>
         solwatt: "SolWatt",
         groovybox: "GroovyBox",
         maidkit: "MaidKit",
+        snya: "Snya",
         goatcraft: "GoatCraft",
         api: "API 调试台",
         errors: "错误码",
@@ -44,6 +45,7 @@ const copy = computed(() =>
         solwatt: "SolWatt",
         groovybox: "GroovyBox",
         maidkit: "MaidKit",
+        snya: "Snya",
         goatcraft: "GoatCraft",
         api: "API playground",
         errors: "Error codes",
@@ -72,6 +74,7 @@ const productLinks = computed(() => [
     href: localePath(`${locale.value}/groovybox`),
   },
   { label: copy.value.maidkit, href: localePath(`${locale.value}/maidkit`) },
+  { label: copy.value.snya, href: localePath(`${locale.value}/snya`) },
   {
     label: copy.value.goatcraft,
     href: localePath(`${locale.value}/goatcraft`),

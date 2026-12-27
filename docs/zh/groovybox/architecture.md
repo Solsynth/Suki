@@ -40,13 +40,13 @@ GroovyBox 是一个 Flutter 应用，自身没有独立后端。云端功能依�
 ## 状态与导航
 
 - Provider 使用 `riverpod_annotation` 编写，`*.g.dart` 由 `dart run build_runner build` 生成。找不到 provider 通常意味着生成文件过期。
-- `auto_route` 生成 `router.gr.dart`。外壳有五个标签页（探索、搜索、曲库、个人资料、设置），各自维护导航栈；正在播放页是外壳之上的根路由。
+- `auto_route` 生成 `router.gr.dart`。外壳有五个标签页（探索、搜索、曲库、Network、设置），各自维护导航栈；正在播放页是外壳之上的根路由。
 - 语言由 `easy_localization` 处理，支持 `en-US` 与 `zh-CN`。`GroovyBoxApp` 用语言作为路由子树的 key，`currentAppLocaleTag` 则把同一个标签暴露给没有 `BuildContext` 的代码（插件运行时就会读取它）。
-- 主题由种子色按 Material 3 生成。默认情况下种子色跟随当前封面：`coverSeedProvider` 解码小尺寸封面、挑出可用颜色，并缓存最近 32 个结果，切回上一首时无需重新下载。
+- 主题由种子色按 Material 3 生成。开启动态取色时，种子色跟随当前封面：`coverSeedProvider` 解码小尺寸封面、挑出可用颜色，并缓存最近的结果，切回上一首时无需重新下载。关闭动态取色或曲目没有可用封面时，种子色回退到 GroovyBox 的浅灰品牌色（`kBrandLightGray`）。
 
 ## 本地数据库
 
-Drift 把数据存放在应用支持目录下的 `library.sqlite`，启用 WAL 与外键约束。当前 schema 版本为 13，按版本逐级迁移。
+Drift 把数据存放在应用支持目录下的 `library.sqlite`，启用 WAL 与外键约束。当前 schema 版本为 14，按版本逐级迁移。
 
 | 表 | 内容 |
 |----|------|

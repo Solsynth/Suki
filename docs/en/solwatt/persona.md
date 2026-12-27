@@ -6,7 +6,7 @@ outline: false
 
 # Persona
 
-**Persona** is Solar Network's agent runtime. It serves the **Thoughts** assistant in Solian, mail summaries in SolWatt, and any other service that needs a model call. Agents are defined in TOML on the server; clients pick an agent and converse with it.
+**Persona** is Solar Network's agent runtime. It serves the **Thoughts** assistant in Solian, [Snya](../snya/index.md) companion conversations, mail summaries in SolWatt, and any other service that needs a model call. Agents are defined in TOML on the server; clients pick an agent and converse with it.
 
 Gateway prefix: `https://api.solian.app/persona`
 

@@ -1,13 +1,23 @@
 import { defineConfig } from "vitepress";
 import { createSidebar } from "./sidebar";
+import { SECTION_SLUGS } from "./theme/lib/sections";
 
 const SITE = "https://kb.solsynth.dev";
 const TITLE = "Suki";
 const DESCRIPTION =
-  "The Solsynth knowledge base: guides for Solar Network, SolWatt, GroovyBox, MaidKit and GoatCraft, plus the Solar Network API reference and playground.";
+  "The Solsynth knowledge base: guides for Solar Network, SolWatt, GroovyBox, MaidKit, Snya and GoatCraft, plus the Solar Network API reference and playground.";
 
 const ZH_DESCRIPTION =
-  "Solsynth 知识库：Solar Network、SolWatt、GroovyBox、MaidKit 与 GoatCraft 的使用指南，以及 Solar Network API 参考与调试台。";
+  "Solsynth 知识库：Solar Network、SolWatt、GroovyBox、MaidKit、Snya 与 GoatCraft 的使用指南，以及 Solar Network API 参考与调试台。";
+
+const SECTION_INIT_SCRIPT = `(() => {
+  try {
+    var match = location.pathname.match(/^\\/(?:en|zh)\\/([^/]+)(?:\\/|$)/);
+    if (match && ${JSON.stringify(SECTION_SLUGS)}.indexOf(match[1]) !== -1) {
+      document.documentElement.dataset.section = match[1];
+    }
+  } catch {}
+})();`;
 
 const searchTranslations = {
   en: {
@@ -63,12 +73,13 @@ const enTheme = {
     {
       text: "Products",
       activeMatch:
-        "^/en/(solar-network/(?!apis/)|solwatt/|groovybox/|maidkit/|goatcraft/)",
+        "^/en/(solar-network/(?!apis/)|solwatt/|groovybox/|maidkit/|snya/|goatcraft/)",
       items: [
         { text: "Solar Network", link: "/en/solar-network/" },
         { text: "SolWatt", link: "/en/solwatt/" },
         { text: "GroovyBox", link: "/en/groovybox/" },
         { text: "MaidKit", link: "/en/maidkit/" },
+        { text: "Snya", link: "/en/snya/" },
         { text: "GoatCraft", link: "/en/goatcraft/" },
       ],
     },
@@ -118,12 +129,13 @@ const zhTheme = {
     {
       text: "产品",
       activeMatch:
-        "^/zh/(solar-network/(?!apis/)|solwatt/|groovybox/|maidkit/|goatcraft/)",
+        "^/zh/(solar-network/(?!apis/)|solwatt/|groovybox/|maidkit/|snya/|goatcraft/)",
       items: [
         { text: "Solar Network", link: "/zh/solar-network/" },
         { text: "SolWatt", link: "/zh/solwatt/" },
         { text: "GroovyBox", link: "/zh/groovybox/" },
         { text: "MaidKit", link: "/zh/maidkit/" },
+        { text: "Snya", link: "/zh/snya/" },
         { text: "GoatCraft", link: "/zh/goatcraft/" },
       ],
     },
@@ -183,6 +195,7 @@ export default defineConfig({
     },
   },
   head: [
+    ["script", {}, SECTION_INIT_SCRIPT],
     ["link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
     ["link", { rel: "icon", type: "image/png", href: "/favicon.png" }],
     ["link", { rel: "apple-touch-icon", href: "/favicon.png" }],

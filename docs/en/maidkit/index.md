@@ -45,10 +45,10 @@ The server detail page adds tabs for **Activity** (live CPU/memory/network/disk)
 
 ## Terminal
 
-Each tab owns a split-pane layout. Shortcuts include `Ctrl/Cmd+T` (new tab), `Ctrl/Cmd+D` (split right), `Ctrl/Cmd+1…9` (jump to tab) and `Shift+Tab` for the session-actions palette.
+Each tab owns a split-pane layout. Terminals, files, databases and editors share one tab workspace: drag tabs to reorder them, split panes inside a tab, launch actions from the inline command palette, and restore the previous workspace layout when the app relaunches. Shortcuts include `Cmd/Ctrl+T` (new tab), `Cmd/Ctrl+D` (split right), `Cmd/Ctrl+1…9` (jump to tab) and `Shift+Tab` for the session-actions palette.
 
 - Native terminals use **MaidTerm** over libghostty; the web uses xterm3.
-- **tmux** integration: run terminals inside tmux, detach/attach, switch windows, keep sessions alive when a tab closes, and pick a session when attaching.
+- **tmux** integration: use tab-level tmux sessions or tmux control mode, run terminals inside tmux, detach/attach, switch windows, keep sessions alive when a tab closes, and pick a session when attaching.
 - **sudo autofill** fills the saved password on prompt.
 - Keyword highlighting, cursor animation, find, select-to-copy, Shift+Insert paste and a mobile key deck.
 - OSC 52 clipboard, OSC 7 working directory and desktop notifications (native only).
@@ -84,9 +84,9 @@ Snippets are saved shell scripts that run on one or many servers with live outpu
 
 The **Agent** tab runs tasks on your servers after you approve them:
 
-- Providers: Solar Network Personality (managed by Solarpass), OpenAI, DeepSeek, OpenRouter or a local Ollama.
+- Providers: Solar Network Personality (managed by Solarpass), OpenAI, DeepSeek, OpenRouter or a local Ollama. Models are discovered automatically from the selected provider, and reasoning effort can be adjusted for each task.
 - Tools: run commands, read/write/delete files, create and run snippets, fetch skills.
-- Approval policy: **Always ask**, **Auto-review** or **Auto-approve**.
+- Approval policy: **Always ask**, **Auto-review** or **Auto-approve**, with a review step before commands execute.
 - Attach files, screenshots and logs; mention servers, skills and snippets.
 - **Skills** can be installed from the Vercel agent-skills registry.
 - **MCP servers** can be added by command or imported from a VS Code/Claude Desktop config.
@@ -113,10 +113,10 @@ Sign in with Solarpass from **Settings → Solar Network**:
 
 - **Connections → Collect host metrics** turns all SSH probes and daemon polling off in one switch.
 - **Connections → Connect saved servers on startup** and **Restore last workspace on startup**.
-- **Appearance → Hide server addresses**, dashboard density, UI font and scale, window opacity, close-to-tray.
+- **Appearance**: dashboard density, UI font and scale, window opacity, close-to-tray, and **screen-share privacy mode** (hides server addresses and other sensitive values on screen).
 - **Terminal** themes, fonts, tmux and clipboard behaviour.
 - **Storage** vaults, cloud sync, biometric unlock and backups.
-- **Updates** use Solsynth Express with stable/rolling channels.
+- **Updates** use Solsynth Express with stable/rolling channels; the **What's New** sheet shows release highlights.
 
 ## Security
 
